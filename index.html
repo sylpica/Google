@@ -135,7 +135,7 @@ const BACKUP_KEY = LS_KEY + ':backup';
 const VIEWS = [['dashboard','ダッシュボード'],['lessons','レッスン'],['practice','問題演習'],['review','復習'],['saved','保存'],['mock','模試'],['glossary','用語集'],['cards','フラッシュカード'],['stats','分析'],['settings','設定']];
 let state = loadState();
 let view = 'dashboard';
-let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null};
+let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:false, shuffledIds:null, shuffleSig:null};
 let mock = null; // {ids, answers:{}, idx, endsAt, timerId, submitted, result}
 let cardState = {section:'ALL', idx:0, flipped:false};
 let glossary = {q:'', section:'ALL'};
@@ -431,6 +431,12 @@ function practiceList(){
     else if(practice.pfilter==='WEAK') list = list.filter(q=>{ const a=at[q.id]; return a && a.ok<a.n; });
   }
   if(practice.q){ const needle = practice.q.toLowerCase(); list = list.filter(q=>q.question.toLowerCase().includes(needle)); }
+  if(practice.listMode==='section' && practice.shuffle){
+    const sig = [mode(), practice.section, practice.pfilter, practice.q].join('|');
+    if(practice.shuffleSig!==sig || !practice.shuffledIds){ practice.shuffledIds = shuffle(list.map(q=>q.id)); practice.shuffleSig = sig; }
+    const pos = new Map(practice.shuffledIds.map((id,i)=>[id,i]));
+    list = list.slice().sort((a,b)=> (pos.has(a.id)?pos.get(a.id):1e9) - (pos.has(b.id)?pos.get(b.id):1e9));
+  }
   if(practice.limit>0) list = list.slice(0, practice.limit);
   if(practice.checked && practice.qid && !list.some(q=>q.id===practice.qid)){
     const cur = Qs().find(q=>q.id===practice.qid); if(cur) list = [cur].concat(list);
@@ -438,7 +444,7 @@ function practiceList(){
   return list;
 }
 function startPractice(listMode, qid){
-  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null};
+  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:false, shuffledIds:null, shuffleSig:null};
   if(qid){ const list = practiceList(); const i = list.findIndex(q=>q.id===qid); if(i>=0) practice.idx=i; }
   view='practice'; render();
 }
@@ -447,6 +453,7 @@ function practiceHead(){
   if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（正解でリストから外れます）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
   return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">弱点のみ</button></div>
   <div class="chips" role="group" aria-label="出題数"><span class="mut" style="align-self:center">出題数</span>${[0,10,20,50].map(n=>`<button type="button" data-lim="${n}" aria-pressed="${practice.limit===n}">${n===0?'全て':n+'問'}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="出題順"><button type="button" data-shuffle="1" aria-pressed="${!!practice.shuffle}">問題シャッフル：${practice.shuffle?'ON':'OFF'}</button>${practice.shuffle?'<button type="button" data-reshuffle="1">再シャッフル</button>':''}</div>
   <input type="search" id="pq" value="${esc(practice.q)}" placeholder="問題文を検索" autocomplete="off" aria-label="問題文を検索">`;
 }
 function bindPracticeHead(){
@@ -454,6 +461,9 @@ function bindPracticeHead(){
   bindChips(s=>{practice.section=s;practice.idx=0;practice.checked=false;practice.selected=[];practice.qid=null;render();});
   viewEl.querySelectorAll('[data-pf]').forEach(b=>b.addEventListener('click',()=>{ practice.pfilter=b.dataset.pf; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); }));
   viewEl.querySelectorAll('[data-lim]').forEach(b=>b.addEventListener('click',()=>{ practice.limit=Number(b.dataset.lim); practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); }));
+  const keepPos=()=>{ const keepId=practice.qid; const nl=practiceList(); const i=nl.findIndex(q=>q.id===keepId); practice.idx=i>=0?i:0; practice.checked=false; practice.selected=[]; };
+  viewEl.querySelectorAll('[data-shuffle]').forEach(b=>b.addEventListener('click',()=>{ practice.shuffle=!practice.shuffle; practice.shuffledIds=null; practice.shuffleSig=null; keepPos(); render(); }));
+  viewEl.querySelectorAll('[data-reshuffle]').forEach(b=>b.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; keepPos(); render(); }));
   const pq=document.getElementById('pq'); if(pq) pq.addEventListener('input',()=>{ practice.q=pq.value; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; renderPractice(); const n=document.getElementById('pq'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
 }
 function renderPractice(){
@@ -473,26 +483,28 @@ function renderPractice(){
   <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
   <div class="btnrow">
     <button type="button" class="btn sec" id="prev" ${practice.idx===0?'disabled':''}>前へ</button>
-    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : '<button type="submit" class="btn">回答する</button>'}
+    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定します`:'選択するとその場で判定します'}</span>`}
     <button type="button" class="btn sec" id="next" ${practice.idx>=list.length-1?'disabled':''}>次へ</button>
   </div>
   ${practice.checked? `<div class="feedback ${isCorrect(q,selected)?'ok':'ng'}" role="status"><b>${isCorrect(q,selected)?'正解です':'不正解です'}</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`:''}
   </form>${sourceNote()}</section>`;
   bindPracticeHead();
   document.getElementById('bm-toggle').addEventListener('click',()=>{ toggleBookmark(q.id); render(); });
-  viewEl.querySelectorAll('input[name="choice"]').forEach(inp=>inp.addEventListener('change',()=>{
-    const vals = [...viewEl.querySelectorAll('input[name="choice"]:checked')].map(x=>Number(x.value));
-    practice.selected = q.multi? vals : vals.slice(0,1);
-  }));
-  document.getElementById('pform').addEventListener('submit',e=>{
-    e.preventDefault();
-    if(!practice.selected.length){ alert('選択肢を選んでください。'); return; }
+  const judge=()=>{
+    if(practice.checked || !practice.selected.length) return;
     const correct = isCorrect(q, practice.selected);
     state.answers[mode()][q.id] = {selected: practice.selected.slice(), correct};
     recordMistake(q.id, correct);
     recordAttempt(q.id, correct);
     save(); practice.checked = true; render();
-  });
+  };
+  viewEl.querySelectorAll('input[name="choice"]').forEach(inp=>inp.addEventListener('change',()=>{
+    const vals = [...viewEl.querySelectorAll('input[name="choice"]:checked')].map(x=>Number(x.value));
+    practice.selected = q.multi? vals : vals.slice(0,1);
+    if(!q.multi) judge();
+    else if(practice.selected.length === (Array.isArray(q.answer)?q.answer:[q.answer]).length) judge();
+  }));
+  document.getElementById('pform').addEventListener('submit',e=>{ e.preventDefault(); });
   const prev=document.getElementById('prev'), next=document.getElementById('next'), retry=document.getElementById('retry');
   if(prev) prev.addEventListener('click',()=>{practice.idx--; practice.checked=!!state.answers[mode()][list[practice.idx].id]; practice.selected=[]; render();});
   if(next) next.addEventListener('click',()=>{practice.idx++; practice.checked=!!state.answers[mode()][list[practice.idx].id]; practice.selected=[]; render();});
