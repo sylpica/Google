@@ -160,23 +160,25 @@ cardState.flipped = cardStartFlipped();
 const bmList = () => state.bookmarks[mode()];
 const mkList = () => state.mistakes[mode()];
 function toggleBookmark(id){ const a=bmList(); const i=a.indexOf(id); if(i>=0) a.splice(i,1); else a.push(id); save(); }
-/* SRS (SM-2系の簡易スケジュール): 間隔ラダー 1→3→7→14→30日、正解で次段へ、最終段の正解で卒業（リストから外れる） */
+/* SRS (SM-2系の簡易スケジュール): 間隔ラダー 1→3→7→14→30日。進む条件と卒業は recordMistake のルールに従う */
 const SRS_LADDER = [1,3,7,14,30];
 function dateStr(offsetDays){ const d=new Date(); d.setDate(d.getDate()+(offsetDays||0)); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 const srsMap = () => state.srs[mode()];
-function recordMistake(id, correct){
+/* 間違いの記憶ルール（ユーザー決定 2026-12-02）: 間違えたら登録され、解き直しの正解では消えない・進まない。
+   間隔が進むのは復習モードで期限到来後に正解したときだけ。最終段の正解で卒業（リストから外れる）。 */
+function recordMistake(id, correct, advance){
   const a=mkList(); const i=a.indexOf(id); const srs=srsMap();
   if(!correct){
     if(i<0) a.push(id);
     srs[id] = {interval:1, due:dateStr(1), reps:0};
-  } else {
-    const cur = srs[id];
-    if(cur){
-      const idx = SRS_LADDER.indexOf(cur.interval);
-      if(idx<0 || idx>=SRS_LADDER.length-1){ if(i>=0) a.splice(i,1); delete srs[id]; }
-      else { const nx = SRS_LADDER[idx+1]; srs[id] = {interval:nx, due:dateStr(nx), reps:(cur.reps||0)+1}; }
-    } else if(i>=0){ a.splice(i,1); }
+    return;
   }
+  if(!advance || i<0) return;
+  const cur = srs[id];
+  if(!cur){ srs[id] = {interval:3, due:dateStr(3), reps:1}; return; }
+  const idx = SRS_LADDER.indexOf(cur.interval);
+  if(idx<0 || idx>=SRS_LADDER.length-1){ a.splice(i,1); delete srs[id]; }
+  else { const nx = SRS_LADDER[idx+1]; srs[id] = {interval:nx, due:dateStr(nx), reps:(cur.reps||0)+1}; }
 }
 function srsDueCount(){ const t=dateStr(0); return mkList().filter(id=>{ const s=srsMap()[id]; return !s || s.due<=t; }).length; }
 function recordAttempt(id, correct){
@@ -450,7 +452,7 @@ function startPractice(listMode, qid){
 }
 function practiceHead(){
   if(practice.listMode==='bookmarks') return `<div class="qmeta"><span class="tag">保存した問題だけ</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
-  if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（正解でリストから外れます）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
+  if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進みます）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
   return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">弱点のみ</button></div>
   <div class="chips" role="group" aria-label="出題数"><span class="mut" style="align-self:center">出題数</span>${[0,10,20,50].map(n=>`<button type="button" data-lim="${n}" aria-pressed="${practice.limit===n}">${n===0?'全て':n+'問'}</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="出題順"><button type="button" data-shuffle="1" aria-pressed="${!!practice.shuffle}">問題シャッフル：${practice.shuffle?'ON':'OFF'}</button>${practice.shuffle?'<button type="button" data-reshuffle="1">再シャッフル</button>':''}</div>
@@ -494,7 +496,9 @@ function renderPractice(){
     if(practice.checked || !practice.selected.length) return;
     const correct = isCorrect(q, practice.selected);
     state.answers[mode()][q.id] = {selected: practice.selected.slice(), correct};
-    recordMistake(q.id, correct);
+    const srsCur = srsMap()[q.id];
+    const dueNow = !srsCur || srsCur.due <= dateStr(0);
+    recordMistake(q.id, correct, practice.listMode==='review' && dueNow);
     recordAttempt(q.id, correct);
     save(); practice.checked = true; render();
   };
@@ -611,7 +615,7 @@ function renderReview(){
   const qs = ids.map(id=>Qs().find(q=>q.id===id)).filter(Boolean);
   const dueN = srsDueCount();
   viewEl.innerHTML = `<section class="card"><h2>復習リスト（${qs.length}問）</h2>
-  ${qs.length? `<div class="qmeta"><span class="tag">期限到来 ${dueN}問</span><span class="mut">間隔反復：正解するごとに 1→3→7→14→30日 と間隔が伸び、最終段の正解で卒業します</span></div><div class="btnrow" style="margin:0 0 6px"><button class="btn" id="review-start">復習を開始する</button></div>
+  ${qs.length? `<div class="qmeta"><span class="tag">期限到来 ${dueN}問</span><span class="mut">間隔反復：復習で期限到来後に正解すると 1→3→7→14→30日 と間隔が伸び、最終段の正解で卒業します。通常演習の解き直しでは間隔は動きません</span></div><div class="btnrow" style="margin:0 0 6px"><button class="btn" id="review-start">復習を開始する</button></div>
   ${qs.map(q=>{ const s=srsMap()[q.id]; const dueTxt = s? (s.due<=t? '期限到来':'次回 '+s.due)+' ・ 間隔'+s.interval+'日' : '期限到来'; return `<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}<br><span class="mut">${dueTxt}</span></span><button type="button" class="btn sec" data-jump="${esc(q.id)}">この問題</button><button type="button" class="bmbtn" data-drop="${esc(q.id)}">外す</button></div>`; }).join('')}`
   : '<p class="mut">復習リストは空です。演習・模試で間違えた問題がここにたまります。</p>'}
   </section>`;
