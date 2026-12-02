@@ -469,6 +469,10 @@ function bindPracticeHead(){
   const pq=document.getElementById('pq'); if(pq) pq.addEventListener('input',()=>{ practice.q=pq.value; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; renderPractice(); const n=document.getElementById('pq'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
 }
 /* ---------- practice session flow (section mode) ---------- */
+const SESSION_LS = 'google-cloud-master:session:v1';
+function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(SESSION_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
+function loadSessionStore(){ try{ const s=JSON.parse(localStorage.getItem(SESSION_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
+function clearSessionStore(){ try{ localStorage.removeItem(SESSION_LS); }catch(e){} }
 function sessionMissed(){ const s=practice.session; return s? s.ids.filter(id=>s.res[id] && !s.res[id].correct) : []; }
 function syncSessionQ(){
   const s=practice.session; if(!s) return;
@@ -489,13 +493,19 @@ function renderPractice(){
 }
 function renderPracticeSetup(){
   const list = practiceList();
+  const saved = loadSessionStore();
   viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>${practiceHead()}
   <p class="mut">条件を決めてスタートを押すと、その回の問題が始まります。過去に解いた問題も含め、全て解き直せます。</p>
   <div class="btnrow"><button type="button" class="btn" id="pstart" ${list.length?'':'disabled'}>スタート（${list.length}問）</button></div>
+  ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="presume">再開する（${Math.min(saved.idx+1, saved.ids.length)}問目から／全${saved.ids.length}問・解いた${Object.keys(saved.res).length}問）</button><button type="button" class="bmbtn" id="pdiscard">中断した回を破棄</button></div>`:''}
   ${sourceNote()}</section>`;
   bindPracticeHead();
   const st=document.getElementById('pstart');
-  if(st) st.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; const l=practiceList(); if(!l.length) return; practice.session={ids:l.map(q=>q.id), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); render(); });
+  if(st) st.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; const l=practiceList(); if(!l.length) return; practice.session={ids:l.map(q=>q.id), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
+  const rs=document.getElementById('presume');
+  if(rs) rs.addEventListener('click',()=>{ practice.session=loadSessionStore(); if(!practice.session) return render(); practice.phase='run'; syncSessionQ(); render(); });
+  const dc=document.getElementById('pdiscard');
+  if(dc) dc.addEventListener('click',()=>{ clearSessionStore(); render(); });
 }
 function renderSessionRun(){
   const s = practice.session; syncSessionQ();
@@ -527,7 +537,7 @@ function renderSessionRun(){
     state.answers[mode()][q.id] = {selected: practice.selected.slice(), correct};
     recordMistake(q.id, correct, false);
     recordAttempt(q.id, correct);
-    save(); practice.checked = true; render();
+    save(); practice.checked = true; saveSessionStore(); render();
   };
   viewEl.querySelectorAll('input[name="choice"]').forEach(inp=>inp.addEventListener('change',()=>{
     const vals = [...viewEl.querySelectorAll('input[name="choice"]:checked')].map(x=>Number(x.value));
@@ -537,11 +547,11 @@ function renderSessionRun(){
   }));
   document.getElementById('pform').addEventListener('submit',e=>{ e.preventDefault(); });
   const prev=document.getElementById('prev'), next=document.getElementById('next'), retry=document.getElementById('retry');
-  if(prev) prev.addEventListener('click',()=>{ s.idx--; syncSessionQ(); render(); });
-  if(next) next.addEventListener('click',()=>{ s.idx++; syncSessionQ(); render(); });
-  if(retry) retry.addEventListener('click',()=>{ delete s.res[q.id]; practice.checked=false; practice.selected=[]; practice.orderFor=null; syncSessionQ(); render(); });
-  document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断しますか？ここまでの結果は記録されています。')){ practice.session=null; practice.phase='setup'; render(); } });
-  document.getElementById('finish').addEventListener('click',()=>{ practice.phase='result'; render(); });
+  if(prev) prev.addEventListener('click',()=>{ s.idx--; syncSessionQ(); saveSessionStore(); render(); });
+  if(next) next.addEventListener('click',()=>{ s.idx++; syncSessionQ(); saveSessionStore(); render(); });
+  if(retry) retry.addEventListener('click',()=>{ delete s.res[q.id]; practice.checked=false; practice.selected=[]; practice.orderFor=null; syncSessionQ(); saveSessionStore(); render(); });
+  document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveSessionStore(); practice.session=null; practice.phase='setup'; render(); } });
+  document.getElementById('finish').addEventListener('click',()=>{ clearSessionStore(); practice.phase='result'; render(); });
 }
 function renderSessionResult(){
   const s = practice.session;
@@ -555,7 +565,7 @@ function renderSessionResult(){
   <div class="btnrow"><button type="button" class="btn sec" id="back-setup">設定に戻る</button></div>
   ${sourceNote()}</section>`;
   viewEl.querySelectorAll('[data-mrev]').forEach(b=>b.addEventListener('click',()=>{ practice.reviewIdx=Number(b.dataset.mrev); practice.phase='review'; render(); }));
-  const rm=document.getElementById('retry-missed'); if(rm) rm.addEventListener('click',()=>{ practice.session={ids:missed.slice(), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); render(); });
+  const rm=document.getElementById('retry-missed'); if(rm) rm.addEventListener('click',()=>{ practice.session={ids:missed.slice(), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
   document.getElementById('back-setup').addEventListener('click',()=>{ practice.session=null; practice.phase='setup'; render(); });
 }
 function renderSessionReview(){
