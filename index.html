@@ -551,38 +551,56 @@ function renderSessionRun(){
   if(next) next.addEventListener('click',()=>{ s.idx++; syncSessionQ(); saveSessionStore(); render(); });
   if(retry) retry.addEventListener('click',()=>{ delete s.res[q.id]; practice.checked=false; practice.selected=[]; practice.orderFor=null; syncSessionQ(); saveSessionStore(); render(); });
   document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveSessionStore(); practice.session=null; practice.phase='setup'; render(); } });
-  document.getElementById('finish').addEventListener('click',()=>{ clearSessionStore(); practice.phase='result'; render(); });
+  document.getElementById('finish').addEventListener('click',()=>{ clearSessionStore(); practice.resultFilter='ALL'; practice.phase='result'; render(); });
+}
+function resultIds(f){
+  const s = practice.session; if(!s) return [];
+  return s.ids.filter(id=>{ const r=s.res[id];
+    if(f==='OK') return r && r.correct;
+    if(f==='NG') return r && !r.correct;
+    if(f==='TODO') return !r;
+    if(f==='BM') return bmList().includes(id);
+    return true; });
 }
 function renderSessionResult(){
   const s = practice.session;
   const res = Object.values(s.res); const okN = res.filter(x=>x.correct).length;
   const missed = sessionMissed();
   const rate = res.length? Math.round(okN/res.length*100) : 0;
+  const f = practice.resultFilter || 'ALL';
+  const counts = {ALL: s.ids.length, OK: okN, NG: missed.length, TODO: s.ids.length-res.length, BM: s.ids.filter(id=>bmList().includes(id)).length};
+  const rows = resultIds(f);
   viewEl.innerHTML = `<section class="card"><h2>結果</h2>
   <p>解いた問題：${res.length} / ${s.ids.length} 問 ・ 正解：${okN} 問 ・ 正答率：${rate}%${res.length<s.ids.length? ` ・ 未回答：${s.ids.length-res.length} 問`:''}</p>
-  ${missed.length? `<h3>間違えた問題（${missed.length}問）</h3>${missed.map((id,i)=>{ const q=Qs().find(x=>x.id===id); return q? `<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-mrev="${i}">見直す</button></div>`:''; }).join('')}
-  <div class="btnrow"><button type="button" class="btn" id="retry-missed">間違えた問題を解き直す</button></div>` : '<p>間違えた問題はありません。</p>'}
+  ${missed.length? '<div class="btnrow"><button type="button" class="btn" id="retry-missed">間違えた問題を解き直す</button></div>' : '<p>間違えた問題はありません。</p>'}
+  <div class="chips" role="group" aria-label="結果の絞り込み">${[['ALL','すべて'],['OK','正解'],['NG','不正解'],['TODO','未回答'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-rf="${k}" aria-pressed="${f===k}">${label}（${counts[k]}）</button>`).join('')}</div>
+  ${rows.length? rows.map((id,i)=>{ const q=Qs().find(x=>x.id===id); if(!q) return ''; const r=s.res[id]; const st = r? (r.correct? '正解':'不正解') : '未回答'; return `<div class="listrow"><span><span class="tag">${st}</span><span class="tag">${q.section}</span>${bmList().includes(id)?'<span class="tag">★</span>':''} ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-mrev="${i}">見直す</button></div>`; }).join('') : '<p>該当する問題がありません。</p>'}
   <div class="btnrow"><button type="button" class="btn sec" id="back-setup">設定に戻る</button></div>
   ${sourceNote()}</section>`;
-  viewEl.querySelectorAll('[data-mrev]').forEach(b=>b.addEventListener('click',()=>{ practice.reviewIdx=Number(b.dataset.mrev); practice.phase='review'; render(); }));
+  viewEl.querySelectorAll('[data-rf]').forEach(b=>b.addEventListener('click',()=>{ practice.resultFilter=b.dataset.rf; render(); }));
+  viewEl.querySelectorAll('[data-mrev]').forEach(b=>b.addEventListener('click',()=>{ practice.reviewList=rows.slice(); practice.reviewIdx=Number(b.dataset.mrev); practice.phase='review'; render(); }));
   const rm=document.getElementById('retry-missed'); if(rm) rm.addEventListener('click',()=>{ practice.session={ids:missed.slice(), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
   document.getElementById('back-setup').addEventListener('click',()=>{ practice.session=null; practice.phase='setup'; render(); });
 }
 function renderSessionReview(){
-  const s = practice.session; const missed = sessionMissed();
-  if(!missed.length){ practice.phase='result'; return renderSessionResult(); }
-  practice.reviewIdx = Math.max(0, Math.min(practice.reviewIdx, missed.length-1));
-  const q = Qs().find(x=>x.id===missed[practice.reviewIdx]);
+  const s = practice.session; const list = (practice.reviewList && practice.reviewList.length)? practice.reviewList : sessionMissed();
+  if(!list.length){ practice.phase='result'; return renderSessionResult(); }
+  practice.reviewIdx = Math.max(0, Math.min(practice.reviewIdx, list.length-1));
+  const q = Qs().find(x=>x.id===list[practice.reviewIdx]);
+  if(!q){ practice.phase='result'; return renderSessionResult(); }
   const r = s.res[q.id]; const sel = r? r.selected : [];
+  const fb = !r? `<div class="feedback" role="status"><b>未回答</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`
+    : r.correct? `<div class="feedback ok" role="status"><b>正解です</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`
+    : `<div class="feedback ng" role="status"><b>不正解です</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`;
   viewEl.innerHTML = `<section class="card"><h2>見直し</h2>
-  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span><span class="mut">${practice.reviewIdx+1} / ${missed.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}</div>
+  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span><span class="mut">${practice.reviewIdx+1} / ${list.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}${bmList().includes(q.id)?'<span class="tag">★ ブックマーク</span>':''}</div>
   <p style="font-size:16px"><b>${linkTermsHTML(q.question, true)}</b></p>
   ${q.choices.map((c,oi)=>`<label class="choice ${(Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (sel.includes(oi)?'wrong':'')}"><span>${linkTermsHTML(c, true)}${(Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'（正解）': (sel.includes(oi)?'（あなたの回答）':'')}</span></label>`).join('')}
-  <div class="feedback ng" role="status"><b>正解：${linkTermsHTML(ansText(q), true)}</b><br>${linkTermsHTML(q.explanation, true)}</div>
+  ${fb}
   <div class="btnrow">
     <button type="button" class="btn sec" id="rprev" ${practice.reviewIdx===0?'disabled':''}>前へ</button>
     <button type="button" class="btn sec" id="rback">結果に戻る</button>
-    <button type="button" class="btn sec" id="rnext" ${practice.reviewIdx>=missed.length-1?'disabled':''}>次へ</button>
+    <button type="button" class="btn sec" id="rnext" ${practice.reviewIdx>=list.length-1?'disabled':''}>次へ</button>
   </div>
   ${sourceNote()}</section>`;
   const rp=document.getElementById('rprev'), rn=document.getElementById('rnext');
