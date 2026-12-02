@@ -367,7 +367,30 @@ function sectionChips(current, onAll){
   return `<div class="chips" role="group" aria-label="セクション絞り込み"><button type="button" data-sec="ALL" aria-pressed="${current==='ALL'}">すべて</button>${secs.map(s=>`<button type="button" data-sec="${s}" aria-pressed="${current===s}">${s} ${esc(M().sections[s])}</button>`).join('')}</div>`;
 }
 function bindChips(cb){ viewEl.querySelectorAll('[data-sec]').forEach(b=>b.addEventListener('click',()=>cb(b.dataset.sec))); }
-function render(){ renderTabs(); ({dashboard:renderDashboard, lessons:renderLessons, practice:renderPractice, review:renderReview, saved:renderSaved, mock:renderMock, glossary:renderGlossary, cards:renderCards, stats:renderStats, settings:renderSettings}[view]||renderDashboard)(); }
+function render(){ renderTabs(); ({dashboard:renderDashboard, lessons:renderLessons, practice:renderPractice, review:renderReview, saved:renderSaved, mock:renderMock, glossary:renderGlossary, cards:renderCards, stats:renderStats, settings:renderSettings}[view]||renderDashboard)(); pushNav(); }
+/* ブラウザの戻る／進む（Alt+← 等）対応：画面単位で履歴を積み、popstate で画面を復元する */
+let lastNavKey = null, restoringNav = false;
+function navKey(){ return [view, view==='practice'? practice.listMode+':'+practice.phase : '', view==='cards'? cardState.phase : '', view==='lessons'? (currentLesson? currentLesson.id : '') : ''].join('|'); }
+function navSnapshot(){ return {view, practice, cardState, currentLesson, glossary}; }
+function pushNav(){
+  if(restoringNav || view==='mock') return;
+  const k = navKey();
+  try{
+    if(lastNavKey===null){ lastNavKey = k; history.replaceState({snap: navSnapshot()}, ''); return; }
+    if(k===lastNavKey){ history.replaceState({snap: navSnapshot()}, ''); return; }
+    lastNavKey = k; history.pushState({snap: navSnapshot()}, '');
+  }catch(e){}
+}
+window.addEventListener('popstate', e=>{
+  const snap = e.state && e.state.snap;
+  if(!snap) return;
+  restoringNav = true;
+  view = snap.view; practice = snap.practice; cardState = snap.cardState; currentLesson = snap.currentLesson; glossary = snap.glossary;
+  if(view!=='mock'){ stopMockTimer(); mock = null; }
+  render();
+  lastNavKey = navKey();
+  restoringNav = false;
+});
 
 /* ---------- dashboard ---------- */
 function sectionStats(){
