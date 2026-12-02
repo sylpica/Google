@@ -888,9 +888,9 @@ function renderCardSetup(){
   bindChips(s2=>{ cardState.section=s2; render(); });
   viewEl.querySelectorAll('[data-cshuffle]').forEach(b=>b.addEventListener('click',()=>{ cardState.shuffle=!cardState.shuffle; render(); }));
   const st=document.getElementById('cstart');
-  if(st) st.addEventListener('click',()=>{ let terms=cardList().map(t=>t.term); if(cardState.shuffle) terms=shuffle(terms); if(!terms.length) return; cardState.session={ids:terms, idx:0, res:{}}; cardState.phase='run'; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); });
+  if(st) st.addEventListener('click',()=>{ let terms=cardList().map(t=>t.term); if(cardState.shuffle) terms=shuffle(terms); if(!terms.length) return; cardState.session={ids:terms, idx:0, res:{}}; cardState.phase='run'; cardState.fromResult=false; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); });
   const rs=document.getElementById('cresume');
-  if(rs) rs.addEventListener('click',()=>{ cardState.session=loadCardStore(); if(!cardState.session) return render(); cardState.phase='run'; cardState.flipped=cardStartFlipped(); render(); });
+  if(rs) rs.addEventListener('click',()=>{ cardState.session=loadCardStore(); if(!cardState.session) return render(); cardState.phase='run'; cardState.fromResult=false; cardState.flipped=cardStartFlipped(); render(); });
   const dc=document.getElementById('cdiscard');
   if(dc) dc.addEventListener('click',()=>{ clearCardStore(); render(); });
 }
@@ -917,7 +917,7 @@ function renderCardRun(){
     <button class="btn sec" data-lv="1" aria-pressed="${lv===1}">あいまい</button>
     <button class="btn" data-lv="2" aria-pressed="${lv===2}">知ってる</button>
   </div>
-  <div class="btnrow"><button type="button" class="btn sec" id="csuspend">中断する</button><button type="button" class="btn sec" id="cfinish">終了する</button></div>
+  <div class="btnrow"><button type="button" class="btn sec" id="csuspend">中断する</button><button type="button" class="btn sec" id="cfinish">終了する</button>${cardState.fromResult? '<button type="button" class="btn sec" id="cback-result">結果に戻る</button>':''}</div>
   </section>`;
   document.getElementById('ctb-toggle').addEventListener('click',()=>{ toggleTermBookmark(t.term); render(); });
   const fl = document.getElementById('flash');
@@ -949,10 +949,12 @@ function renderCardRun(){
     const arr=state.known[mode()]; const i=arr.indexOf(t.term); if(v===2){ if(i<0) arr.push(t.term); } else if(i>=0) arr.splice(i,1);
     save();
     if(s.idx < s.ids.length-1){ s.idx++; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); }
-    else { clearCardStore(); cardState.resultFilter='ALL'; cardState.phase='result'; render(); }
+    else { clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); }
   }));
-  document.getElementById('csuspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveCardStore(); cardState.session=null; cardState.phase='setup'; render(); } });
-  document.getElementById('cfinish').addEventListener('click',()=>{ clearCardStore(); cardState.resultFilter='ALL'; cardState.phase='result'; render(); });
+  document.getElementById('csuspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveCardStore(); cardState.session=null; cardState.phase='setup'; cardState.fromResult=false; render(); } });
+  document.getElementById('cfinish').addEventListener('click',()=>{ clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); });
+  const cb=document.getElementById('cback-result');
+  if(cb) cb.addEventListener('click',()=>{ cardState.fromResult=false; cardState.phase='result'; render(); });
 }
 function renderCardResult(){
   const s = cardState.session;
@@ -967,11 +969,11 @@ function renderCardResult(){
   viewEl.innerHTML = `<section class="card"><h2>単語帳 結果</h2>
   <p>評価した単語：${doneN} / ${s.ids.length} 語 ・ 知ってる ${cnt[2]} ・ あいまい ${cnt[1]} ・ 知らない ${cnt[0]}${doneN<s.ids.length? ` ・ 未評価 ${s.ids.length-doneN}`:''}</p>
   <div class="chips" role="group" aria-label="結果の絞り込み">${[['ALL','すべて'],['KNOWN','知ってる'],['FUZZY','あいまい'],['UNKNOWN','知らない'],['TODO','未評価'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-crf="${k}" aria-pressed="${f===k}">${label}（${counts[k]}）</button>`).join('')}</div>
-  ${rows.length? rows.map(tm=>{ const t=Ts().find(x=>x.term===tm); const i=s.ids.indexOf(tm); return `<div class="listrow"><span><span class="tag">${lvLabel(s.res[tm])}</span>${t?`<span class="tag">${t.section}</span>`:''}${tbList().includes(tm)?'<span class="tag">★</span>':''} ${esc(tm)}</span><button type="button" class="btn sec" data-copen="${i}">開く</button></div>`; }).join('') : '<p>該当する単語がありません。</p>'}
+  ${rows.length? rows.map(tm=>{ const t=Ts().find(x=>x.term===tm); const i=s.ids.indexOf(tm); return `<div class="listrow"><span><span class="tag">${lvLabel(s.res[tm])}</span>${t?`<span class="tag">${t.section}</span>`:''}${tbList().includes(tm)?'<span class="tag">★</span>':''} <b>${esc(tm)}</b>${t?`<br><span class="mut">${esc(t.definition)}</span>`:''}</span><button type="button" class="btn sec" data-copen="${i}">開く</button></div>`; }).join('') : '<p>該当する単語がありません。</p>'}
   <div class="btnrow"><button type="button" class="btn sec" id="cback-setup">設定に戻る</button></div>
   ${sourceNote()}</section>`;
   viewEl.querySelectorAll('[data-crf]').forEach(b=>b.addEventListener('click',()=>{ cardState.resultFilter=b.dataset.crf; render(); }));
-  viewEl.querySelectorAll('[data-copen]').forEach(b=>b.addEventListener('click',()=>{ s.idx=Number(b.dataset.copen); cardState.phase='run'; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); }));
+  viewEl.querySelectorAll('[data-copen]').forEach(b=>b.addEventListener('click',()=>{ s.idx=Number(b.dataset.copen); cardState.phase='run'; cardState.fromResult=true; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); }));
   document.getElementById('cback-setup').addEventListener('click',()=>{ cardState.session=null; cardState.phase='setup'; render(); });
 }
 
