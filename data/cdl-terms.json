@@ -1,0 +1,902 @@
+[
+ {
+  "term": "cloud",
+  "reading": "くらうど",
+  "definition": "インターネット経由でサーバー、ストレージ、データベース、ソフトウェアなどのコンピューティングリソースをオンデマンドで利用する仕組み。自社で物理機器を保有せず、必要な分だけ柔軟に使える。",
+  "section": "S1"
+ },
+ {
+  "term": "digital transformation",
+  "reading": "でじたるとらんすふぉーめーしょん",
+  "definition": "デジタル技術を活用してビジネスモデル、業務プロセス、組織文化そのものを変革し、新しい価値を生み出す取り組み。単なるIT化ではなく経営変革を指す。",
+  "section": "S1"
+ },
+ {
+  "term": "agentic AI",
+  "reading": "えーじぇんてぃっくえーあい",
+  "definition": "目標を与えると自律的に計画を立て、ツールを使い、複数のステップを実行して成果を出すAIエージェント型の仕組み。人間の指示を待つだけの生成AIより自律性が高い。",
+  "section": "S1"
+ },
+ {
+  "term": "infrastructure",
+  "reading": "いんふらすとらくちゃ",
+  "definition": "システムを動かす土台となるサーバー、ネットワーク、ストレージなどの基盤設備やその構成要素の総称。クラウドではGoogleが物理基盤を運用する。",
+  "section": "S1"
+ },
+ {
+  "term": "open source",
+  "reading": "おーぷんそーす",
+  "definition": "ソースコードが公開され、誰でも利用・改変・再配布できるソフトウェアの形態。Kubernetesなどが代表例で、特定ベンダーへの依存を避けやすい。",
+  "section": "S1"
+ },
+ {
+  "term": "open standard",
+  "reading": "おーぷんすたんだーど",
+  "definition": "仕様が公開され、特定の企業に依存せず誰でも実装・利用できる標準規格。相互運用性を高め、ベンダーロックインを防ぐ基盤になる。",
+  "section": "S1"
+ },
+ {
+  "term": "scalability",
+  "reading": "すけーらびりてぃ",
+  "definition": "需要の増減に応じてシステムのリソースを拡大・縮小できる能力。アクセス急増時にも性能を維持し、不要なときはコストを抑えられる。",
+  "section": "S1"
+ },
+ {
+  "term": "agility",
+  "reading": "あじりてぃ",
+  "definition": "変化に素早く対応し、新しいサービスや改善を迅速に開発・提供できる組織やシステムの俊敏性。クラウド活用の主要な目的の一つ。",
+  "section": "S1"
+ },
+ {
+  "term": "private cloud",
+  "reading": "ぷらいべーとくらうど",
+  "definition": "単一の組織専用に構築・運用されるクラウド環境。自社データセンター内などで運用し、統制を強く保てる一方、拡張性はパブリッククラウドより限られる。",
+  "section": "S1"
+ },
+ {
+  "term": "hybrid cloud",
+  "reading": "はいぶりっどくらうど",
+  "definition": "オンプレミスやプライベートクラウドとパブリッククラウドを組み合わせて連携させる構成。規制対応と柔軟性を両立させるために用いられる。",
+  "section": "S1"
+ },
+ {
+  "term": "multicloud",
+  "reading": "まるちくらうど",
+  "definition": "複数の異なる事業者のパブリッククラウドを併用する戦略。各社の強みを使い分け、単一ベンダーへの依存リスクを分散できる。",
+  "section": "S1"
+ },
+ {
+  "term": "IP address",
+  "reading": "あいぴーあどれす",
+  "definition": "ネットワーク上の機器を識別するための番号。インターネットやクラウド内の通信では、送信元と宛先を指定するために使われる。",
+  "section": "S1"
+ },
+ {
+  "term": "DNS",
+  "reading": "でぃーえぬえす",
+  "definition": "Domain Name Systemの略で、ドメイン名をIPアドレスに変換する仕組み。人間が覚えやすい名前でサーバーへアクセスできるようにする。",
+  "section": "S1"
+ },
+ {
+  "term": "latency",
+  "reading": "れいてんしー",
+  "definition": "リクエストを送ってから応答が返るまでの遅延時間。物理的距離やネットワーク経路に影響され、小さいほど体感速度が速い。",
+  "section": "S1"
+ },
+ {
+  "term": "bandwidth",
+  "reading": "ばんどわいず",
+  "definition": "単位時間あたりに転送できるデータ量の上限、いわゆる通信回線の太さ。大きいほど一度に多くのデータをやり取りできる。",
+  "section": "S1"
+ },
+ {
+  "term": "region",
+  "reading": "りーじょん",
+  "definition": "Google Cloudのリソースを配置する地理的な大区分で、東京や大阪などの単位。利用者に近いリージョンを選ぶことで遅延を抑えられる。",
+  "section": "S1"
+ },
+ {
+  "term": "zone",
+  "reading": "ぞーん",
+  "definition": "リージョン内にある独立した配置単位で、障害の影響範囲を分離するために設けられている。複数のゾーンに分散配置すると可用性が高まる。",
+  "section": "S1"
+ },
+ {
+  "term": "edge location",
+  "reading": "えっじろけーしょん",
+  "definition": "利用者に近い場所に置かれたGoogleのネットワーク接続拠点。グローバルネットワークへの入り口となり、遅延の低減や安定した接続に寄与する。",
+  "section": "S1"
+ },
+ {
+  "term": "IaaS",
+  "reading": "いあーす",
+  "definition": "Infrastructure as a Serviceの略で、仮想マシンやネットワークなどの基盤をサービスとして提供する形態。OS以上の管理は利用者が担い、柔軟性が高い。Compute Engineが代表例。",
+  "section": "S1"
+ },
+ {
+  "term": "PaaS",
+  "reading": "ぱーす",
+  "definition": "Platform as a Serviceの略で、アプリ実行環境までを事業者が提供する形態。利用者は基盤管理から解放され、コード開発に集中できる。Cloud Runなどが該当する。",
+  "section": "S1"
+ },
+ {
+  "term": "SaaS",
+  "reading": "さーす",
+  "definition": "Software as a Serviceの略で、ソフトウェアそのものをインターネット経由で提供する形態。利用者はインストールや運用をせずブラウザ等から使う。Google Workspaceが代表例。",
+  "section": "S1"
+ },
+ {
+  "term": "on-premises",
+  "reading": "おんぷれみす",
+  "definition": "自社施設内に自前でサーバーなどの設備を設置して運用する形態。クラウドと対比され、初期投資や保守負担が大きい一方、統制は自社で握れる。",
+  "section": "S1"
+ },
+ {
+  "term": "database",
+  "reading": "でーたべーす",
+  "definition": "データを構造化して蓄積し、検索や更新を効率的に行える仕組み。業務システムの中核として、取引や顧客情報などを一貫性を保って管理する。",
+  "section": "S2"
+ },
+ {
+  "term": "data warehouse",
+  "reading": "でーたうぇあはうす",
+  "definition": "分析用途のために、複数のシステムから集めた構造化データを統合・蓄積する専用の保管庫。大量データへの高速な集計クエリに最適化されている。BigQueryが代表例。",
+  "section": "S2"
+ },
+ {
+  "term": "data lake",
+  "reading": "でーたれいく",
+  "definition": "構造化・非構造化を問わず、あらゆる形式のデータをそのまま大量に蓄積する保管場所。まず貯めてから用途に応じて加工・分析する考え方に基づく。",
+  "section": "S2"
+ },
+ {
+  "term": "structured data",
+  "reading": "こうぞうかでーた",
+  "definition": "行と列のように明確な形式で整理され、データベースに格納しやすいデータ。売上表や顧客一覧など、検索や集計が容易なのが特徴。",
+  "section": "S2"
+ },
+ {
+  "term": "unstructured data",
+  "reading": "ひこうぞうかでーた",
+  "definition": "決まった形式を持たないデータで、画像、音声、動画、自由記述のテキストなどが該当する。そのままでは集計しにくく、AIなどによる処理が活用される。",
+  "section": "S2"
+ },
+ {
+  "term": "semi-structured data",
+  "reading": "はんこうぞうかでーた",
+  "definition": "表形式ではないが、タグやキーなどの構造を一部持つデータ。JSONやXMLが代表例で、柔軟性と処理しやすさを併せ持つ。",
+  "section": "S2"
+ },
+ {
+  "term": "first-party data",
+  "reading": "ふぁーすとぱーてぃでーた",
+  "definition": "自社が顧客との直接の接点から自ら収集したデータ。自社サイトの購買履歴や会員情報などで、信頼性が高く活用の中心になる。",
+  "section": "S2"
+ },
+ {
+  "term": "second-party data",
+  "reading": "せかんどぱーてぃでーた",
+  "definition": "他社が収集したファーストパーティデータを、その企業から直接共有・提供を受けて利用するデータ。提携関係に基づく点が特徴。",
+  "section": "S2"
+ },
+ {
+  "term": "third-party data",
+  "reading": "さーどぱーてぃでーた",
+  "definition": "データ提供事業者など、顧客と直接関係のない第三者から購入・取得するデータ。市場全体の傾向把握などに使われるが、出所や同意の確認が重要。",
+  "section": "S2"
+ },
+ {
+  "term": "data supply chain",
+  "reading": "でーたさぷらいちぇーん",
+  "definition": "データが発生してから収集、加工、蓄積、分析、活用されるまでの一連の流れ。製造業のサプライチェーンになぞらえ、各工程の品質と連携を管理する考え方。",
+  "section": "S2"
+ },
+ {
+  "term": "data governance",
+  "reading": "でーたがばなんす",
+  "definition": "データの品質、セキュリティ、利用ルールなどを組織として統制する仕組み。誰がどのデータにアクセスできるかなどを定め、信頼できるデータ活用を支える。",
+  "section": "S2"
+ },
+ {
+  "term": "data silo",
+  "reading": "でーたさいろ",
+  "definition": "部門やシステムごとにデータが孤立し、組織全体で共有・活用できない状態。全社的な分析や意思決定の妨げになるため、解消が課題とされる。",
+  "section": "S2"
+ },
+ {
+  "term": "Cloud Storage",
+  "reading": "くらうどすとれーじ",
+  "definition": "Google Cloudのオブジェクトストレージサービス。Standard、Nearline、Coldline、ArchiveのストレージクラスやAutoclassがあり、アクセス頻度に応じてコストを最適化できる。",
+  "section": "S2"
+ },
+ {
+  "term": "Spanner",
+  "reading": "すぱなー",
+  "definition": "Google Cloudのフルマネージドな分散リレーショナルデータベース。グローバルな水平スケーリングと強い整合性を両立するのが特徴。",
+  "section": "S2"
+ },
+ {
+  "term": "Cloud SQL",
+  "reading": "くらうどえすきゅーえる",
+  "definition": "MySQL、PostgreSQL、SQL Serverに対応するフルマネージドのリレーショナルデータベースサービス。バックアップやパッチ適用などの運用をGoogleが担う。",
+  "section": "S2"
+ },
+ {
+  "term": "AlloyDB",
+  "reading": "あろいでぃーびー",
+  "definition": "PostgreSQL互換のフルマネージドデータベースサービス。高いトランザクション性能と分析処理の高速化を両立し、既存PostgreSQLからの移行先として使われる。",
+  "section": "S2"
+ },
+ {
+  "term": "Bigtable",
+  "reading": "びっぐてーぶる",
+  "definition": "Google Cloudのワイドカラム型NoSQLデータベースサービス。ペタバイト規模のデータと高い書き込みスループット、低いレイテンシを必要とする用途に適する。",
+  "section": "S2"
+ },
+ {
+  "term": "BigQuery",
+  "reading": "びっぐくえり",
+  "definition": "サーバーレスでフルマネージドなデータウェアハウス。ペタバイト規模のデータに対してもSQLで高速な分析クエリを実行でき、インフラ管理が不要。",
+  "section": "S2"
+ },
+ {
+  "term": "Firestore",
+  "reading": "ふぁいあすとあ",
+  "definition": "ドキュメント指向のNoSQLデータベースサービス。モバイルやWebアプリ向けにリアルタイム同期やオフライン対応を備え、自動でスケールする。",
+  "section": "S2"
+ },
+ {
+  "term": "relational database",
+  "reading": "りれーしょなるでーたべーす",
+  "definition": "データを表（テーブル）の行と列で表し、表同士の関係で結ぶデータベース。SQLで操作し、整合性を保ちやすいため業務システムで広く使われる。",
+  "section": "S2"
+ },
+ {
+  "term": "NoSQL",
+  "reading": "のーえすきゅーえる",
+  "definition": "表形式に縛られないデータベースの総称。ドキュメント型やワイドカラム型などがあり、柔軟なデータ構造と大規模な水平スケーリングに適する。",
+  "section": "S2"
+ },
+ {
+  "term": "object storage",
+  "reading": "おぶじぇくとすとれーじ",
+  "definition": "データをオブジェクトという単位で、階層を持たないフラットな空間に保存する方式。容量をほぼ無制限に拡張でき、画像やバックアップなどの保管に適する。",
+  "section": "S2"
+ },
+ {
+  "term": "Looker",
+  "reading": "るっかー",
+  "definition": "Google Cloudのビジネスインテリジェンスプラットフォーム。LookMLによるデータモデリングで指標の定義を一元化し、信頼できる分析や可視化を提供する。",
+  "section": "S2"
+ },
+ {
+  "term": "Pub/Sub",
+  "reading": "ぱぶさぶ",
+  "definition": "Google Cloudのフルマネージドなメッセージングサービス。送信側と受信側を分離し、イベントやストリーミングデータを非同期かつ大規模に配信できる。",
+  "section": "S2"
+ },
+ {
+  "term": "Dataflow",
+  "reading": "でーたふろー",
+  "definition": "Apache Beamベースのサーバーレスなデータ処理サービス。ストリーミングとバッチの両方のパイプラインを統一的に実行でき、自動スケーリングする。",
+  "section": "S2"
+ },
+ {
+  "term": "Managed Service for Apache Spark",
+  "reading": "まねーじどさーびすふぉーあぱっちすぱーく",
+  "definition": "Apache Sparkなどのオープンソースのデータ処理基盤をGoogle Cloudがマネージドで提供するサービス。旧Dataprocに相当し、大規模データ処理やETLに使われる。",
+  "section": "S2"
+ },
+ {
+  "term": "artificial intelligence (AI)",
+  "reading": "えーあい",
+  "definition": "人間の知的活動をコンピュータで実現しようとする技術の総称。推論、認識、言語理解などを含み、機械学習はその主要な実現手法の一つ。",
+  "section": "S3"
+ },
+ {
+  "term": "machine learning (ML)",
+  "reading": "ましんらーにんぐ",
+  "definition": "データからパターンを学習し、予測や分類を行う技術。明示的にルールをプログラムするのではなく、大量のデータからモデルが規則性を見つけ出す。",
+  "section": "S3"
+ },
+ {
+  "term": "generative AI",
+  "reading": "せいせいえーあい",
+  "definition": "学習したデータをもとに、テキスト、画像、音声、コードなどの新しいコンテンツを生成するAI。大規模言語モデルがその基盤として広く使われている。",
+  "section": "S3"
+ },
+ {
+  "term": "data analytics",
+  "reading": "でーたあなりてぃくす",
+  "definition": "データを収集・加工・分析して、傾向や知見を引き出す取り組み。意思決定や業務改善の根拠を得るために行われる。",
+  "section": "S3"
+ },
+ {
+  "term": "business intelligence (BI)",
+  "reading": "びじねすいんてりじぇんす",
+  "definition": "企業のデータを集計・可視化し、経営や業務の意思決定に役立てる仕組みやツール。ダッシュボードやレポートで現状を把握しやすくする。",
+  "section": "S3"
+ },
+ {
+  "term": "data quality",
+  "reading": "でーたのひんしつ",
+  "definition": "データが目的に適している度合い。正確性、完全性、一貫性、適時性、妥当性、一意性などの次元で評価され、分析やAIの信頼性を左右する。",
+  "section": "S3"
+ },
+ {
+  "term": "explainable AI",
+  "reading": "せつめいかのうなえーあい",
+  "definition": "AIの予測や判断の根拠を人間が理解できる形で示す技術や考え方。重要な意思決定にAIを使う際の透明性と信頼の確保に必要とされる。",
+  "section": "S3"
+ },
+ {
+  "term": "responsible AI",
+  "reading": "せきにんあるえーあい",
+  "definition": "公平性、安全性、プライバシー、透明性などに配慮し、AIを倫理的かつ社会的に責任ある形で開発・運用する考え方。Googleも原則を掲げて取り組んでいる。",
+  "section": "S3"
+ },
+ {
+  "term": "Gemini Enterprise Agent Platform",
+  "reading": "じぇみにえんたーぷらいずえーじぇんとぷらっとふぉーむ",
+  "definition": "企業向けにAIエージェントの構築、運用、ガバナンスを行うためのGoogle Cloudのプラットフォーム。旧Vertex AIの後継として位置づけられる統合基盤。",
+  "section": "S3"
+ },
+ {
+  "term": "Vision API",
+  "reading": "びじょんえーぴーあい",
+  "definition": "画像内の物体、文字、顔などを検出・認識するGoogle Cloudの事前学習済みAIサービス。ラベル検出やOCRなどをAPI経由で利用できる。",
+  "section": "S3"
+ },
+ {
+  "term": "Cloud Translation API",
+  "reading": "くらうどとらんすれーしょんえーぴーあい",
+  "definition": "テキストを多数の言語間で機械翻訳するGoogle CloudのAPIサービス。自社で翻訳モデルを作らずに多言語対応を組み込める。",
+  "section": "S3"
+ },
+ {
+  "term": "Speech-to-Text API",
+  "reading": "すぴーちとぅてきすとえーぴーあい",
+  "definition": "音声をテキストに変換するGoogle CloudのAPIサービス。多数の言語に対応し、会議の文字起こしや音声入力などに使われる。",
+  "section": "S3"
+ },
+ {
+  "term": "Gemini",
+  "reading": "じぇみに",
+  "definition": "Googleが開発するマルチモーダルな基盤モデルファミリー。テキスト、画像、音声、動画、コードを横断して理解・生成でき、多くのGoogleサービスやAPIで提供される。",
+  "section": "S3"
+ },
+ {
+  "term": "Agent Studio",
+  "reading": "えーじぇんとすたじお",
+  "definition": "Gemini Enterprise Agent Platform上でAIエージェントを視覚的に構築するための開発環境。コードを書かずにエージェントの流れを設計できる。",
+  "section": "S3"
+ },
+ {
+  "term": "AutoML",
+  "reading": "おーとえむえる",
+  "definition": "機械学習モデルの構築工程を自動化する仕組みやサービス。専門知識が限られていても、自社データでカスタムモデルを学習させられる。",
+  "section": "S3"
+ },
+ {
+  "term": "AI Hypercomputer",
+  "reading": "えーあいはぃぱーこんぴゅーた",
+  "definition": "GPUやTPUなどのアクセラレータ、高速ネットワーク、ストレージを統合したGoogle CloudのAI向けコンピューティング基盤。大規模モデルの学習や推論に使われる。",
+  "section": "S3"
+ },
+ {
+  "term": "GPU",
+  "reading": "じーぴーゆー",
+  "definition": "Graphics Processing Unitの略で、多数の演算を並列処理するチップ。画像処理向けに発展したが、現在はAIの学習や推論の主要な計算資源となっている。",
+  "section": "S3"
+ },
+ {
+  "term": "TPU",
+  "reading": "てぃーぴーゆー",
+  "definition": "Tensor Processing Unitの略で、Googleが機械学習向けに独自設計した専用チップ。行列演算に特化し、大規模な学習や推論を効率よく実行する。",
+  "section": "S3"
+ },
+ {
+  "term": "BigQuery ML",
+  "reading": "びっぐくえりえむえる",
+  "definition": "BigQuery内でSQLを使って機械学習モデルを作成・実行できる機能。データを移動させずに、蓄積したデータで予測や分類を行える。",
+  "section": "S3"
+ },
+ {
+  "term": "large language model (LLM)",
+  "reading": "だいきぼげんごもでる",
+  "definition": "大量のテキストで学習した大規模な言語モデル。文章の理解や生成、要約、質問応答など幅広いタスクをこなし、生成AIの中核技術となっている。",
+  "section": "S3"
+ },
+ {
+  "term": "model training",
+  "reading": "もでるのがくしゅう",
+  "definition": "データを使って機械学習モデルのパラメータを調整し、予測や生成ができるようにする工程。大量の計算資源と質の高い学習データが必要になる。",
+  "section": "S3"
+ },
+ {
+  "term": "inference",
+  "reading": "すいろん",
+  "definition": "学習済みモデルに新しいデータを入力し、予測や生成の結果を得る工程。学習と対になる概念で、実際のサービス提供時に繰り返し実行される。",
+  "section": "S3"
+ },
+ {
+  "term": "hallucination",
+  "reading": "はるしねーしょん",
+  "definition": "生成AIが事実に基づかない内容をもっともらしく生成してしまう現象。対策として根拠データの参照（グラウンディング）や検証が重要とされる。",
+  "section": "S3"
+ },
+ {
+  "term": "prompt",
+  "reading": "ぷろんぷと",
+  "definition": "生成AIに対して与える指示や質問の入力文。書き方によって出力の質が大きく変わるため、目的に応じて工夫するプロンプトエンジニアリングが注目される。",
+  "section": "S3"
+ },
+ {
+  "term": "workload",
+  "reading": "わーくろーど",
+  "definition": "クラウド上で動かすアプリケーションや処理のまとまり。データベース、Webアプリ、バッチ処理など、移行や運用の単位として扱われる。",
+  "section": "S4"
+ },
+ {
+  "term": "retire",
+  "reading": "りたいあ",
+  "definition": "移行戦略の一つで、不要になったシステムやアプリケーションを廃止すること。使われていない資産を止めることでコストと管理負担を減らす。",
+  "section": "S4"
+ },
+ {
+  "term": "retain",
+  "reading": "りていん",
+  "definition": "移行戦略の一つで、システムを当面オンプレミスなど現行環境に残すこと。規制や依存関係の事情で移行しない判断をする場合に選ばれる。",
+  "section": "S4"
+ },
+ {
+  "term": "rehost",
+  "reading": "りほすと",
+  "definition": "移行戦略の一つで、システムをほぼそのままクラウドへ移すこと。リフト＆シフトとも呼ばれ、変更を最小限にして素早く移行できる。",
+  "section": "S4"
+ },
+ {
+  "term": "replatform",
+  "reading": "りぷらっとふぉーむ",
+  "definition": "移行戦略の一つで、基本構成は保ちながらクラウドのマネージドサービス活用など部分的な最適化を行う移行方法。手間と効果のバランスを取る。",
+  "section": "S4"
+ },
+ {
+  "term": "refactor",
+  "reading": "りふぁくた",
+  "definition": "移行戦略の一つで、クラウドの特性を活かせるようアプリケーションの設計やコードを作り替えること。手間はかかるが、スケーラビリティなどの恩恵が大きい。",
+  "section": "S4"
+ },
+ {
+  "term": "reimagine",
+  "reading": "りいまじん",
+  "definition": "移行戦略の一つで、クラウドとAIを前提にビジネスプロセスや製品そのものを根本から再構想すること。単なる移行を超えた変革を目指す。",
+  "section": "S4"
+ },
+ {
+  "term": "virtual machine (VM)",
+  "reading": "かそうましん",
+  "definition": "物理サーバー上でソフトウェアにより再現された仮想的なコンピュータ。1台の物理マシン上で複数の独立した環境を動かせる。",
+  "section": "S4"
+ },
+ {
+  "term": "container",
+  "reading": "こんてな",
+  "definition": "アプリケーションとその実行環境をひとまとめにパッケージ化し、どこでも同じように動かせる技術。仮想マシンより軽量で起動が速いのが特徴。",
+  "section": "S4"
+ },
+ {
+  "term": "microservices",
+  "reading": "まいくろさーびす",
+  "definition": "アプリケーションを小さな独立したサービスの集合として構築する設計手法。各サービスを個別に開発・デプロイ・スケールでき、変更に強い。",
+  "section": "S4"
+ },
+ {
+  "term": "serverless",
+  "reading": "さーばーれす",
+  "definition": "サーバーの管理を利用者が意識せず、コードやクエリの実行単位で課金・スケールするクラウドの形態。イベント駆動の処理に適し、運用負担が小さい。",
+  "section": "S4"
+ },
+ {
+  "term": "Spot VMs",
+  "reading": "すぽっとぶいえむ",
+  "definition": "Compute Engineの余剰容量を使う大幅に割引された仮想マシン。中断される可能性があるため、中断に耐えられるバッチ処理などに適する。",
+  "section": "S4"
+ },
+ {
+  "term": "Kubernetes",
+  "reading": "くーばねてぃす",
+  "definition": "コンテナのデプロイやスケーリング、運用を自動化するオープンソースのオーケストレーション基盤。Googleが開発し公開した技術が元になっている。",
+  "section": "S4"
+ },
+ {
+  "term": "autoscaling",
+  "reading": "おーとすけーりんぐ",
+  "definition": "負荷に応じてリソースの数を自動で増減させる仕組み。急なアクセス増に対応しつつ、閑散時の無駄なコストを抑えられる。",
+  "section": "S4"
+ },
+ {
+  "term": "load balancing",
+  "reading": "ろーどばらんしんぐ",
+  "definition": "複数のサーバーへ通信を分散し、負荷を均等化する仕組み。一部のサーバーへの集中を防ぎ、可用性と性能を保つ。",
+  "section": "S4"
+ },
+ {
+  "term": "Compute Engine",
+  "reading": "こんぴゅーとえんじん",
+  "definition": "Google CloudのIaaS型仮想マシンサービス。CPUやメモリの構成を柔軟に選べ、オンプレミスからの移行先として広く使われる。",
+  "section": "S4"
+ },
+ {
+  "term": "Google Kubernetes Engine (GKE)",
+  "reading": "ぐーぐるくーばねてぃすえんじん",
+  "definition": "Kubernetesをマネージドで提供するGoogle Cloudのサービス。クラスタ運用の負担を軽減し、コンテナ化されたアプリを大規模に実行できる。",
+  "section": "S4"
+ },
+ {
+  "term": "Cloud Run",
+  "reading": "くらうどらん",
+  "definition": "コンテナをサーバーレスで実行するGoogle Cloudのフルマネージドサービス。リクエストに応じて自動スケールし、使った分だけ課金される。",
+  "section": "S4"
+ },
+ {
+  "term": "Cloud Run functions",
+  "reading": "くらうどらんふぁんくしょんず",
+  "definition": "イベントに応じて小さな関数コードを実行するサーバーレスサービス。旧Cloud Functionsに相当し、ファイルアップロードなどのイベントを契機に処理を動かせる。",
+  "section": "S4"
+ },
+ {
+  "term": "AlloyDB Omni",
+  "reading": "あろいでぃーびーおむに",
+  "definition": "AlloyDBをオンプレミスや他のクラウドなど、Google Cloud以外の環境でも動かせる形態。場所を選ばず同じデータベース技術を使える。",
+  "section": "S4"
+ },
+ {
+  "term": "BigQuery Omni",
+  "reading": "びっぐくえりおむに",
+  "definition": "他のクラウドに置かれたデータに対して、データを移動させずにBigQueryの分析を実行できる機能。マルチクラウド環境のデータ分析を一元化する。",
+  "section": "S4"
+ },
+ {
+  "term": "GKE Enterprise",
+  "reading": "じーけーいーえんたーぷらいず",
+  "definition": "複数のクラスタやマルチクラウドにまたがるコンテナ基盤を統合管理するための上位エディション。一貫した運用やセキュリティポリシーの適用を支援する。",
+  "section": "S4"
+ },
+ {
+  "term": "API",
+  "reading": "えーぴーあい",
+  "definition": "Application Programming Interfaceの略で、ソフトウェア同士が機能やデータをやり取りするための接続仕様。システム連携やサービス公開の基盤となる。",
+  "section": "S4"
+ },
+ {
+  "term": "Apigee",
+  "reading": "あぴじー",
+  "definition": "Google CloudのAPI管理プラットフォーム。APIの公開、セキュリティ、流量制御、利用状況の分析などを担い、APIを資産として運用できる。",
+  "section": "S4"
+ },
+ {
+  "term": "DDoS attack",
+  "reading": "でぃーどすこうげき",
+  "definition": "多数の機器から大量の通信を送りつけ、サービスを利用不能にする攻撃。Distributed Denial of Serviceの略で、可用性を損なう代表的な脅威。",
+  "section": "S5"
+ },
+ {
+  "term": "ransomware",
+  "reading": "らんさむうぇあ",
+  "definition": "データを暗号化するなどして使用不能にし、復旧と引き換えに身代金を要求するマルウェア。バックアップや多層防御による対策が重要とされる。",
+  "section": "S5"
+ },
+ {
+  "term": "cryptomining",
+  "reading": "くりぷとまいにんぐ",
+  "definition": "暗号資産のマイニングを指し、セキュリティ文脈では他人のクラウド資源を無断で使って採掘する不正行為を問題とする。請求の急増が兆候になることがある。",
+  "section": "S5"
+ },
+ {
+  "term": "phishing",
+  "reading": "ふぃっしんぐ",
+  "definition": "正規のサービスや組織を装ったメールやサイトで、認証情報や金銭を騙し取る詐欺手口。人的な入り口を狙うため、訓練と多要素認証が有効とされる。",
+  "section": "S5"
+ },
+ {
+  "term": "malware",
+  "reading": "まるうぇあ",
+  "definition": "利用者に害を与える目的で作られた悪意あるソフトウェアの総称。ウイルス、ランサムウェア、スパイウェアなどが含まれる。",
+  "section": "S5"
+ },
+ {
+  "term": "CIA triad",
+  "reading": "しーあいえーとらいあど",
+  "definition": "情報セキュリティの3要素である機密性（Confidentiality）、完全性（Integrity）、可用性（Availability）の総称。セキュリティ対策を考える基本枠組み。",
+  "section": "S5"
+ },
+ {
+  "term": "Data Loss Prevention (DLP)",
+  "reading": "でーたろすぷりべんしょん",
+  "definition": "機密データの検出や保護を行い、外部への漏洩を防ぐ仕組みや考え方。Google CloudではSensitive Data Protectionがその機能を提供する。",
+  "section": "S5"
+ },
+ {
+  "term": "least privilege",
+  "reading": "さいしょうとっけん",
+  "definition": "利用者やシステムには、業務に必要な最小限の権限だけを与える原則。権限の過剰付与を防ぎ、侵害時の被害範囲を小さくする。",
+  "section": "S5"
+ },
+ {
+  "term": "zero trust",
+  "reading": "ぜろとらすと",
+  "definition": "ネットワークの内外を問わず何も信頼せず、すべてのアクセスを検証するセキュリティの考え方。本人確認とデバイスの状態などを都度確認する。",
+  "section": "S5"
+ },
+ {
+  "term": "security posture",
+  "reading": "せきゅりてぃぽすちゃ",
+  "definition": "組織のセキュリティ対策がどの程度整っているかを示す全体的な態勢や状態。設定ミスや脆弱性の有無などを継続的に評価して把握する。",
+  "section": "S5"
+ },
+ {
+  "term": "encryption",
+  "reading": "あんごうか",
+  "definition": "データを第三者が読めない形に変換する技術。保存時（at rest）、転送時（in transit）、使用時（in use）の各状態での暗号化が論点となり、Google Cloudでは保存データはデフォルトで暗号化される。",
+  "section": "S5"
+ },
+ {
+  "term": "authentication",
+  "reading": "にんしょう",
+  "definition": "アクセスしてきた利用者やシステムが、主張する本人であることを確認する手続き。パスワードや多要素認証などが手段となる。",
+  "section": "S5"
+ },
+ {
+  "term": "authorization",
+  "reading": "にんか",
+  "definition": "認証された利用者に対して、どのリソースにどの操作を許可するかを決める仕組み。認証が本人確認、認可は権限の付与という違いがある。",
+  "section": "S5"
+ },
+ {
+  "term": "Identity and Access Management (IAM)",
+  "reading": "あいでんてぃてぃあんどあくせすまねじめんと",
+  "definition": "Google Cloudのリソースへのアクセス権を一元管理する仕組み。誰（メンバー）に、どの役割（ロール）で、どのリソースへの権限を与えるかをポリシーで定める。",
+  "section": "S5"
+ },
+ {
+  "term": "multi-factor authentication (MFA)",
+  "reading": "たようそにんしょう",
+  "definition": "パスワードに加え、スマートフォンやセキュリティキーなど複数の要素で本人確認を行う方式。認証情報が漏れても不正ログインを防ぎやすい。",
+  "section": "S5"
+ },
+ {
+  "term": "SecOps",
+  "reading": "せっくおぷす",
+  "definition": "Security Operationsの略で、脅威の検出、調査、対応を行うセキュリティ運用の活動や体制。セキュリティオペレーションセンター（SOC）の実務を指すこともある。",
+  "section": "S5"
+ },
+ {
+  "term": "threat intelligence",
+  "reading": "きょういじょうほう",
+  "definition": "攻撃者や攻撃手法、脆弱性などに関する知見を収集・分析した情報。防御側が先回りして対策を講じるために活用される。",
+  "section": "S5"
+ },
+ {
+  "term": "Security Command Center",
+  "reading": "せきゅりてぃこまんどせんたー",
+  "definition": "Google Cloudのセキュリティとリスクを一元管理するサービス。設定ミスや脆弱性、脅威の検出結果を集約し、セキュリティ態勢の把握を支援する。",
+  "section": "S5"
+ },
+ {
+  "term": "Google Security Operations",
+  "reading": "ぐーぐるせきゅりてぃおぺれーしょんず",
+  "definition": "脅威の検出、調査、対応を行うためのGoogleのセキュリティ運用プラットフォーム。旧Chronicleに相当し、大規模なセキュリティデータの分析に使われる。",
+  "section": "S5"
+ },
+ {
+  "term": "Google Threat Intelligence",
+  "reading": "ぐーぐるすれっといんてりじぇんす",
+  "definition": "GoogleやMandiant、VirusTotalなどの知見を統合した脅威インテリジェンスサービス。攻撃者の動向を把握し、防御に活かすための情報を提供する。",
+  "section": "S5"
+ },
+ {
+  "term": "Mandiant",
+  "reading": "まんでぃあんと",
+  "definition": "Google傘下のサイバーセキュリティ企業で、インシデント対応や脅威インテリジェンスに強みを持つ。実際の攻撃対応から得た知見が製品やサービスに活かされる。",
+  "section": "S5"
+ },
+ {
+  "term": "VirusTotal",
+  "reading": "ういるすとーたる",
+  "definition": "ファイルやURLを多数のセキュリティ製品で検査し、結果を共有するGoogleのサービス。マルウェア分析や脅威調査の基盤として広く使われる。",
+  "section": "S5"
+ },
+ {
+  "term": "Model Armor",
+  "reading": "もでるあーまー",
+  "definition": "AIアプリケーションを守るためのGoogle Cloudのサービス。プロンプトインジェクションや機密データの漏洩など、生成AI特有の脅威を検出・防御する。",
+  "section": "S5"
+ },
+ {
+  "term": "AI Protection",
+  "reading": "えーあいぷろてくしょん",
+  "definition": "AIのワークロードやモデル、データをライフサイクル全体で保護するためのGoogle Cloudのセキュリティ機能群。AI資産の発見から脅威検出までを担う。",
+  "section": "S5"
+ },
+ {
+  "term": "Cloud Armor",
+  "reading": "くらうどあーまー",
+  "definition": "Google CloudのWebアプリケーション向けセキュリティサービス。DDoS攻撃の緩和やWAF機能により、外部公開サービスを攻撃から守る。",
+  "section": "S5"
+ },
+ {
+  "term": "Sensitive Data Protection",
+  "reading": "せんしてぃぶでーたぷろてくしょん",
+  "definition": "個人情報などの機密データを検出、分類、保護するGoogle Cloudのサービス。旧Cloud DLPに相当し、マスキングや削除などの処理も行える。",
+  "section": "S5"
+ },
+ {
+  "term": "Confidential Computing",
+  "reading": "こんふぃでんしゃるこんぴゅーてぃんぐ",
+  "definition": "使用中（処理中）のデータも暗号化したまま計算する技術。クラウド事業者からもデータを保護でき、機密性の高い処理に適する。",
+  "section": "S5"
+ },
+ {
+  "term": "Identity-Aware Proxy (IAP)",
+  "reading": "あいでんてぃてぃあうぇあぷろきし",
+  "definition": "アプリケーションへのアクセスを、ネットワークではなくIDとコンテキストで制御するGoogle Cloudの仕組み。VPNなしにゼロトラストなアクセスを実現する。",
+  "section": "S5"
+ },
+ {
+  "term": "digital sovereignty",
+  "reading": "でじたるそぶりんてぃ",
+  "definition": "自国や自組織のデータとシステムに対する主権的な統制を確保する考え方。データの保管場所や運用主体、法域への対応が論点になる。",
+  "section": "S5"
+ },
+ {
+  "term": "data residency",
+  "reading": "でーたれじでんしー",
+  "definition": "データを特定の国や地域の中に保管するという要件や考え方。法規制や契約上の要請から、リージョン選択の判断材料になる。",
+  "section": "S5"
+ },
+ {
+  "term": "CapEx",
+  "reading": "きゃぺっくす",
+  "definition": "Capital Expenditureの略で、設備投資にかかる資本的支出。自社データセンターの構築などが該当し、クラウド移行で削減が論点になる。",
+  "section": "S6"
+ },
+ {
+  "term": "OpEx",
+  "reading": "おぺっくす",
+  "definition": "Operating Expenditureの略で、日々の運用にかかる経費。クラウド利用料は使った分を払うOpEx型であり、初期投資を抑えやすい。",
+  "section": "S6"
+ },
+ {
+  "term": "TCO",
+  "reading": "てぃーしーおー",
+  "definition": "Total Cost of Ownershipの略で、導入費だけでなく運用、保守、人員などを含めた総保有コスト。クラウドとオンプレミスの比較に用いられる。",
+  "section": "S6"
+ },
+ {
+  "term": "financial governance",
+  "reading": "ふぁいなんしゃるがばなんす",
+  "definition": "クラウド利用にかかる費用を、予算やポリシーで統制する仕組み。コストの可視化と責任の明確化により、無駄な支出を防ぐ。FinOpsの考え方とも関係する。",
+  "section": "S6"
+ },
+ {
+  "term": "resource hierarchy",
+  "reading": "りそーすかいそう",
+  "definition": "Google Cloudのリソースを組織、フォルダ、プロジェクトの階層で管理する構造。上位のポリシーや権限が下位に継承され、統制の基盤になる。",
+  "section": "S6"
+ },
+ {
+  "term": "quota",
+  "reading": "くおーた",
+  "definition": "プロジェクトごとに定められたリソース利用量の上限。誤った大量利用や予期せぬ課金を防ぐ役割があり、必要に応じて引き上げを申請できる。",
+  "section": "S6"
+ },
+ {
+  "term": "budget alert",
+  "reading": "よさんあーと",
+  "definition": "Cloud Billingの予算に対して、実績や予測が一定割合に達したときに通知する仕組み。コストの想定外の増加を早期に察知するために使う。",
+  "section": "S6"
+ },
+ {
+  "term": "Cloud Billing",
+  "reading": "くらうどびりんぐ",
+  "definition": "Google Cloudの利用料金を管理する仕組みやサービス。請求先アカウントをプロジェクトに紐づけ、予算設定やコストレポートの確認を行う。",
+  "section": "S6"
+ },
+ {
+  "term": "Cloud Monitoring",
+  "reading": "くらうどもにたりんぐ",
+  "definition": "Google Cloudのリソースやアプリケーションの指標を収集、可視化し、アラートを発するサービス。ダッシュボードで状態を把握し、異常を早期に検知する。",
+  "section": "S6"
+ },
+ {
+  "term": "Cloud Logging",
+  "reading": "くらうどろぎんぐ",
+  "definition": "Google Cloudのログを一元的に収集、保存、検索、分析するサービス。トラブル調査や監査のために、システムの記録を横断的に確認できる。",
+  "section": "S6"
+ },
+ {
+  "term": "Cloud Trace",
+  "reading": "くらうどとれーす",
+  "definition": "分散システムのリクエストの流れを追跡し、どこで時間がかかっているかを分析するサービス。レイテンシのボトルネック特定に使われる。",
+  "section": "S6"
+ },
+ {
+  "term": "Cloud Profiler",
+  "reading": "くらうどぷろふぁいら",
+  "definition": "本番環境のアプリケーションがCPUやメモリをどう使っているかを継続的に計測するサービス。性能改善やコスト削減の手がかりを得られる。",
+  "section": "S6"
+ },
+ {
+  "term": "Error Reporting",
+  "reading": "えらーれぽーてぃんぐ",
+  "definition": "アプリケーションで発生したエラーを集約し、新しいエラーの発生を通知するサービス。同じエラーをまとめて表示し、障害対応を効率化する。",
+  "section": "S6"
+ },
+ {
+  "term": "high availability",
+  "reading": "こうかようせい",
+  "definition": "障害が発生してもサービスを止めずに提供し続けられる度合い。複数のゾーンへの分散配置や自動フェイルオーバーなどで実現する。",
+  "section": "S6"
+ },
+ {
+  "term": "redundancy",
+  "reading": "じょうちょうせい",
+  "definition": "同じ役割を持つリソースを複数用意し、一部が故障しても全体が動き続けるようにする冗長化の考え方。可用性を高める基本手法の一つ。",
+  "section": "S6"
+ },
+ {
+  "term": "four golden signals",
+  "reading": "よんつのごーるでんしぐなる",
+  "definition": "SREで重視される監視の4指標で、レイテンシ（遅延）、トラフィック（需要）、エラー（失敗率）、サチュレーション（飽和度）を指す。利用者影響の把握に用いられる。",
+  "section": "S6"
+ },
+ {
+  "term": "DevOps",
+  "reading": "でぶおぷす",
+  "definition": "開発（Development）と運用（Operations）が連携し、ソフトウェアを迅速かつ信頼性高く提供し続けるための文化や実践。自動化や継続的デリバリーが柱となる。",
+  "section": "S6"
+ },
+ {
+  "term": "SRE",
+  "reading": "えすあーるいー",
+  "definition": "Site Reliability Engineeringの略で、ソフトウェア工学の手法でシステムの信頼性を高めるGoogle発祥の実践。自動化と計測を重視し、障害対応と改善を両立させる。",
+  "section": "S6"
+ },
+ {
+  "term": "SLI",
+  "reading": "えすえるあい",
+  "definition": "Service Level Indicatorの略で、サービスの信頼性を測る具体的な指標。リクエストの成功率や応答時間の分布などが例となる。",
+  "section": "S6"
+ },
+ {
+  "term": "SLO",
+  "reading": "えすえるおー",
+  "definition": "Service Level Objectiveの略で、SLIに対して組織が内部で定める目標値。例えば成功率99.9%のように定め、信頼性と開発速度のバランスを取る基準になる。",
+  "section": "S6"
+ },
+ {
+  "term": "SLA",
+  "reading": "えすえるえー",
+  "definition": "Service Level Agreementの略で、提供者が利用者と正式に合意するサービス水準。未達の場合の返金などの条件を含む契約上の取り決めであり、SLOより緩やかに設定されることが多い。",
+  "section": "S6"
+ },
+ {
+  "term": "Cloud VPC",
+  "reading": "くらうどぶいぴーしー",
+  "definition": "Google Cloud 上に構築する仮想ネットワーク（Virtual Private Cloud）。サブネットやファイアウォールルールでリソース間の通信を分離・制御し、ネットワーク層の防御を担う。",
+  "section": "S5"
+ },
+ {
+  "term": "Cloud Interconnect",
+  "reading": "くらうどいんたーこねくと",
+  "definition": "オンプレミスのデータセンターと Google Cloud を専用線やパートナー回線で直接接続するサービス。インターネットを経由しない、安定した閉域接続を提供する。",
+  "section": "S5"
+ },
+ {
+  "term": "secure by design",
+  "reading": "せきゅあばいでざいん",
+  "definition": "製品や基盤の設計段階からセキュリティを組み込む考え方。Google は自社設計のハードウェアや多層防御を前提とした基盤によってこれを実践している。",
+  "section": "S5"
+ }
+]

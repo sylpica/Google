@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Cloud 資格学習マスター</title>
+<meta name="description" content="Cloud Digital Leader / Generative AI Leader 学習アプリ">
+<meta name="theme-color" id="meta-theme-color" content="#1a73e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--blue:#1a73e8;--blue-d:#1557b0;--ink:#202124;--mut:#5f6368;--line:#dadce0;--bg:#f8f9fa;--card:#fff;--ok:#137333;--okbg:#e6f4ea;--ng:#b3261e;--ngbg:#fce8e6;--warn:#b06000;--radius:10px;--track:#e8eaed;--tagbg:#e8f0fe;--diagrambg:#f1f6fe;--diagrambd:#c2d7f5;--svgbox:#d3e3fd;--svgbox2:#a8c7fa;--svgok:#e6f4ea;--svgng:#fce8e6}
+:root[data-theme="dark"]{--blue:#8ab4f8;--blue-d:#6ea8f0;--ink:#e8eaed;--mut:#9aa0a6;--line:#3c4043;--bg:#202124;--card:#2d2e30;--ok:#81c995;--okbg:#23402e;--ng:#f28b82;--ngbg:#4a2623;--warn:#fdd663;--track:#3c4043;--tagbg:#26364d;--diagrambg:#26303d;--diagrambd:#3d5a80;--svgbox:#3a4a63;--svgbox2:#31435f;--svgok:#23402e;--svgng:#4a2623}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;overflow-wrap:break-word;word-break:normal}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #8ab4f8;outline-offset:2px}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-inner{max-width:960px;margin:0 auto;padding:4px 16px;display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+.app-title{font-size:15px;font-weight:700;margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode-switch{display:flex;flex-wrap:nowrap;gap:0;border:1px solid var(--line);border-radius:999px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;max-width:100%}
+.mode-switch::-webkit-scrollbar{display:none}
+.mode-switch button{flex:0 0 auto}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.mode-switch button{border:0;background:var(--card);padding:3px 9px;min-height:36px;min-width:0;font-size:13.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.mode-switch button[aria-pressed="true"]{background:var(--blue);color:#fff}
+nav.tabs{max-width:960px;margin:0 auto;padding:0 16px 4px;display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;min-height:38px;min-width:0;font-size:13.5px;white-space:nowrap;flex:0 0 auto;color:var(--ink)}
+nav.tabs button[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:960px;margin:0 auto;padding:8px 16px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 12px;margin-bottom:9px}
+h2{font-size:17px;margin:0 0 7px} h3{font-size:15px;margin:10px 0 4px}
+p{margin:6px 0} ul{margin:6px 0;padding-left:20px} li{margin:2px 0}
+.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:7px}
+.stat{background:var(--bg);border-radius:8px;padding:7px 9px}
+.stat b{font-size:19px;display:block;line-height:1.3}
+.bar{height:7px;background:var(--track);border-radius:99px;overflow:hidden;margin:4px 0 1px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 10px;min-height:32px;min-width:56px;font-size:13.5px}
+.chips button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:7px 14px;min-height:36px;font-weight:600;min-width:80px}
+.btn:hover{background:var(--blue-d)} .btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)} .btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;align-items:center}
+.choice{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;background:var(--card);color:var(--ink);width:100%;text-align:left}
+.choice input{margin-top:4px;flex:0 0 auto}
+.choice span{flex:1 1 auto;min-width:0}
+.choice.correct{border-color:var(--ok);background:var(--okbg)} .choice.wrong{border-color:var(--ng);background:var(--ngbg)}
+.feedback{border-radius:9px;padding:9px 10px;margin-top:8px}
+.feedback.ok{background:var(--okbg)} .feedback.ng{background:var(--ngbg)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px}
+.tag{background:var(--tagbg);color:var(--blue-d);border-radius:99px;padding:1px 9px;font-size:12.5px;white-space:nowrap}
+input[type="search"],input[type="text"]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
+.term{border-bottom:1px solid var(--line);padding:6px 2px} .term:last-child{border-bottom:0}
+.term b{font-size:15px}
+.flash{min-height:148px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:7px;cursor:pointer;width:100%;background:var(--card);color:var(--ink);border:2px solid var(--blue);border-radius:var(--radius);padding:14px}
+.flash .big{font-size:20px;font-weight:700}
+figure.diagram{margin:9px 0;background:var(--diagrambg);border:1px solid var(--diagrambd);border-radius:9px;padding:9px}
+figure.diagram svg{width:100%;height:auto;display:block}
+figure.diagram figcaption{font-size:13.5px;color:var(--ink);margin-top:5px}
+.lesson-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0}
+.lesson-item span{flex:1 1 220px;min-width:200px}
+.timer{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--ng)}
+.overview{display:flex;flex-wrap:wrap;gap:5px}
+.overview button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0}
+.overview button.done{background:var(--tagbg);border-color:var(--blue)} .overview button.cur{outline:3px solid var(--blue)} .overview button.flag{border-color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
+table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+footer{max-width:960px;margin:0 auto;padding:6px 16px 18px;color:var(--mut);font-size:12px}
+.review{border-top:1px solid var(--line);padding:8px 0}
+.bmbtn{border:1px solid var(--line);background:var(--card);color:var(--warn);border-radius:999px;padding:3px 10px;min-height:32px;font-size:14px;white-space:nowrap}
+.bmbtn[aria-pressed="true"]{background:var(--tagbg);border-color:var(--warn)}
+.listrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:5px 0}
+.listrow span{flex:1 1 200px;min-width:160px}
+.term-link{color:var(--blue-d);border-bottom:1px dotted var(--blue);cursor:pointer}
+.term-mark{border-bottom:1px dotted var(--mut)}
+.flash{touch-action:pan-y}
+.srcnote{margin-top:10px;font-size:12px}
+.lesson-meta{background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13.5px}
+.lesson-img{margin:10px 0}
+.lesson-img img{width:100%;height:auto;border-radius:10px;display:block}
+.lesson-img figcaption{font-size:12.5px;color:var(--mut);margin-top:4px;text-align:center}
+.lesson-meta p{margin:3px 0}
+.lesson-meta ul{margin:2px 0;padding-left:18px}
+.lesson-meta li{margin:1px 0}
+.misconceptions{font-size:13.5px;margin-top:10px}
+.misconceptions ul{margin:3px 0;padding-left:18px}
+.misconceptions li{margin:1px 0}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.modal-back[hidden]{display:none}
+.modal-sheet{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 0 0;max-width:640px;width:100%;max-height:82vh;overflow:auto;padding:16px}
+@media (min-width:640px){.modal-back{align-items:center;padding:16px}.modal-sheet{border-radius:14px}}
+@media (max-width:480px){.top-inner,main{padding-left:12px;padding-right:12px} nav.tabs{padding-left:12px;padding-right:12px} .app-title{font-size:13.5px} .mode-switch button{padding:3px 7px;font-size:12.5px} nav.tabs button{padding:3px 8px;font-size:12.5px} .btn{min-width:0;flex:1 1 auto} .flash .big{font-size:18px} .card{padding:10px} .grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1 class="app-title">Google Cloud 資格学習マスター</h1>
+    <div class="mode-switch" id="mode-switch" role="group" aria-label="モード切替"></div>
+  </div>
+  <nav class="tabs" aria-label="主要メニュー" id="tabs"></nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer>
+  <p>本アプリの問題・解説は公式試験ガイドの範囲に基づくオリジナル作成だ。Google Cloud の公式合格点は公開されていないため、模試の70%は学習上の目安だ。製品名・資格名は各権利者の商標だ。本アプリは Google とは関係のない学習支援ツールだ。</p>
+</footer>
+<div id="term-modal" class="modal-back" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+    <div class="qmeta"><span class="tag" id="tm-sec"></span></div>
+    <h2 id="tm-title"></h2>
+    <p class="mut" id="tm-reading"></p>
+    <p id="tm-def"></p>
+    <div class="btnrow"><button type="button" class="btn sec" id="tm-glossary">用語集で開く</button><button type="button" class="btn" id="tm-close">閉じる</button></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+"use strict";
+const DATA = window.APP_DATA;
+if(!DATA){ document.getElementById('view').innerHTML = '<div class="card"><h2>データを読み込めなかった</h2><p>data.js が同じフォルダにあるか確認すること。</p></div>'; throw new Error('APP_DATA missing'); }
+const MODE_IDS = Object.keys(DATA.meta || {cdl:{}, genai:{}});
+const SHORTS = {cdl:'CDL', genai:'GenAI Leader', nlm:'NotebookLM', gcloud:'Google Cloud', all:'全部統合'};
+function shortLabel(id){ const m = DATA.meta[id]||{}; return m.short || SHORTS[id] || id; }
+const LS_KEY = 'google-cloud-master:state:v1';
+const SCHEMA_VERSION = 2;
+const BACKUP_KEY = LS_KEY + ':backup';
+const VIEWS = [['dashboard','ダッシュボード'],['lessons','レッスン'],['practice','問題演習'],['review','復習'],['saved','保存'],['mock','模試'],['glossary','用語集'],['cards','単語帳'],['stats','分析'],['settings','設定']];
+let state = loadState();
+let view = 'dashboard';
+let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, phase:'setup', session:null, reviewIdx:0};
+let mock = null; // {ids, answers:{}, idx, endsAt, timerId, submitted, result}
+let cardState = {section:'ALL', idx:0, flipped:false, phase:'setup', session:null, shuffle:true, resultFilter:'ALL'};
+let glossary = {q:'', section:'ALL', filter:'ALL'};
+let currentLesson = null;
+
+function perMode(make){ const o={}; MODE_IDS.forEach(id=>{ o[id]=make(); }); return o; }
+function defaultState(){ return {schemaVersion:SCHEMA_VERSION, mode:'cdl', answers:perMode(()=>({})), known:perMode(()=>[]), mockHistory:[], lessonsRead:perMode(()=>[]), settings:{theme:'system', startMode:'last', shuffleChoices:false, cardStart:'front'}, bookmarks:perMode(()=>[]), mistakes:perMode(()=>[]), srs:perMode(()=>({})), first:perMode(()=>({})), attempts:perMode(()=>({})), cardLevel:perMode(()=>({})), termBookmarks:perMode(()=>[])}; }
+function backupCorrupt(raw){ try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e){} }
+function loadState(){ const d = defaultState(); let raw=null; try{ raw = localStorage.getItem(LS_KEY); const s = raw? JSON.parse(raw): null; if(s && s.mode && s.answers){ const merged = Object.assign(d, s); merged.schemaVersion = SCHEMA_VERSION; merged.settings = Object.assign({theme:'system', startMode:'last', shuffleChoices:false, cardStart:'front'}, s.settings||{}); MODE_IDS.forEach(id=>{ merged.answers[id] = (s.answers && s.answers[id] && typeof s.answers[id]==='object')? s.answers[id]:{}; merged.known[id] = (s.known && Array.isArray(s.known[id]))? s.known[id]:[]; merged.lessonsRead[id] = (s.lessonsRead && Array.isArray(s.lessonsRead[id]))? s.lessonsRead[id]:[]; merged.bookmarks[id] = (s.bookmarks && Array.isArray(s.bookmarks[id]))? s.bookmarks[id]:[]; merged.mistakes[id] = (s.mistakes && Array.isArray(s.mistakes[id]))? s.mistakes[id]:[]; merged.srs[id] = (s.srs && s.srs[id] && typeof s.srs[id]==='object')? s.srs[id]:{}; merged.first[id] = (s.first && s.first[id] && typeof s.first[id]==='object')? s.first[id]:{}; merged.attempts[id] = (s.attempts && s.attempts[id] && typeof s.attempts[id]==='object')? s.attempts[id]:{}; merged.cardLevel[id] = (s.cardLevel && s.cardLevel[id] && typeof s.cardLevel[id]==='object')? s.cardLevel[id]:{}; merged.termBookmarks[id] = (s.termBookmarks && Array.isArray(s.termBookmarks[id]))? s.termBookmarks[id]:[]; }); if(!Array.isArray(merged.mockHistory)) merged.mockHistory=[]; return merged; } if(raw) backupCorrupt(raw); }catch(e){ backupCorrupt(raw); } return d; }
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+/* settings: theme + start mode */
+if(MODE_IDS.includes(state.settings.startMode)){ state.mode = state.settings.startMode; }
+if(!MODE_IDS.includes(state.mode)){ state.mode = MODE_IDS[0] || 'cdl'; }
+const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : {matches:false};
+function resolvedTheme(){ const t = state.settings.theme||'system'; if(t==='dark') return 'dark'; if(t==='light') return 'light'; return darkMQ.matches? 'dark':'light'; }
+function applyTheme(){ const th = resolvedTheme(); if(th==='dark') document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.removeAttribute('data-theme'); const meta=document.getElementById('meta-theme-color'); if(meta) meta.setAttribute('content', th==='dark'? '#202124':'#1a73e8'); }
+if(darkMQ.addEventListener) darkMQ.addEventListener('change', ()=>{ if((state.settings.theme||'system')==='system') applyTheme(); });
+applyTheme();
+function cardStartFlipped(){ return (state.settings && state.settings.cardStart)==='back'; }
+cardState.flipped = cardStartFlipped();
+/* bookmarks / mistakes helpers */
+const bmList = () => state.bookmarks[mode()];
+const mkList = () => state.mistakes[mode()];
+function toggleBookmark(id){ const a=bmList(); const i=a.indexOf(id); if(i>=0) a.splice(i,1); else a.push(id); save(); }
+/* SRS (SM-2系の簡易スケジュール): 間隔ラダー 1→3→7→14→30日。進む条件と卒業は recordMistake のルールに従う */
+const SRS_LADDER = [1,3,7,14,30];
+function dateStr(offsetDays){ const d=new Date(); d.setDate(d.getDate()+(offsetDays||0)); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const srsMap = () => state.srs[mode()];
+/* 間違いの記憶ルール（ユーザー決定 2026-12-02）: 間違えたら登録され、解き直しの正解では消えない・進まない。
+   間隔が進むのは復習モードで期限到来後に正解したときだけ。最終段の正解で卒業（リストから外れる）。 */
+function recordMistake(id, correct, advance){
+  const a=mkList(); const i=a.indexOf(id); const srs=srsMap();
+  if(!correct){
+    if(i<0) a.push(id);
+    srs[id] = {interval:1, due:dateStr(1), reps:0};
+    return;
+  }
+  if(!advance || i<0) return;
+  const cur = srs[id];
+  if(!cur){ srs[id] = {interval:3, due:dateStr(3), reps:1}; return; }
+  const idx = SRS_LADDER.indexOf(cur.interval);
+  if(idx<0 || idx>=SRS_LADDER.length-1){ a.splice(i,1); delete srs[id]; }
+  else { const nx = SRS_LADDER[idx+1]; srs[id] = {interval:nx, due:dateStr(nx), reps:(cur.reps||0)+1}; }
+}
+function srsDueCount(){ const t=dateStr(0); return mkList().filter(id=>{ const s=srsMap()[id]; return !s || s.due<=t; }).length; }
+function recordAttempt(id, correct){
+  const f=state.first[mode()]; if(!(id in f)) f[id]=!!correct;
+  const at=state.attempts[mode()]; const cur=at[id]||{n:0,ok:0}; cur.n++; if(correct) cur.ok++; at[id]=cur;
+}
+const mode = () => state.mode;
+const M = () => DATA.meta[mode()];
+const Qs = () => DATA[mode()].questions;
+const Ts = () => DATA[mode()].terms;
+const Ls = () => DATA[mode()].lessons;
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function isCorrect(q, sel){ const ans = Array.isArray(q.answer)? q.answer : [q.answer]; const s = (sel||[]).slice().sort((x,y)=>x-y); return s.length===ans.length && s.every((v,i)=>v===ans.slice().sort((x,y)=>x-y)[i]); }
+function ansText(q){ const ans = Array.isArray(q.answer)? q.answer : [q.answer]; return ans.map(i=>q.choices[i]).join(' / '); }
+
+/* ---------- term links (L2) ---------- */
+const termIndexCache = {};
+function termVariants(){
+  const key = mode();
+  if(termIndexCache[key]) return termIndexCache[key];
+  const map = new Map();
+  const add = (v,t,kind)=>{ v = (v||'').trim(); if(v.length>=2 && !map.has(v)) map.set(v, {t, kind:kind||'name'}); };
+  const hira2kata = s => s.replace(/[ぁ-ん]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60));
+  for(const t of Ts()){
+    add(t.term, t);
+    const m = String(t.term).match(/^(.*?)[（(]([^（）()]+)[）)]$/);
+    if(m){ add(m[1], t); add(m[2], t); }
+    /* 読み（カタカナ表記）もバリアントにする。本文がカタカナ表記のモード（gcloud等）でもリンクが付くように */
+    const r = (t.reading||'').trim();
+    if(r.length>=3 && /^[ぁ-んァ-ヶー]+$/.test(r)){ add(r, t, 'kana'); add(hira2kata(r), t, 'kata'); }
+  }
+  const variants = [...map.entries()].map(([v,info])=>({v, t:info.t, kind:info.kind, lower: v.toLowerCase(), ascii: /^[\x00-\x7F]+$/.test(v)}));
+  variants.sort((a,b)=>b.v.length-a.v.length);
+  termIndexCache[key] = variants;
+  return variants;
+}
+/* テキスト中の用語を用語集へのリンク（clickable=true）または視覚マークのみ（false）に変換する。用語の前後に空白は足さない */
+function linkTermsHTML(text, clickable){
+  const variants = termVariants();
+  const src = String(text==null?'':text);
+  if(!variants.length) return esc(src);
+  let out='', i=0;
+  while(i<src.length){
+    let hit=null;
+    for(const e of variants){
+      const v=e.v;
+      if(i+v.length>src.length) continue;
+      if(src.substr(i,v.length)===v || (e.ascii && src.substr(i,v.length).toLowerCase()===e.lower)){ hit=e; break; }
+    }
+    if(hit){
+      if(hit.ascii){
+        const before = i>0? src[i-1]:''; const after = i+hit.v.length<src.length? src[i+hit.v.length]:'';
+        if(/[A-Za-z0-9]/.test(before) || /[A-Za-z0-9]/.test(after)){ out+=esc(src[i]); i++; continue; }
+      }
+      if(hit.kind==='kata'){
+        /* カタカナ複合語の途中（例：データセンター内の「データ」）ではリンクしない */
+        const before = i>0? src[i-1]:''; const after = i+hit.v.length<src.length? src[i+hit.v.length]:'';
+        if(/[ァ-ヶー]/.test(before) || /[ァ-ヶー]/.test(after)){ out+=esc(src[i]); i++; continue; }
+      }
+      const matched = src.substr(i, hit.v.length);
+      out += clickable
+        ? `<span class="term-link" data-term="${esc(hit.t.term)}" role="button" tabindex="0">${esc(matched)}</span>`
+        : `<span class="term-mark">${esc(matched)}</span>`;
+      i += hit.v.length;
+    } else { out += esc(src[i]); i++; }
+  }
+  return out;
+}
+let lastTermName = null;
+function openTerm(name){
+  const t = Ts().find(x=>x.term===name); if(!t) return;
+  lastTermName = t.term;
+  document.getElementById('tm-sec').textContent = t.section + (M().sections[t.section]? ' '+M().sections[t.section] : '');
+  document.getElementById('tm-title').textContent = t.term;
+  const rd = document.getElementById('tm-reading'); rd.textContent = t.reading? '（'+t.reading+'）' : ''; rd.style.display = t.reading? '' : 'none';
+  document.getElementById('tm-def').textContent = t.definition;
+  document.getElementById('term-modal').hidden = false;
+  document.getElementById('tm-close').focus();
+}
+function closeTerm(){ document.getElementById('term-modal').hidden = true; }
+
+/* ---------- 出典表示 (L7) ---------- */
+const MODE_SOURCES = {
+  cdl: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader、2026-08-12改定版）・Google Cloud 公式ドキュメント／確認日：2026-11-26',
+  genai: '出典：Google Cloud 公式試験ガイド（Generative AI Leader）・Google Cloud 公式ドキュメント／確認日：2026-11-26',
+  nlm: '出典：NotebookLM 公式ヘルプ（Google 公式ヘルプ）／確認日：2026-11-26',
+  gcloud: '出典：Google Cloud 公式ドキュメント／確認日：2026-11-26',
+  all: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader 2026-08-12改定版／Generative AI Leader）・Google Cloud 公式ドキュメント・NotebookLM 公式ヘルプ／確認日：2026-11-26'
+};
+function sourceNote(){ const s = MODE_SOURCES[mode()]; return s? `<p class="mut srcnote">${esc(s)}</p>` : ''; }
+function summaryLink(){ return `<div class="btnrow"><a class="btn sec" href="summary.pdf" target="_blank" rel="noopener">要点まとめPDFを開く</a></div>`; }
+/* レッスンの学習メタ（L9）: 前提知識・到達目標は本文の前、よくある誤解は本文の後ろに簡潔に表示 */
+function lessonMetaHTML(l){
+  const mt = l && l.meta; if(!mt) return {pre:'', post:''};
+  const arr = a => Array.isArray(a)? a.filter(x=>x && String(x).trim()) : [];
+  const pre = arr(mt.prerequisites), goals = arr(mt.goals), mis = arr(mt.misconceptions);
+  const lt = s => linkTermsHTML(s, true);
+  const preHTML = (pre.length || goals.length)
+    ? `<div class="lesson-meta">${pre.length? `<p><b>前提知識：</b>${pre.map(lt).join('／')}</p>`:''}${goals.length? `<p><b>到達目標</b></p><ul>${goals.map(g=>`<li>${lt(g)}</li>`).join('')}</ul>`:''}</div>` : '';
+  const postHTML = mis.length? `<div class="misconceptions"><h3>よくある誤解</h3><ul>${mis.map(x=>`<li>${lt(x)}</li>`).join('')}</ul></div>` : '';
+  return {pre: preHTML, post: postHTML};
+}
+
+/* ---------- diagram ---------- */
+function diagramSVG(caption){
+  const c = caption;
+  let boxes = null, kind = 'branch';
+  if(/比較|オンプレミス.*クラウド|違い/.test(c)){ kind='compare'; boxes=['オンプレミス','クラウド']; }
+  else if(/階層|ヒエラルキー|リソース階層/.test(c)){ kind='stack'; boxes=['組織','フォルダ','プロジェクト','リソース']; }
+  else if(/層|レイヤー|landscape|スタック/.test(c)){ kind='stack'; boxes = (c.match(/インフラ|モデル|プラットフォーム|エージェント|アプリ/) ? ['アプリケーション','エージェント','プラットフォーム','モデル','インフラ'] : ['アプリ層','プラットフォーム層','データ層','インフラ層']); }
+  else if(/ライフサイクル|サイクル|循環/.test(c)){ kind='flow'; boxes=['データ収集','前処理','学習','デプロイ','運用・監視']; }
+  else if(/RAG|検索拡張|グラウンディング|grounding/i.test(c)){ kind='flow'; boxes=['質問','検索（根拠）','基盤モデル','根拠付き回答']; }
+  else if(/フロー|流れ|パイプライン|サプライチェーン|手順|ステップ|移行/.test(c)){ kind='flow'; boxes=['入力','処理','保存・分析','活用']; }
+  else if(/セキュリティ|防御|多層|責任共有/.test(c)){ kind='stack'; boxes=['アプリ / エージェント','プラットフォーム','データ','インフラ']; }
+  else { const words = c.split(/[、・／\/とやからへにをはがの]/).map(x=>x.trim()).filter(x=>x.length>=2 && x.length<=10).slice(0,4); boxes = words.length>=3 ? words : ['概念','仕組み','活用','効果']; }
+  let inner='';
+  if(kind==='stack'){
+    boxes.forEach((b,i)=>{ const y=12+i*44; inner += `<rect x="90" y="${y}" width="220" height="36" rx="8" fill="${i%2?'#a8c7fa':'#d3e3fd'}" stroke="#1a73e8"/><text x="200" y="${y+23}" text-anchor="middle" font-size="14" fill="#202124">${esc(b)}</text>`; });
+    return `<svg viewBox="0 0 400 ${boxes.length*44+16}" role="img" aria-label="${esc(caption)}">${inner}</svg>`;
+  }
+  if(kind==='compare'){
+    inner = `<rect x="20" y="30" width="165" height="80" rx="10" fill="#fce8e6" stroke="#b3261e"/><text x="102" y="65" text-anchor="middle" font-size="15" fill="#202124">${esc(boxes[0])}</text><text x="102" y="90" text-anchor="middle" font-size="12" fill="#5f6368">所有・運用負荷大</text><rect x="215" y="30" width="165" height="80" rx="10" fill="#e6f4ea" stroke="#137333"/><text x="297" y="65" text-anchor="middle" font-size="15" fill="#202124">${esc(boxes[1])}</text><text x="297" y="90" text-anchor="middle" font-size="12" fill="#5f6368">利用・拡張が容易</text><text x="200" y="76" text-anchor="middle" font-size="16" fill="#202124">→</text>`;
+    return `<svg viewBox="0 0 400 140" role="img" aria-label="${esc(caption)}">${inner}</svg>`;
+  }
+  if(kind==='flow'){
+    const w = Math.floor(380/boxes.length);
+    boxes.forEach((b,i)=>{ const x=10+i*w; inner += `<rect x="${x}" y="35" width="${w-10}" height="52" rx="9" fill="#d3e3fd" stroke="#1a73e8"/><text x="${x+(w-10)/2}" y="66" text-anchor="middle" font-size="12.5" fill="#202124">${esc(b)}</text>` + (i<boxes.length-1?`<text x="${x+w-6}" y="66" font-size="14" fill="#202124">›</text>`:''); });
+    return `<svg viewBox="0 0 400 120" role="img" aria-label="${esc(caption)}">${inner}</svg>`;
+  }
+  inner = `<circle cx="200" cy="70" r="30" fill="#1a73e8"/><text x="200" y="75" text-anchor="middle" font-size="13" fill="#fff">中核</text>`;
+  boxes.slice(0,4).forEach((b,i)=>{ const pos=[[55,25],[290,25],[55,105],[290,105]][i]; inner += `<line x1="200" y1="70" x2="${pos[0]+45}" y2="${pos[1]+14}" stroke="#1a73e8"/><rect x="${pos[0]}" y="${pos[1]}" width="90" height="28" rx="8" fill="#d3e3fd" stroke="#1a73e8"/><text x="${pos[0]+45}" y="${pos[1]+19}" text-anchor="middle" font-size="12" fill="#202124">${esc(b)}</text>`; });
+  return `<svg viewBox="0 0 400 150" role="img" aria-label="${esc(caption)}">${inner}</svg>`;
+}
+function renderBody(body){
+  const lt = s => linkTermsHTML(s, true);
+  const parts = String(body).split(/(\[図:[^\]]+\])/g);
+  let html='';
+  for(const part of parts){
+    const fm = part.match(/^\[図:\s*(.+)\]$/);
+    if(fm){ html += `<figure class="diagram">${diagramSVG(fm[1])}<figcaption>図：${lt(fm[1])}</figcaption></figure>`; continue; }
+    for(const block of part.split(/\n{2,}/)){
+      const lines = block.split(/\n/).map(x=>x.trim()).filter(Boolean);
+      if(!lines.length) continue;
+      if(lines.length===1 && lines[0].startsWith('## ')){ html += `<h3>${lt(lines[0].slice(3))}</h3>`; continue; }
+      if(lines.every(l=>l.startsWith('- '))){ html += '<ul>' + lines.map(l=>`<li>${lt(l.slice(2))}</li>`).join('') + '</ul>'; continue; }
+      // mixed block: headings/lists inline
+      let buf=[];
+      const flush=()=>{ if(buf.length){ html += `<p>${lt(buf.join(' '))}</p>`; buf=[]; } };
+      for(const l of lines){
+        if(l.startsWith('## ')){ flush(); html += `<h3>${lt(l.slice(3))}</h3>`; }
+        else if(l.startsWith('- ')){ flush(); html += `<ul><li>${lt(l.slice(2))}</li></ul>`; }
+        else buf.push(l);
+      } flush();
+    }
+  }
+  return html;
+}
+
+/* ---------- shell ---------- */
+const viewEl = document.getElementById('view');
+const tabsEl = document.getElementById('tabs');
+/* 用語リンクのイベント委譲（capture で先に処理し、カード反転やラベル既定動作と競合させない） */
+viewEl.addEventListener('click', e=>{
+  const el = e.target.closest ? e.target.closest('.term-link') : null;
+  if(el){ e.preventDefault(); e.stopPropagation(); openTerm(el.dataset.term); }
+}, true);
+viewEl.addEventListener('keydown', e=>{
+  const el = e.target.closest ? e.target.closest('.term-link') : null;
+  if(el && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); e.stopPropagation(); openTerm(el.dataset.term); }
+}, true);
+document.getElementById('tm-close').addEventListener('click', closeTerm);
+document.getElementById('term-modal').addEventListener('click', e=>{ if(e.target.id==='term-modal') closeTerm(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !document.getElementById('term-modal').hidden) closeTerm(); });
+document.getElementById('tm-glossary').addEventListener('click', ()=>{ if(lastTermName){ glossary = {q:lastTermName, section:'ALL'}; } closeTerm(); view='glossary'; currentLesson=null; render(); });
+function renderTabs(){
+  const ms = document.getElementById('mode-switch');
+  ms.innerHTML = MODE_IDS.map(id=>`<button type="button" data-mode="${esc(id)}" aria-pressed="${mode()===id}">${esc(shortLabel(id))}</button>`).join('');
+  ms.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  tabsEl.innerHTML = VIEWS.map(([k,label])=>{ const lb = k==='mock'? (M().mockDistribution? '模試':'総合テスト') : label; return `<button type="button" data-view="${k}" ${view===k?'aria-current="page"':''}>${lb}</button>`; }).join('');
+  tabsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ view=b.dataset.view; currentLesson=null; if(view==='cards') cardState.flipped=cardStartFlipped(); render(); }));
+}
+function setMode(m){ if(state.mode===m) return; state.mode=m; save(); practice={section:'ALL',idx:0,checked:false,selected:[],listMode:'section',pfilter:'ALL',qid:null,q:'',limit:0,order:null,orderFor:null,shuffle:true,shuffledIds:null,shuffleSig:null,phase:'setup',session:null,reviewIdx:0}; cardState={section:'ALL',idx:0,flipped:cardStartFlipped(),phase:'setup',session:null,shuffle:true,resultFilter:'ALL'}; glossary={q:'',section:'ALL',filter:'ALL'}; currentLesson=null; stopMockTimer(); mock=null; render(); }
+function sectionChips(current, onAll){
+  const secs = Object.keys(M().sections);
+  return `<div class="chips" role="group" aria-label="セクション絞り込み"><button type="button" data-sec="ALL" aria-pressed="${current==='ALL'}">すべて</button>${secs.map(s=>`<button type="button" data-sec="${s}" aria-pressed="${current===s}">${s} ${esc(M().sections[s])}</button>`).join('')}</div>`;
+}
+function bindChips(cb){ viewEl.querySelectorAll('[data-sec]').forEach(b=>b.addEventListener('click',()=>cb(b.dataset.sec))); }
+function render(){ renderTabs(); ({dashboard:renderDashboard, lessons:renderLessons, practice:renderPractice, review:renderReview, saved:renderSaved, mock:renderMock, glossary:renderGlossary, cards:renderCards, stats:renderStats, settings:renderSettings}[view]||renderDashboard)(); pushNav(); }
+/* ブラウザの戻る／進む（Alt+← 等）対応：画面単位で履歴を積み、popstate で画面を復元する */
+let lastNavKey = null, restoringNav = false;
+function navKey(){ return [view, view==='practice'? practice.listMode+':'+practice.phase : '', view==='cards'? cardState.phase : '', view==='lessons'? (currentLesson? currentLesson.id : '') : ''].join('|'); }
+function navSnapshot(){ return {view, practice, cardState, currentLesson, glossary}; }
+function pushNav(){
+  if(restoringNav || view==='mock') return;
+  const k = navKey();
+  try{
+    if(lastNavKey===null){ lastNavKey = k; history.replaceState({snap: navSnapshot()}, ''); return; }
+    if(k===lastNavKey){ history.replaceState({snap: navSnapshot()}, ''); return; }
+    lastNavKey = k; history.pushState({snap: navSnapshot()}, '');
+  }catch(e){}
+}
+window.addEventListener('popstate', e=>{
+  const snap = e.state && e.state.snap;
+  if(!snap) return;
+  restoringNav = true;
+  view = snap.view; practice = snap.practice; cardState = snap.cardState; currentLesson = snap.currentLesson; glossary = snap.glossary;
+  if(view!=='mock'){ stopMockTimer(); mock = null; }
+  render();
+  lastNavKey = navKey();
+  restoringNav = false;
+});
+
+/* ---------- dashboard ---------- */
+function sectionStats(){
+  return Object.keys(M().sections).map(s=>{
+    const qs = Qs().filter(q=>q.section===s); const rec = state.answers[mode()];
+    let done=0, ok=0; qs.forEach(q=>{ if(rec[q.id]){ done++; if(rec[q.id].correct) ok++; } });
+    return {s, total:qs.length, done, ok, rate: done? Math.round(ok/done*100):0, cover: Math.round(done/qs.length*100)};
+  });
+}
+function renderDashboard(){
+  const st = sectionStats(); const done = st.reduce((a,x)=>a+x.done,0), ok = st.reduce((a,x)=>a+x.ok,0);
+  const known = state.known[mode()].length;
+  const lastMock = state.mockHistory.filter(h=>h.mode===mode()).slice(-1)[0];
+  const weak = st.filter(x=>x.done>=3).sort((a,b)=>a.rate-b.rate)[0];
+  viewEl.innerHTML = `<section class="card"><h2>${esc(M().label)}</h2>
+  <div class="grid">
+    <div class="stat"><span class="mut">演習 回答済み</span><b>${done} / ${Qs().length}</b><span class="mut">${done? '最新回答の正答率 '+Math.round(ok/done*100)+'%':''}</span></div>
+    <div class="stat"><span class="mut">復習リスト</span><b>${mkList().length} 問</b><span class="mut">${mkList().length? '期限到来 '+srsDueCount()+'問':'なし'}</span></div>
+    <div class="stat"><span class="mut">保存（ブックマーク）</span><b>${bmList().length} 問</b></div>
+    <div class="stat"><span class="mut">覚えた単語</span><b>${known} / ${Ts().length}</b></div>
+    <div class="stat"><span class="mut">レッスン</span><b>${Ls().length} 本</b><span class="mut">読了 ${state.lessonsRead[mode()].length} 本</span></div>
+    <div class="stat"><span class="mut">${M().mockDistribution? '直近の模試':'直近の総合テスト'}</span><b>${lastMock? lastMock.score+'%':'—'}</b><span class="mut">${lastMock? esc(lastMock.date):'未受験'}</span></div>
+  </div></section>
+  <section class="card"><h3>セクション別 演習進捗</h3>
+  ${st.map(x=>`<div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between"><span>${x.s} ${esc(M().sections[x.s])}</span><span class="mut">${x.done}/${x.total}問 ・ 最新正答率 ${x.rate}%</span></div><div class="bar" role="progressbar" aria-valuenow="${x.cover}" aria-valuemin="0" aria-valuemax="100" aria-label="${x.s} 進捗"><i style="width:${x.cover}%"></i></div></div>`).join('')}
+  ${weak && weak.rate<100? `<p class="mut">弱点：${weak.s} ${esc(M().sections[weak.s])}（最新正答率 ${weak.rate}% ・ ${weak.done}問回答）</p>`:''}
+  <div class="btnrow"><button class="btn" id="go-practice">問題演習へ</button>${mkList().length? '<button class="btn sec" id="go-review">復習する</button>':''}<button class="btn sec" id="go-mock">${M().mockDistribution? '模試を受ける':'総合テストを受ける'}</button>${M().notebookUrl? `<a class="btn sec" href="${esc(M().notebookUrl)}" target="_blank" rel="noopener">NotebookLMで開く</a>`:''}</div></section>`;
+  document.getElementById('go-practice').addEventListener('click',()=>{view='practice';render();});
+  const gr=document.getElementById('go-review'); if(gr) gr.addEventListener('click',()=>{view='review';render();});
+  document.getElementById('go-mock').addEventListener('click',()=>{view='mock';render();});
+}
+
+/* ---------- lessons ---------- */
+function renderLessons(){
+  if(currentLesson){
+    const l = currentLesson;
+    const meta = lessonMetaHTML(l);
+    viewEl.innerHTML = `<section class="card"><button class="btn sec" id="back">← レッスン一覧</button>
+    <div class="qmeta" style="margin-top:12px"><span class="tag">${l.section} ${esc(M().sections[l.section]||'')}</span></div>
+    <h2>${esc(l.title)}</h2>${meta.pre}${l.image? `<figure class="lesson-img"><img src="${esc(l.image)}" alt="${esc(l.imageCaption||'')}" loading="lazy"><figcaption>${esc(l.imageCaption||'')}</figcaption></figure>`:''}${renderBody(l.body)}
+    ${l.keyPoints && l.keyPoints.length? `<h3>要点</h3><ul>${l.keyPoints.map(k=>`<li>${linkTermsHTML(k, true)}</li>`).join('')}</ul>`:''}
+    ${meta.post}
+    <div class="btnrow"><button class="btn" id="read-btn">${state.lessonsRead[mode()].includes(l.id)?'読了済み ✓':'読了にする'}</button></div>${summaryLink()}${sourceNote()}</section>`;
+    document.getElementById('back').addEventListener('click',()=>{currentLesson=null;render();});
+    document.getElementById('read-btn').addEventListener('click',()=>{ const arr=state.lessonsRead[mode()]; if(!arr.includes(l.id)){arr.push(l.id); save();} render(); });
+    return;
+  }
+  viewEl.innerHTML = `<section class="card"><h2>レッスン（${Ls().length}本）</h2>
+  ${Ls().map(l=>`<button type="button" class="lesson-item" data-lesson="${esc(l.id)}"><span><b>${esc(l.title)}</b><br><span class="mut">${l.section} ${esc(M().sections[l.section]||'')}</span></span>${state.lessonsRead[mode()].includes(l.id)?'<span class="tag">読了</span>':''}</button>`).join('')}${summaryLink()}${sourceNote()}</section>`;
+  viewEl.querySelectorAll('[data-lesson]').forEach(b=>b.addEventListener('click',()=>{ currentLesson = Ls().find(x=>x.id===b.dataset.lesson); render(); viewEl.focus(); }));
+}
+
+/* ---------- practice ---------- */
+function practiceList(){
+  let list;
+  if(practice.listMode==='bookmarks') list = Qs().filter(q=>bmList().includes(q.id));
+  else if(practice.listMode==='review'){ list = Qs().filter(q=>mkList().includes(q.id)); list.sort((a,b)=>{ const da=(srsMap()[a.id]||{}).due||'9999'; const db=(srsMap()[b.id]||{}).due||'9999'; return da<db? -1: da>db? 1:0; }); }
+  else list = practice.section==='ALL'? Qs() : Qs().filter(q=>q.section===practice.section);
+  if(practice.listMode==='section' && practice.pfilter!=='ALL'){
+    const rec = state.answers[mode()]; const at = state.attempts[mode()];
+    if(practice.pfilter==='DONE') list = list.filter(q=>!!rec[q.id]);
+    else if(practice.pfilter==='TODO') list = list.filter(q=>!rec[q.id]);
+    else if(practice.pfilter==='WEAK') list = list.filter(q=>{ const a=at[q.id]; return a && a.ok<a.n; });
+  }
+  if(practice.q){ const needle = practice.q.toLowerCase(); list = list.filter(q=>q.question.toLowerCase().includes(needle)); }
+  if(practice.listMode==='section' && practice.shuffle){
+    const sig = [mode(), practice.section, practice.pfilter, practice.q].join('|');
+    if(practice.shuffleSig!==sig || !practice.shuffledIds){ practice.shuffledIds = shuffle(list.map(q=>q.id)); practice.shuffleSig = sig; }
+    const pos = new Map(practice.shuffledIds.map((id,i)=>[id,i]));
+    list = list.slice().sort((a,b)=> (pos.has(a.id)?pos.get(a.id):1e9) - (pos.has(b.id)?pos.get(b.id):1e9));
+  }
+  if(practice.limit>0) list = list.slice(0, practice.limit);
+  if(practice.checked && practice.qid && !list.some(q=>q.id===practice.qid)){
+    const cur = Qs().find(q=>q.id===practice.qid); if(cur) list = [cur].concat(list);
+  }
+  return list;
+}
+function startPractice(listMode, qid){
+  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, phase:'setup', session:null, reviewIdx:0};
+  if(qid){ const list = practiceList(); const i = list.findIndex(q=>q.id===qid); if(i>=0) practice.idx=i; }
+  view='practice'; render();
+}
+function practiceHead(){
+  if(practice.listMode==='bookmarks') return `<div class="qmeta"><span class="tag">保存した問題だけ</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
+  if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進む）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
+  return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">弱点のみ</button></div>
+  <div class="chips" role="group" aria-label="出題数"><span class="mut" style="align-self:center">出題数</span>${[0,10,20,50].map(n=>`<button type="button" data-lim="${n}" aria-pressed="${practice.limit===n}">${n===0?'全て':n+'問'}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="出題順"><button type="button" data-shuffle="1" aria-pressed="${!!practice.shuffle}">問題シャッフル：${practice.shuffle?'ON':'OFF'}</button>${practice.shuffle?'<button type="button" data-reshuffle="1">再シャッフル</button>':''}</div>
+  <input type="search" id="pq" value="${esc(practice.q)}" placeholder="問題文を検索" autocomplete="off" aria-label="問題文を検索">`;
+}
+function bindPracticeHead(){
+  const off=document.getElementById('pmode-off'); if(off) off.addEventListener('click',()=>{ practice.listMode='section'; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); });
+  bindChips(s=>{practice.section=s;practice.idx=0;practice.checked=false;practice.selected=[];practice.qid=null;render();});
+  viewEl.querySelectorAll('[data-pf]').forEach(b=>b.addEventListener('click',()=>{ practice.pfilter=b.dataset.pf; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); }));
+  viewEl.querySelectorAll('[data-lim]').forEach(b=>b.addEventListener('click',()=>{ practice.limit=Number(b.dataset.lim); practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); }));
+  const keepPos=()=>{ const keepId=practice.qid; const nl=practiceList(); const i=nl.findIndex(q=>q.id===keepId); practice.idx=i>=0?i:0; practice.checked=false; practice.selected=[]; };
+  viewEl.querySelectorAll('[data-shuffle]').forEach(b=>b.addEventListener('click',()=>{ practice.shuffle=!practice.shuffle; practice.shuffledIds=null; practice.shuffleSig=null; keepPos(); render(); }));
+  viewEl.querySelectorAll('[data-reshuffle]').forEach(b=>b.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; keepPos(); render(); }));
+  const pq=document.getElementById('pq'); if(pq) pq.addEventListener('input',()=>{ practice.q=pq.value; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; renderPractice(); const n=document.getElementById('pq'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+}
+/* ---------- practice session flow (section mode) ---------- */
+const SESSION_LS = 'google-cloud-master:session:v1';
+function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(SESSION_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
+function loadSessionStore(){ try{ const s=JSON.parse(localStorage.getItem(SESSION_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
+function clearSessionStore(){ try{ localStorage.removeItem(SESSION_LS); }catch(e){} }
+function sessionMissed(){ const s=practice.session; return s? s.ids.filter(id=>s.res[id] && !s.res[id].correct) : []; }
+function syncSessionQ(){
+  const s=practice.session; if(!s) return;
+  s.idx = Math.max(0, Math.min(s.idx, s.ids.length-1));
+  const qid = s.ids[s.idx]; practice.qid = qid;
+  const r = s.res[qid];
+  practice.checked = !!r; practice.selected = [];
+  if(practice.orderFor!==qid){ practice.orderFor = qid; const q=Qs().find(x=>x.id===qid); practice.order = q? (state.settings.shuffleChoices? shuffle(q.choices.map((_,i)=>i)) : q.choices.map((_,i)=>i)) : []; }
+}
+function renderPractice(){
+  if(practice.listMode!=='section') return renderPracticeLegacy();
+  const s = practice.session;
+  if(s && (!s.ids.length || !Qs().some(q=>q.id===s.ids[0]))){ practice.session=null; practice.phase='setup'; }
+  if(practice.phase==='run' && practice.session) return renderSessionRun();
+  if(practice.phase==='result' && practice.session) return renderSessionResult();
+  if(practice.phase==='review' && practice.session) return renderSessionReview();
+  return renderPracticeSetup();
+}
+function renderPracticeSetup(){
+  const list = practiceList();
+  const saved = loadSessionStore();
+  viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>${practiceHead()}
+  <p class="mut">条件を決めてスタートを押すと、その回の問題が始まる。過去に解いた問題も含め、全て解き直せる。</p>
+  <div class="btnrow"><button type="button" class="btn" id="pstart" ${list.length?'':'disabled'}>スタート（${list.length}問）</button></div>
+  ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="presume">再開する（${Math.min(saved.idx+1, saved.ids.length)}問目から／全${saved.ids.length}問・解いた${Object.keys(saved.res).length}問）</button><button type="button" class="bmbtn" id="pdiscard">中断した回を破棄</button></div>`:''}
+  ${sourceNote()}</section>`;
+  bindPracticeHead();
+  const st=document.getElementById('pstart');
+  if(st) st.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; const l=practiceList(); if(!l.length) return; practice.session={ids:l.map(q=>q.id), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
+  const rs=document.getElementById('presume');
+  if(rs) rs.addEventListener('click',()=>{ practice.session=loadSessionStore(); if(!practice.session) return render(); practice.phase='run'; syncSessionQ(); render(); });
+  const dc=document.getElementById('pdiscard');
+  if(dc) dc.addEventListener('click',()=>{ clearSessionStore(); render(); });
+}
+function renderSessionRun(){
+  const s = practice.session; syncSessionQ();
+  const q = Qs().find(x=>x.id===s.ids[s.idx]);
+  if(!q){ practice.session=null; practice.phase='setup'; return renderPracticeSetup(); }
+  const r = s.res[q.id];
+  const selected = practice.checked && r ? r.selected : practice.selected;
+  const inputType = q.multi? 'checkbox':'radio';
+  const bmed = bmList().includes(q.id);
+  const doneN = Object.keys(s.res).length, okN = Object.values(s.res).filter(x=>x.correct).length;
+  viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>
+  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span><span class="mut">${s.idx+1} / ${s.ids.length} 問</span><span class="mut">回答 ${doneN} ・ 正解 ${okN}</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
+  <p style="font-size:16px"><b>${linkTermsHTML(q.question, practice.checked)}</b></p>
+  <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
+  <div class="btnrow">
+    <button type="button" class="btn sec" id="prev" ${s.idx===0?'disabled':''}>前へ</button>
+    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定する`:'選択するとその場で判定する'}</span>`}
+    <button type="button" class="btn sec" id="next" ${s.idx>=s.ids.length-1?'disabled':''}>次へ</button>
+  </div>
+  ${practice.checked? `<div class="feedback ${r && r.correct?'ok':'ng'}" role="status"><b>${r && r.correct?'正解':'不正解'}</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`:''}
+  </form>
+  <div class="btnrow"><button type="button" class="btn sec" id="suspend">中断する</button><button type="button" class="btn sec" id="finish">終了する</button></div>
+  ${sourceNote()}</section>`;
+  document.getElementById('bm-toggle').addEventListener('click',()=>{ toggleBookmark(q.id); render(); });
+  const judge=()=>{
+    if(practice.checked || !practice.selected.length) return;
+    const correct = isCorrect(q, practice.selected);
+    s.res[q.id] = {selected: practice.selected.slice(), correct};
+    state.answers[mode()][q.id] = {selected: practice.selected.slice(), correct};
+    recordMistake(q.id, correct, false);
+    recordAttempt(q.id, correct);
+    save(); practice.checked = true; saveSessionStore(); render();
+  };
+  viewEl.querySelectorAll('input[name="choice"]').forEach(inp=>inp.addEventListener('change',()=>{
+    const vals = [...viewEl.querySelectorAll('input[name="choice"]:checked')].map(x=>Number(x.value));
+    practice.selected = q.multi? vals : vals.slice(0,1);
+    if(!q.multi) judge();
+    else if(practice.selected.length === (Array.isArray(q.answer)?q.answer:[q.answer]).length) judge();
+  }));
+  document.getElementById('pform').addEventListener('submit',e=>{ e.preventDefault(); });
+  const prev=document.getElementById('prev'), next=document.getElementById('next'), retry=document.getElementById('retry');
+  if(prev) prev.addEventListener('click',()=>{ s.idx--; syncSessionQ(); saveSessionStore(); render(); });
+  if(next) next.addEventListener('click',()=>{ s.idx++; syncSessionQ(); saveSessionStore(); render(); });
+  if(retry) retry.addEventListener('click',()=>{ delete s.res[q.id]; practice.checked=false; practice.selected=[]; practice.orderFor=null; syncSessionQ(); saveSessionStore(); render(); });
+  document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断するか？「再開する」から続きができる。')){ saveSessionStore(); practice.session=null; practice.phase='setup'; render(); } });
+  document.getElementById('finish').addEventListener('click',()=>{ clearSessionStore(); practice.resultFilter='ALL'; practice.phase='result'; render(); });
+}
+function resultIds(f){
+  const s = practice.session; if(!s) return [];
+  return s.ids.filter(id=>{ const r=s.res[id];
+    if(f==='OK') return r && r.correct;
+    if(f==='NG') return r && !r.correct;
+    if(f==='TODO') return !r;
+    if(f==='BM') return bmList().includes(id);
+    return true; });
+}
+function renderSessionResult(){
+  const s = practice.session;
+  const res = Object.values(s.res); const okN = res.filter(x=>x.correct).length;
+  const missed = sessionMissed();
+  const rate = res.length? Math.round(okN/res.length*100) : 0;
+  const f = practice.resultFilter || 'ALL';
+  const counts = {ALL: s.ids.length, OK: okN, NG: missed.length, TODO: s.ids.length-res.length, BM: s.ids.filter(id=>bmList().includes(id)).length};
+  const rows = resultIds(f);
+  viewEl.innerHTML = `<section class="card"><h2>結果</h2>
+  <p>解いた問題：${res.length} / ${s.ids.length} 問 ・ 正解：${okN} 問 ・ 正答率：${rate}%${res.length<s.ids.length? ` ・ 未回答：${s.ids.length-res.length} 問`:''}</p>
+  ${missed.length? '<div class="btnrow"><button type="button" class="btn" id="retry-missed">間違えた問題を解き直す</button></div>' : '<p>間違えた問題はありません。</p>'}
+  <div class="chips" role="group" aria-label="結果の絞り込み">${[['ALL','すべて'],['OK','正解'],['NG','不正解'],['TODO','未回答'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-rf="${k}" aria-pressed="${f===k}">${label}（${counts[k]}）</button>`).join('')}</div>
+  ${rows.length? rows.map((id,i)=>{ const q=Qs().find(x=>x.id===id); if(!q) return ''; const r=s.res[id]; const st = r? (r.correct? '正解':'不正解') : '未回答'; return `<div class="listrow"><span><span class="tag">${st}</span><span class="tag">${q.section}</span>${bmList().includes(id)?'<span class="tag">★</span>':''} ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-mrev="${i}">見直す</button></div>`; }).join('') : '<p>該当する問題がありません。</p>'}
+  <div class="btnrow"><button type="button" class="btn sec" id="back-setup">設定に戻る</button></div>
+  ${sourceNote()}</section>`;
+  viewEl.querySelectorAll('[data-rf]').forEach(b=>b.addEventListener('click',()=>{ practice.resultFilter=b.dataset.rf; render(); }));
+  viewEl.querySelectorAll('[data-mrev]').forEach(b=>b.addEventListener('click',()=>{ practice.reviewList=rows.slice(); practice.reviewIdx=Number(b.dataset.mrev); practice.phase='review'; render(); }));
+  const rm=document.getElementById('retry-missed'); if(rm) rm.addEventListener('click',()=>{ practice.session={ids:missed.slice(), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
+  document.getElementById('back-setup').addEventListener('click',()=>{ practice.session=null; practice.phase='setup'; render(); });
+}
+function renderSessionReview(){
+  const s = practice.session; const list = (practice.reviewList && practice.reviewList.length)? practice.reviewList : sessionMissed();
+  if(!list.length){ practice.phase='result'; return renderSessionResult(); }
+  practice.reviewIdx = Math.max(0, Math.min(practice.reviewIdx, list.length-1));
+  const q = Qs().find(x=>x.id===list[practice.reviewIdx]);
+  if(!q){ practice.phase='result'; return renderSessionResult(); }
+  const r = s.res[q.id]; const sel = r? r.selected : [];
+  const fb = !r? `<div class="feedback" role="status"><b>未回答</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`
+    : r.correct? `<div class="feedback ok" role="status"><b>正解</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`
+    : `<div class="feedback ng" role="status"><b>不正解</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`;
+  viewEl.innerHTML = `<section class="card"><h2>見直し</h2>
+  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span><span class="mut">${practice.reviewIdx+1} / ${list.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}${bmList().includes(q.id)?'<span class="tag">★ ブックマーク</span>':''}</div>
+  <p style="font-size:16px"><b>${linkTermsHTML(q.question, true)}</b></p>
+  ${q.choices.map((c,oi)=>`<label class="choice ${(Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (sel.includes(oi)?'wrong':'')}"><span>${linkTermsHTML(c, true)}${(Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'（正解）': (sel.includes(oi)?'（あなたの回答）':'')}</span></label>`).join('')}
+  ${fb}
+  <div class="btnrow">
+    <button type="button" class="btn sec" id="rprev" ${practice.reviewIdx===0?'disabled':''}>前へ</button>
+    <button type="button" class="btn sec" id="rback">結果に戻る</button>
+    <button type="button" class="btn sec" id="rnext" ${practice.reviewIdx>=list.length-1?'disabled':''}>次へ</button>
+  </div>
+  ${sourceNote()}</section>`;
+  const rp=document.getElementById('rprev'), rn=document.getElementById('rnext');
+  if(rp) rp.addEventListener('click',()=>{ practice.reviewIdx--; render(); });
+  if(rn) rn.addEventListener('click',()=>{ practice.reviewIdx++; render(); });
+  document.getElementById('rback').addEventListener('click',()=>{ practice.phase='result'; render(); });
+}
+function renderPracticeLegacy(){
+  const list = practiceList();
+  if(!list.length){ viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>${practiceHead()}<p>該当する問題がありません。</p>${sourceNote()}</section>`; bindPracticeHead(); return; }
+  practice.idx = Math.max(0, Math.min(practice.idx, list.length-1));
+  const q = list[practice.idx];
+  practice.qid = q.id;
+  if(practice.orderFor!==q.id){ practice.orderFor = q.id; practice.order = state.settings.shuffleChoices? shuffle(q.choices.map((_,i)=>i)) : q.choices.map((_,i)=>i); }
+  const rec = state.answers[mode()][q.id];
+  const selected = practice.checked && rec ? rec.selected : practice.selected;
+  const inputType = q.multi? 'checkbox':'radio';
+  const bmed = bmList().includes(q.id);
+  viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>${practiceHead()}
+  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span><span class="mut">${practice.idx+1} / ${list.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}${rec?'<span class="tag">回答済み</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
+  <p style="font-size:16px"><b>${linkTermsHTML(q.question, practice.checked)}</b></p>
+  <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
+  <div class="btnrow">
+    <button type="button" class="btn sec" id="prev" ${practice.idx===0?'disabled':''}>前へ</button>
+    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定する`:'選択するとその場で判定する'}</span>`}
+    <button type="button" class="btn sec" id="next" ${practice.idx>=list.length-1?'disabled':''}>次へ</button>
+  </div>
+  ${practice.checked? `<div class="feedback ${isCorrect(q,selected)?'ok':'ng'}" role="status"><b>${isCorrect(q,selected)?'正解':'不正解'}</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`:''}
+  </form>${sourceNote()}</section>`;
+  bindPracticeHead();
+  document.getElementById('bm-toggle').addEventListener('click',()=>{ toggleBookmark(q.id); render(); });
+  const judge=()=>{
+    if(practice.checked || !practice.selected.length) return;
+    const correct = isCorrect(q, practice.selected);
+    state.answers[mode()][q.id] = {selected: practice.selected.slice(), correct};
+    const srsCur = srsMap()[q.id];
+    const dueNow = !srsCur || srsCur.due <= dateStr(0);
+    recordMistake(q.id, correct, practice.listMode==='review' && dueNow);
+    recordAttempt(q.id, correct);
+    save(); practice.checked = true; render();
+  };
+  viewEl.querySelectorAll('input[name="choice"]').forEach(inp=>inp.addEventListener('change',()=>{
+    const vals = [...viewEl.querySelectorAll('input[name="choice"]:checked')].map(x=>Number(x.value));
+    practice.selected = q.multi? vals : vals.slice(0,1);
+    if(!q.multi) judge();
+    else if(practice.selected.length === (Array.isArray(q.answer)?q.answer:[q.answer]).length) judge();
+  }));
+  document.getElementById('pform').addEventListener('submit',e=>{ e.preventDefault(); });
+  const prev=document.getElementById('prev'), next=document.getElementById('next'), retry=document.getElementById('retry');
+  if(prev) prev.addEventListener('click',()=>{practice.idx--; practice.checked=!!state.answers[mode()][list[practice.idx].id]; practice.selected=[]; render();});
+  if(next) next.addEventListener('click',()=>{practice.idx++; practice.checked=!!state.answers[mode()][list[practice.idx].id]; practice.selected=[]; render();});
+  if(retry) retry.addEventListener('click',()=>{practice.checked=false; practice.selected=[]; practice.orderFor=null; render();});
+}
+
+/* ---------- mock ---------- */
+const isExam = () => !!M().mockDistribution;
+function buildMockIds(){
+  if(!isExam()){
+    const total = Math.min(M().mockTotal || 30, Qs().length); const qs = Qs();
+    const secs = Object.keys(M().sections).filter(s=>qs.some(q=>q.section===s));
+    let ids=[]; let assigned=0; const counts={};
+    // 最大剰余方式でセクション比例配分（最後のセクションへの残余集中を防ぐ）
+    const quotas = secs.map(s=>{ const c=qs.filter(q=>q.section===s).length; return {s, c, q: total*c/qs.length}; });
+    quotas.forEach(o=>{ counts[o.s]=Math.min(o.c, Math.floor(o.q)); assigned+=counts[o.s]; });
+    let restN = total-assigned;
+    quotas.slice().sort((a,b)=>(b.q-Math.floor(b.q))-(a.q-Math.floor(a.q))).forEach(o=>{ if(restN>0 && counts[o.s]<o.c){ counts[o.s]++; restN--; } });
+    secs.forEach(s=>{ ids = ids.concat(shuffle(qs.filter(q=>q.section===s)).slice(0, Math.max(0,counts[s])).map(q=>q.id)); });
+    if(ids.length>total) ids=ids.slice(0,total);
+    if(ids.length<total){ const rest=shuffle(qs.filter(q=>!ids.includes(q.id))); ids=ids.concat(rest.slice(0,total-ids.length).map(q=>q.id)); }
+    return shuffle(ids);
+  }
+  const dist = M().mockDistribution; let ids=[];
+  for(const s of Object.keys(dist)){ ids = ids.concat(shuffle(Qs().filter(q=>q.section===s)).slice(0, dist[s]).map(q=>q.id)); }
+  return shuffle(ids);
+}
+function stopMockTimer(){ if(mock && mock.timerId){ clearInterval(mock.timerId); mock.timerId=null; } }
+const MOCK_LS = 'google-cloud-master:mock:v1';
+function saveMockSession(){ try{ if(mock && !mock.submitted){ const rest = Object.assign({}, mock); delete rest.timerId; delete rest.result; rest.mode = mode(); localStorage.setItem(MOCK_LS, JSON.stringify(rest)); } }catch(e){} }
+function loadMockSession(){ try{ const s = JSON.parse(localStorage.getItem(MOCK_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.flags=s.flags||{}; s.answers=s.answers||{}; s.idx=s.idx||0; s.submitted=false; return s; } }catch(e){} return null; }
+function clearMockSession(){ try{ localStorage.removeItem(MOCK_LS); }catch(e){} }
+function startMockTimer(){ stopMockTimer(); if(!mock) return; mock.timerId = setInterval(()=>{ const el=document.getElementById('timer'); if(!el || !mock){ stopMockTimer(); return; } if(mock.endsAt){ const left = mock.endsAt - Date.now(); if(left<=0){ submitMock(true); return; } el.textContent = fmtTime(left); el.classList.toggle('low', left<5*60*1000); } else { el.textContent = fmtTime(Date.now()-(mock.startedAt||Date.now())); } }, 500); }
+function renderMock(){
+  if(!mock){
+    const exam = isExam(); const saved = loadMockSession();
+    viewEl.innerHTML = `<section class="card"><h2>${exam? '模試':'総合テスト'}（${esc(M().short)}）</h2>
+    ${exam? `<p>55問 ・ 90分 ・ 配分：${Object.entries(M().mockDistribution).map(([s,n])=>`${s} ${n}問`).join(' / ')}</p><p class="mut">複数選択問題を含む。</p>`
+    : `<p>${Math.min(M().mockTotal || 30, Qs().length)}問 ・ 時間制限なし（目安60分） ・ 全セクションから配分抽選</p><p class="mut">合否ではなく正答率で結果を表示する。</p>`}
+    <div class="btnrow"><button class="btn" id="start">${exam? '模試':'総合テスト'}を開始する</button>${saved? '<button class="btn sec" id="resume">中断した回を再開する</button>':''}</div>
+    ${state.mockHistory.filter(h=>h.mode===mode()).length? `<h3>履歴</h3><ul>${state.mockHistory.filter(h=>h.mode===mode()).slice(-5).reverse().map(h=>`<li>${esc(h.date)}：${h.correct}/${h.total}問（${h.score}%）</li>`).join('')}</ul>`:''}
+    </section>`;
+    document.getElementById('start').addEventListener('click',()=>{
+      if(!Qs().length){ alert('このモードの問題はまだありません。'); return; }
+      clearMockSession();
+      mock = {ids: buildMockIds(), answers:{}, flags:{}, idx:0, startedAt: Date.now(), endsAt: exam? Date.now()+90*60*1000 : null, submitted:false, result:null, timerId:null};
+      startMockTimer(); saveMockSession(); render();
+    });
+    const rs=document.getElementById('resume'); if(rs) rs.addEventListener('click',()=>{ mock = saved; mock.result=null; mock.submitted=false; mock.timerId=null; startMockTimer(); render(); });
+    return;
+  }
+  if(mock.submitted){ renderMockResult(); return; }
+  const q = Qs().find(x=>x.id===mock.ids[mock.idx]);
+  const sel = mock.answers[q.id]||[];
+  const inputType = q.multi? 'checkbox':'radio';
+  viewEl.innerHTML = `<section class="card">
+  <div class="qmeta"><span class="timer" id="timer">${fmtTime(mock.endsAt? mock.endsAt-Date.now() : Date.now()-(mock.startedAt||Date.now()))}</span><span class="mut">${mock.endsAt? '残り時間':'経過時間'}</span><span class="tag">${q.section}</span><span class="mut">${mock.idx+1} / ${mock.ids.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="mflag" aria-pressed="${!!(mock.flags && mock.flags[q.id])}">${mock.flags && mock.flags[q.id]? '⚑ 見直し':'⚐ 見直し'}</button></div>
+  <p style="font-size:16px"><b>${linkTermsHTML(q.question, false)}</b></p>
+  ${q.choices.map((c,i)=>`<label class="choice"><input type="${inputType}" name="mchoice" value="${i}" ${sel.includes(i)?'checked':''}><span>${linkTermsHTML(c, false)}</span></label>`).join('')}
+  <div class="btnrow"><button class="btn sec" id="mprev" ${mock.idx===0?'disabled':''}>前へ</button><button class="btn sec" id="mnext" ${mock.idx>=mock.ids.length-1?'disabled':''}>次へ</button><button class="btn" id="msubmit">提出する</button><button class="btn sec" id="mpause">中断する</button></div>
+  <h3>問題一覧</h3><div class="overview">${mock.ids.map((id,i)=>`<button type="button" data-midx="${i}" class="${mock.answers[id] && mock.answers[id].length?'done':''} ${mock.flags && mock.flags[id]?'flag':''} ${i===mock.idx?'cur':''}" aria-label="${i+1}問目へ${mock.flags && mock.flags[id]?'（見直しフラグ）':''}">${i+1}</button>`).join('')}</div>
+  </section>`;
+  viewEl.querySelectorAll('input[name="mchoice"]').forEach(inp=>inp.addEventListener('change',()=>{
+    const vals=[...viewEl.querySelectorAll('input[name="mchoice"]:checked')].map(x=>Number(x.value));
+    mock.answers[q.id] = q.multi? vals : vals.slice(0,1); saveMockSession(); render();
+  }));
+  viewEl.querySelectorAll('[data-midx]').forEach(b=>b.addEventListener('click',()=>{mock.idx=Number(b.dataset.midx); saveMockSession(); render();}));
+  document.getElementById('mflag').addEventListener('click',()=>{ mock.flags = mock.flags||{}; mock.flags[q.id] = !mock.flags[q.id]; saveMockSession(); render(); });
+  document.getElementById('mprev').addEventListener('click',()=>{mock.idx--; saveMockSession(); render();});
+  document.getElementById('mnext').addEventListener('click',()=>{mock.idx++; saveMockSession(); render();});
+  document.getElementById('mpause').addEventListener('click',()=>{ saveMockSession(); stopMockTimer(); mock=null; render(); });
+  document.getElementById('msubmit').addEventListener('click',()=>{ if(confirm('提出するか？')) submitMock(false); });
+}
+function fmtTime(ms){ ms=Math.max(0,ms); const s=Math.ceil(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function submitMock(timeout){
+  stopMockTimer(); clearMockSession();
+  let correct=0; const per={};
+  mock.ids.forEach(id=>{ const q=Qs().find(x=>x.id===id); const ok=isCorrect(q, mock.answers[id]||[]); if(ok) correct++; recordMistake(id, ok); recordAttempt(id, ok); per[q.section]=per[q.section]||{n:0,ok:0}; per[q.section].n++; if(ok) per[q.section].ok++; });
+  const score = Math.round(correct/mock.ids.length*100);
+  mock.submitted = true; mock.result = {correct, score, per, timeout:!!timeout};
+  state.mockHistory.push({mode:mode(), date:new Date().toLocaleString('ja-JP'), correct, total:mock.ids.length, score});
+  save(); render();
+}
+function renderMockResult(){
+  const r = mock.result; const exam = isExam();
+  viewEl.innerHTML = `<section class="card"><h2>${exam? '模試結果':'総合テスト結果'}${r.timeout?'（時間切れ）':''}</h2>
+  ${exam? `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ ${r.score}%</b>　${r.score>=70? '合格目安（70%）以上だ' : '合格目安（70%）まであと少しだ'}</p>`
+  : `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ 正答率 ${r.score}%</b></p>`}
+  <table><thead><tr><th>セクション</th><th>正解 / 出題</th><th>正答率</th></tr></thead><tbody>
+  ${Object.keys(M().sections).filter(s=>r.per[s]).map(s=>`<tr><td>${s} ${esc(M().sections[s])}</td><td>${r.per[s].ok} / ${r.per[s].n}</td><td>${Math.round(r.per[s].ok/r.per[s].n*100)}%</td></tr>`).join('')}
+  </tbody></table>
+  <div class="btnrow"><button class="btn sec" id="again">${exam? '模試トップへ':'テストトップへ'}</button></div></section>
+  <section class="card"><h2>全問レビュー</h2>
+  ${mock.ids.map((id,i)=>{ const q=Qs().find(x=>x.id===id); const sel=mock.answers[id]||[]; const ok=isCorrect(q,sel); const bmed=bmList().includes(id); return `<div class="review"><div class="qmeta"><span class="tag">${q.section}</span><span class="tag">${ok?'正解':'不正解'}</span><button type="button" class="bmbtn" data-bm="${esc(id)}" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div><p><b>${i+1}. ${linkTermsHTML(q.question, true)}</b></p><p>あなたの回答：${sel.length? sel.map(x=>esc(q.choices[x])).join(' / '):'（無回答）'}<br>正解：${esc(ansText(q))}<br>${linkTermsHTML(q.explanation, true)}</p></div>`; }).join('')}
+  </section>`;
+  document.getElementById('again').addEventListener('click',()=>{ mock=null; render(); });
+  viewEl.querySelectorAll('[data-bm]').forEach(b=>b.addEventListener('click',()=>{ toggleBookmark(b.dataset.bm); render(); }));
+}
+
+/* ---------- review (mistakes) ---------- */
+function renderReview(){
+  const t = dateStr(0);
+  const ids = mkList().slice().sort((a,b)=>{ const da=(srsMap()[a]||{}).due||'9999'; const db=(srsMap()[b]||{}).due||'9999'; return da<db? -1: da>db? 1:0; });
+  const qs = ids.map(id=>Qs().find(q=>q.id===id)).filter(Boolean);
+  const dueN = srsDueCount();
+  viewEl.innerHTML = `<section class="card"><h2>復習リスト（${qs.length}問）</h2>
+  ${qs.length? `<div class="qmeta"><span class="tag">期限到来 ${dueN}問</span><span class="mut">間隔反復：復習で期限到来後に正解すると 1→3→7→14→30日 と間隔が伸び、最終段の正解で卒業する。通常演習の解き直しでは間隔は動かない</span></div><div class="btnrow" style="margin:0 0 6px"><button class="btn" id="review-start">復習を開始する</button></div>
+  ${qs.map(q=>{ const s=srsMap()[q.id]; const dueTxt = s? (s.due<=t? '期限到来':'次回 '+s.due)+' ・ 間隔'+s.interval+'日' : '期限到来'; return `<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}<br><span class="mut">${dueTxt}</span></span><button type="button" class="btn sec" data-jump="${esc(q.id)}">この問題</button><button type="button" class="bmbtn" data-drop="${esc(q.id)}">外す</button></div>`; }).join('')}`
+  : '<p class="mut">復習リストは空だ。演習・模試で間違えた問題がここにたまる。</p>'}
+  </section>`;
+  const st=document.getElementById('review-start'); if(st) st.addEventListener('click',()=>startPractice('review'));
+  viewEl.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>startPractice('review', b.dataset.jump)));
+  viewEl.querySelectorAll('[data-drop]').forEach(b=>b.addEventListener('click',()=>{ const a=mkList(); const i=a.indexOf(b.dataset.drop); if(i>=0) a.splice(i,1); delete srsMap()[b.dataset.drop]; save(); render(); }));
+}
+
+/* ---------- saved (bookmarks) ---------- */
+function renderSaved(){
+  const ids = bmList(); const qs = ids.map(id=>Qs().find(q=>q.id===id)).filter(Boolean);
+  viewEl.innerHTML = `<section class="card"><h2>保存した問題（${qs.length}問）</h2>
+  ${qs.length? `<div class="btnrow" style="margin:0 0 6px"><button class="btn" id="saved-start">保存した問題だけ演習する</button></div>
+  ${qs.map(q=>`<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-jump="${esc(q.id)}">演習する</button><button type="button" class="bmbtn" data-unbm="${esc(q.id)}" aria-label="ブックマークを外す">★ 外す</button></div>`).join('')}`
+  : '<p class="mut">保存した問題はまだない。演習や模試レビューの「☆ 保存」で追加できる。</p>'}
+  </section>`;
+  const st=document.getElementById('saved-start'); if(st) st.addEventListener('click',()=>startPractice('bookmarks'));
+  viewEl.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>startPractice('bookmarks', b.dataset.jump)));
+  viewEl.querySelectorAll('[data-unbm]').forEach(b=>b.addEventListener('click',()=>{ toggleBookmark(b.dataset.unbm); render(); }));
+}
+
+/* ---------- stats ---------- */
+function renderStats(){
+  const f = state.first[mode()]; const at = state.attempts[mode()];
+  const fIds = Object.keys(f); const fOk = fIds.filter(id=>f[id]).length;
+  let rN=0, rOk=0, tN=0, tOk=0;
+  Object.keys(at).forEach(id=>{ const a=at[id]; tN+=a.n; tOk+=a.ok; if(a.n>=2){ rN += a.n-1; rOk += a.ok - (f[id]?1:0); } });
+  const st = sectionStats();
+  const pct = (a,b)=> b? Math.round(a/b*100):0;
+  viewEl.innerHTML = `<section class="card"><h2>分析（${esc(M().label)}）</h2>
+  <div class="grid">
+    <div class="stat"><span class="mut">初見正答率</span><b>${fIds.length? pct(fOk,fIds.length)+'%':'—'}</b><span class="mut">${fIds.length}問に初挑戦</span></div>
+    <div class="stat"><span class="mut">再挑戦正答率</span><b>${rN? pct(rOk,rN)+'%':'—'}</b><span class="mut">2回目以降 ${rN} 回</span></div>
+    <div class="stat"><span class="mut">通算正答率</span><b>${tN? pct(tOk,tN)+'%':'—'}</b><span class="mut">全 ${tN} 回の回答</span></div>
+    <div class="stat"><span class="mut">復習の卒業</span><b>${Object.keys(state.srs[mode()]).length? srsDueCount()+'問が期限到来':'—'}</b><span class="mut">復習リスト ${mkList().length}問</span></div>
+  </div>
+  <p class="mut">初見正答率は各問題の最初の回答だけで集計し、再解答では上書きされない。再挑戦正答率は2回目以降の回答、通算正答率は全回答の集計だ。ダッシュボードや下記の「最新正答率」は各問題の最新の回答で集計した別の指標だ。</p></section>
+  <section class="card"><h3>セクション別 到達度</h3>
+  ${st.map(x=>`<div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between"><span>${x.s} ${esc(M().sections[x.s])}</span><span class="mut">到達 ${x.cover}%（${x.done}/${x.total}問）・ 最新正答率 ${x.rate}%</span></div><div class="bar" role="progressbar" aria-valuenow="${x.cover}" aria-valuemin="0" aria-valuemax="100" aria-label="${x.s} 到達度"><i style="width:${x.cover}%"></i></div></div>`).join('')}
+  </section>`;
+}
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  const th = state.settings.theme||'system'; const sm = state.settings.startMode||'last';
+  const chip=(key,val,label,cur)=>`<button type="button" data-set="${key}" data-val="${val}" aria-pressed="${cur===val}">${label}</button>`;
+  viewEl.innerHTML = `<section class="card"><h2>設定</h2>
+  <h3>テーマ</h3>
+  <div class="chips" role="group" aria-label="テーマ">${chip('theme','light','ライト',th)}${chip('theme','dark','ダーク',th)}${chip('theme','system','端末に合わせる',th)}</div>
+  <h3>起動時に開くモード</h3>
+  <div class="chips" role="group" aria-label="起動時に開くモード">${MODE_IDS.map(id=>chip('startMode',id,shortLabel(id),sm)).join('')}${chip('startMode','last','前回のモード',sm)}</div>
+  <h3>演習</h3>
+  <div class="chips" role="group" aria-label="演習の設定"><button type="button" id="set-shuffle" aria-pressed="${!!state.settings.shuffleChoices}">選択肢シャッフル：${state.settings.shuffleChoices?'ON':'OFF'}</button></div>
+  <h3>単語帳</h3>
+  <div class="chips" role="group" aria-label="カードの開始面">${chip('cardStart','front','表（用語）から',state.settings.cardStart||'front')}${chip('cardStart','back','裏（定義）から',state.settings.cardStart||'front')}</div>
+  <p class="mut">カードは左右スワイプでも前後に送れる。スワイプでは自己評価は付かない。</p>
+  <h3>記録の管理</h3>
+  <div class="btnrow" style="margin-top:4px">
+    <button class="btn sec" id="set-export">エクスポート（JSON）</button>
+    <label class="btn sec" for="set-import-file" style="cursor:pointer">インポート</label>
+    <input type="file" id="set-import-file" accept="application/json,.json" style="display:none">
+    <button class="btn sec" id="set-reset">初期化</button>
+  </div>
+  </section>`;
+  viewEl.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{ state.settings[b.dataset.set]=b.dataset.val; save(); applyTheme(); render(); }));
+  document.getElementById('set-shuffle').addEventListener('click',()=>{ state.settings.shuffleChoices=!state.settings.shuffleChoices; save(); render(); });
+  document.getElementById('set-export').addEventListener('click',()=>{
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'google-cloud-master-state.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  });
+  document.getElementById('set-import-file').addEventListener('change',e=>{
+    const file = e.target.files && e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{ try{ const s = JSON.parse(String(reader.result)); if(!s || !s.mode || !s.answers) throw new Error('invalid'); try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); }catch(_){} localStorage.setItem(LS_KEY, JSON.stringify(s)); state = loadState(); save(); applyTheme(); stopMockTimer(); mock=null; view='settings'; render(); alert('インポートした。'); }catch(_){ alert('読み込めなかった。現在の記録はそのままだ。'); } };
+    reader.readAsText(file);
+  });
+  document.getElementById('set-reset').addEventListener('click',()=>{ if(!confirm('学習記録をすべて初期化するか？')) return; try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); localStorage.removeItem(LS_KEY); localStorage.removeItem(MOCK_LS); }catch(_){} state = defaultState(); stopMockTimer(); mock=null; view='settings'; save(); applyTheme(); render(); });
+}
+
+/* ---------- glossary ---------- */
+function renderGlossary(){
+  const base = Ts().filter(t=> (glossary.section==='ALL'||t.section===glossary.section) && (!glossary.q || (t.term+' '+(t.reading||'')+' '+t.definition).toLowerCase().includes(glossary.q.toLowerCase())));
+  const gf = glossary.filter || 'ALL';
+  const lvOf = t => state.cardLevel[mode()][t.term];
+  const gcounts = {ALL: base.length, BM: base.filter(t=>tbList().includes(t.term)).length, KNOWN: base.filter(t=>lvOf(t)===2).length, FUZZY: base.filter(t=>lvOf(t)===1).length, UNKNOWN: base.filter(t=>lvOf(t)===0).length, TODO: base.filter(t=>lvOf(t)===undefined).length};
+  const list = base.filter(t=>{ const v=lvOf(t);
+    if(gf==='BM') return tbList().includes(t.term);
+    if(gf==='KNOWN') return v===2; if(gf==='FUZZY') return v===1; if(gf==='UNKNOWN') return v===0; if(gf==='TODO') return v===undefined;
+    return true; });
+  const lvLabel = v => v===2? '知ってる' : v===1? 'あいまい' : v===0? '知らない' : '未評価';
+  viewEl.innerHTML = `<section class="card"><h2>用語集（${Ts().length}語）</h2>
+  <label class="mut" for="gq">検索</label><input type="search" id="gq" value="${esc(glossary.q)}" placeholder="用語・読み・説明で検索" autocomplete="off">
+  ${sectionChips(glossary.section)}
+  <div class="chips" role="group" aria-label="状態の絞り込み">${[['ALL','すべて'],['BM','ブックマーク'],['KNOWN','知ってる'],['FUZZY','あいまい'],['UNKNOWN','知らない'],['TODO','未評価']].map(([k,label])=>`<button type="button" data-gf="${k}" aria-pressed="${gf===k}">${label}（${gcounts[k]}）</button>`).join('')}</div>
+  <p class="mut">${list.length} 件 ・ 単語帳と連携（☆と自己評価は共通だ）</p>
+  ${list.map(t=>{ const v=lvOf(t); const bmed=tbList().includes(t.term); return `<div class="term"><b>${esc(t.term)}</b>${t.reading?` <span class="mut">（${esc(t.reading)}）</span>`:''} <span class="tag">${t.section}</span> <span class="tag">${lvLabel(v)}</span> <button type="button" class="bmbtn" data-gbm="${esc(t.term)}" aria-pressed="${bmed}" aria-label="${esc(t.term)}をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button><br>${esc(t.definition)}</div>`; }).join('') || '<p>該当する用語がありません。</p>'}
+  </section>`;
+  const input=document.getElementById('gq');
+  input.addEventListener('input',()=>{ glossary.q=input.value; const pos=input.selectionStart; renderGlossary(); const n=document.getElementById('gq'); n.focus(); n.setSelectionRange(pos,pos); });
+  bindChips(s=>{glossary.section=s; render();});
+  viewEl.querySelectorAll('[data-gf]').forEach(b=>b.addEventListener('click',()=>{ glossary.filter=b.dataset.gf; render(); }));
+  viewEl.querySelectorAll('[data-gbm]').forEach(b=>b.addEventListener('click',()=>{ toggleTermBookmark(b.dataset.gbm); render(); }));
+}
+
+/* ---------- 単語帳 (wordbook) ---------- */
+function cardList(){ return cardState.section==='ALL'? Ts() : Ts().filter(t=>t.section===cardState.section); }
+const tbList = () => { if(!state.termBookmarks) state.termBookmarks = perMode(()=>[]); if(!Array.isArray(state.termBookmarks[mode()])) state.termBookmarks[mode()] = []; return state.termBookmarks[mode()]; };
+function toggleTermBookmark(term){ const a=tbList(); const i=a.indexOf(term); if(i>=0) a.splice(i,1); else a.push(term); save(); }
+const CARD_LS = 'google-cloud-master:cardsession:v1';
+function saveCardStore(){ try{ const s=cardState.session; if(s && cardState.phase==='run'){ localStorage.setItem(CARD_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
+function loadCardStore(){ try{ const s=JSON.parse(localStorage.getItem(CARD_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(tm=>Ts().some(t=>t.term===tm))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
+function clearCardStore(){ try{ localStorage.removeItem(CARD_LS); }catch(e){} }
+let lastSwipeAt = 0;
+function renderCards(){
+  const s = cardState.session;
+  if(s && (!s.ids.length || !Ts().some(t=>t.term===s.ids[0]))){ cardState.session=null; cardState.phase='setup'; }
+  if(cardState.phase==='run' && cardState.session) return renderCardRun();
+  if(cardState.phase==='result' && cardState.session) return renderCardResult();
+  return renderCardSetup();
+}
+function renderCardSetup(){
+  const list = cardList();
+  const saved = loadCardStore();
+  viewEl.innerHTML = `<section class="card"><h2>単語帳</h2>${sectionChips(cardState.section)}
+  <div class="chips" role="group" aria-label="出題順"><button type="button" data-cshuffle="1" aria-pressed="${!!cardState.shuffle}">単語シャッフル：${cardState.shuffle?'ON':'OFF'}</button></div>
+  <p class="mut">条件を決めてスタートを押すと、その回の単語が始まる。「知らない／あいまい／知ってる」を押すと記録して次のカードに進む。</p>
+  <div class="btnrow"><button type="button" class="btn" id="cstart" ${list.length?'':'disabled'}>スタート（${list.length}語）</button></div>
+  ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="cresume">再開する（${Math.min(saved.idx+1, saved.ids.length)}枚目から／全${saved.ids.length}語・評価した${Object.keys(saved.res).length}語）</button><button type="button" class="bmbtn" id="cdiscard">中断した回を破棄</button></div>`:''}
+  ${sourceNote()}</section>`;
+  bindChips(s2=>{ cardState.section=s2; render(); });
+  viewEl.querySelectorAll('[data-cshuffle]').forEach(b=>b.addEventListener('click',()=>{ cardState.shuffle=!cardState.shuffle; render(); }));
+  const st=document.getElementById('cstart');
+  if(st) st.addEventListener('click',()=>{ let terms=cardList().map(t=>t.term); if(cardState.shuffle) terms=shuffle(terms); if(!terms.length) return; cardState.session={ids:terms, idx:0, res:{}}; cardState.phase='run'; cardState.fromResult=false; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); });
+  const rs=document.getElementById('cresume');
+  if(rs) rs.addEventListener('click',()=>{ cardState.session=loadCardStore(); if(!cardState.session) return render(); cardState.phase='run'; cardState.fromResult=false; cardState.flipped=cardStartFlipped(); render(); });
+  const dc=document.getElementById('cdiscard');
+  if(dc) dc.addEventListener('click',()=>{ clearCardStore(); render(); });
+}
+function renderCardRun(){
+  const s = cardState.session;
+  s.idx = Math.max(0, Math.min(s.idx, s.ids.length-1));
+  const t = Ts().find(x=>x.term===s.ids[s.idx]);
+  if(!t){ cardState.session=null; cardState.phase='setup'; return renderCardSetup(); }
+  const lv = s.res[t.term];
+  const bmed = tbList().includes(t.term);
+  const doneN = Object.keys(s.res).length;
+  viewEl.innerHTML = `<section class="card"><h2>単語帳</h2>
+  <div class="qmeta"><span class="mut">${s.idx+1} / ${s.ids.length} ・ 評価した ${doneN} 語</span><button type="button" class="bmbtn" id="ctb-toggle" aria-pressed="${bmed}" aria-label="この単語をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
+  <div class="flash" id="flash" role="button" tabindex="0" aria-label="カードを反転">
+    ${cardState.flipped? `<span class="mut">${t.section} ${esc(M().sections[t.section]||'')}</span><span>${linkTermsHTML(t.definition, true)}</span>` : `<span class="big">${esc(t.term)}</span>${t.reading?`<span class="mut">${esc(t.reading)}</span>`:''}<span class="tag">${t.section}</span>`}
+  </div>
+  <div class="btnrow">
+    <button class="btn sec" id="cprev" ${s.idx===0?'disabled':''}>前へ</button>
+    <span class="mut" style="align-self:center">タップで反転</span>
+    <button class="btn sec" id="cnext" ${s.idx>=s.ids.length-1?'disabled':''}>次へ</button>
+  </div>
+  <div class="btnrow" role="group" aria-label="自己評価（押すと次へ進む）">
+    <button class="btn sec" data-lv="0" aria-pressed="${lv===0}">知らない</button>
+    <button class="btn sec" data-lv="1" aria-pressed="${lv===1}">あいまい</button>
+    <button class="btn" data-lv="2" aria-pressed="${lv===2}">知ってる</button>
+  </div>
+  <div class="btnrow"><button type="button" class="btn sec" id="csuspend">中断する</button><button type="button" class="btn sec" id="cfinish">終了する</button>${cardState.fromResult? '<button type="button" class="btn sec" id="cback-result">結果に戻る</button>':''}</div>
+  </section>`;
+  document.getElementById('ctb-toggle').addEventListener('click',()=>{ toggleTermBookmark(t.term); render(); });
+  const fl = document.getElementById('flash');
+  fl.addEventListener('click',()=>{ if(Date.now()-lastSwipeAt<400) return; cardState.flipped=!cardState.flipped; render(); const n=document.getElementById('flash'); if(n) n.focus(); });
+  fl.addEventListener('keydown',e=>{ if(e.target!==fl) return; if(e.key==='Enter' || e.key===' '){ e.preventDefault(); fl.click(); } });
+  /* スワイプ送り（L6）: 未評価扱い。記録は書かず、既存の自己評価も上書きしない */
+  let pDown = null;
+  fl.addEventListener('pointerdown',e=>{ pDown = {x:e.clientX, y:e.clientY}; });
+  fl.addEventListener('pointercancel',()=>{ pDown = null; });
+  fl.addEventListener('pointerup',e=>{
+    if(!pDown) return;
+    const dx = e.clientX - pDown.x, dy = e.clientY - pDown.y; pDown = null;
+    if(Math.abs(dx)>=48 && Math.abs(dx) > Math.abs(dy)*1.4){
+      lastSwipeAt = Date.now();
+      if(dx<0 && s.idx<s.ids.length-1) s.idx++;
+      else if(dx>0 && s.idx>0) s.idx--;
+      else return;
+      cardState.flipped = cardStartFlipped();
+      saveCardStore();
+      render();
+    }
+  });
+  document.getElementById('cprev').addEventListener('click',()=>{ s.idx--; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); });
+  document.getElementById('cnext').addEventListener('click',()=>{ s.idx++; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); });
+  viewEl.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{
+    const v=Number(b.dataset.lv);
+    s.res[t.term]=v;
+    state.cardLevel[mode()][t.term]=v;
+    const arr=state.known[mode()]; const i=arr.indexOf(t.term); if(v===2){ if(i<0) arr.push(t.term); } else if(i>=0) arr.splice(i,1);
+    save();
+    if(s.idx < s.ids.length-1){ s.idx++; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); }
+    else { clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); }
+  }));
+  document.getElementById('csuspend').addEventListener('click',()=>{ if(confirm('中断するか？「再開する」から続きができる。')){ saveCardStore(); cardState.session=null; cardState.phase='setup'; cardState.fromResult=false; render(); } });
+  document.getElementById('cfinish').addEventListener('click',()=>{ clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); });
+  const cb=document.getElementById('cback-result');
+  if(cb) cb.addEventListener('click',()=>{ cardState.fromResult=false; cardState.phase='result'; render(); });
+}
+function renderCardResult(){
+  const s = cardState.session;
+  const cnt = {2:0, 1:0, 0:0}; Object.values(s.res).forEach(v=>{ cnt[v]=(cnt[v]||0)+1; });
+  const doneN = Object.keys(s.res).length;
+  const f = cardState.resultFilter || 'ALL';
+  const counts = {ALL: s.ids.length, KNOWN: cnt[2], FUZZY: cnt[1], UNKNOWN: cnt[0], TODO: s.ids.length-doneN, BM: s.ids.filter(tm=>tbList().includes(tm)).length};
+  const rows = s.ids.filter(tm=>{ const v=s.res[tm];
+    if(f==='KNOWN') return v===2; if(f==='FUZZY') return v===1; if(f==='UNKNOWN') return v===0;
+    if(f==='TODO') return v===undefined; if(f==='BM') return tbList().includes(tm); return true; });
+  const lvLabel = v => v===2? '知ってる' : v===1? 'あいまい' : v===0? '知らない' : '未評価';
+  viewEl.innerHTML = `<section class="card"><h2>単語帳 結果</h2>
+  <p>評価した単語：${doneN} / ${s.ids.length} 語 ・ 知ってる ${cnt[2]} ・ あいまい ${cnt[1]} ・ 知らない ${cnt[0]}${doneN<s.ids.length? ` ・ 未評価 ${s.ids.length-doneN}`:''}</p>
+  <div class="chips" role="group" aria-label="結果の絞り込み">${[['ALL','すべて'],['KNOWN','知ってる'],['FUZZY','あいまい'],['UNKNOWN','知らない'],['TODO','未評価'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-crf="${k}" aria-pressed="${f===k}">${label}（${counts[k]}）</button>`).join('')}</div>
+  ${rows.length? rows.map(tm=>{ const t=Ts().find(x=>x.term===tm); const i=s.ids.indexOf(tm); return `<div class="listrow"><span><span class="tag">${lvLabel(s.res[tm])}</span>${t?`<span class="tag">${t.section}</span>`:''}${tbList().includes(tm)?'<span class="tag">★</span>':''} <b>${esc(tm)}</b>${t?`<br><span class="mut">${esc(t.definition)}</span>`:''}</span><button type="button" class="btn sec" data-copen="${i}">開く</button></div>`; }).join('') : '<p>該当する単語がありません。</p>'}
+  <div class="btnrow"><button type="button" class="btn sec" id="cback-setup">設定に戻る</button></div>
+  ${sourceNote()}</section>`;
+  viewEl.querySelectorAll('[data-crf]').forEach(b=>b.addEventListener('click',()=>{ cardState.resultFilter=b.dataset.crf; render(); }));
+  viewEl.querySelectorAll('[data-copen]').forEach(b=>b.addEventListener('click',()=>{ s.idx=Number(b.dataset.copen); cardState.phase='run'; cardState.fromResult=true; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); }));
+  document.getElementById('cback-setup').addEventListener('click',()=>{ cardState.session=null; cardState.phase='setup'; render(); });
+}
+
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>
