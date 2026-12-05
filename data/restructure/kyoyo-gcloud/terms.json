@@ -1,0 +1,494 @@
+[
+ {
+  "definition": "クラウド上の設計を、運用・安全・信頼性・費用・性能・環境の6つの柱で点検する枠組みである。単一の観点に偏らず、柱同士の対立を意識しながら設計の判断を整理する道具として使う。",
+  "reading": "うぇるあーきてくてっどふれーむわーく",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "Well-Architected Framework"
+ },
+ {
+  "definition": "日々の運用を定型化し、障害対応の手順を整え、運用から学んで改善を回し続ける設計の観点である。仕組みそのものの性能ではなく、動かし続ける体制の質を見る柱である。",
+  "reading": "うんようのゆうしゅうせい",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "運用の優秀性"
+ },
+ {
+  "definition": "一部の故障が全体へ広がらず、障害が起きても短い時間で元の状態へ戻れる設計の観点である。予備の構成や回復の手順を、止まった場合の影響の大きさと釣り合わせて決める。",
+  "reading": "しんらいせい",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "信頼性"
+ },
+ {
+  "definition": "過剰な資源や使われない仕組みを見直し、支出を価値の高い用途へ振り向ける設計の観点である。安さだけを追うのではなく、信頼性や性能との釣り合いの中で無駄を減らす考え方である。",
+  "reading": "こすとさいてきか",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "コスト最適化"
+ },
+ {
+  "definition": "応答の速さと、資源あたりの処理量を高める設計の観点である。速さの目標は利用の波と費用と並べて決め、過剰な資源の常時確保に頼らない形を探る。",
+  "reading": "ぱふぉーまんすさいてきか",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "パフォーマンス最適化"
+ },
+ {
+  "definition": "エネルギー消費や二酸化炭素の排出といった環境への負荷を意識する設計の観点である。置き場所や使い方の選択に環境負荷の視点を含め、他の柱との釣り合いの中で判断する。",
+  "reading": "さすてなびりてぃ",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "サステナビリティ"
+ },
+ {
+  "definition": "既存のシステムの構成をほぼ変えずに、そのままクラウドへ移す進め方である。速く移せる反面、移行前の運用の重さや変更のしにくさもそのまま持ち込む。",
+  "reading": "りふとあんどしふと",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "リフトアンドシフト"
+ },
+ {
+  "definition": "業務の流れは保ちながら、移行のついでに土台を管理を任せられる形へ置き換える進め方である。そのまま移す進め方と作り替える進め方の中間に位置し、運用負担の軽減を狙う。",
+  "reading": "りぷらっとふぉーむ",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "リプラットフォーム"
+ },
+ {
+  "definition": "自社で運用するシステムをやめ、完成品のサービスへ乗り換える移行の判断である。保守や運用の負担から離れる反面、業務の進め方を製品側の形へ合わせる調整が要る。",
+  "reading": "りぱーちぇす",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "リパーチェス"
+ },
+ {
+  "definition": "目先の速さを優先した継ぎ足しや先送りが積み重なり、後の変更や運用を重くする状態を指す。移行の判断では、負債をそのまま持ち込むか、土台の置き換えや作り替えで返すかも論点になる。",
+  "reading": "ぎじゅつてきふさい",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "技術的負債"
+ },
+ {
+  "definition": "一方を良くすると他方が悪くなる、設計判断に伴う両立の難しさを指す。信頼性と費用、性能と費用のように柱同士で現れ、前提と影響を明らかにして釣り合いを決める対象である。",
+  "reading": "とれーどおふ",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "トレードオフ"
+ },
+ {
+  "definition": "対象ごとに行き先の判断を付け、影響の小さい対象から試して学びを次の対象へ生かしながら広げる移行の進め方である。一斉移行に比べ、失敗時の影響と手戻りを小さく抑える狙いがある。",
+  "reading": "だんかいてきいこう",
+  "section": "S5",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework",
+   "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  ],
+  "term": "段階的移行"
+ },
+ {
+  "definition": "データが発生元から活用先まで流れる一連の仕組み全体を指す。取り込み、処理、蓄積、分析、共有の段階をつなぎ、データを使える形と状態で届ける役割を担う。",
+  "reading": "でーたぱいぷらいん",
+  "section": "S6",
+  "sources": [
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf",
+   "https://cloud.google.com/bigquery/docs/introduction"
+  ],
+  "term": "データパイプライン"
+ },
+ {
+  "definition": "一定期間にたまったデータをまとめて一度に処理する方式を指す。締め集計や日次集計のように、対象が確定してから処理する用途と相性がよい。",
+  "reading": "ばっちしょり",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/dataflow/docs/overview",
+   "https://cloud.google.com/dataproc/docs/concepts/overview"
+  ],
+  "term": "バッチ処理"
+ },
+ {
+  "definition": "到着し続けるデータを、ためずにその場で処理する方式を指す。不正検知や異常検知のように、発生直後の判断に価値がある用途で使われる。",
+  "reading": "すとりーみんぐしょり",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/dataflow/docs/overview",
+   "https://cloud.google.com/pubsub/docs/overview"
+  ],
+  "term": "ストリーミング処理"
+ },
+ {
+  "definition": "構造化データと非構造化データを含む生データを、元の形式のまま集約する蓄積の考え方を指す。用途が未定のデータもまず受け止めて残す点を特徴とする。",
+  "reading": "でーたれいく",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/storage/docs/introduction",
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  ],
+  "term": "データレイク"
+ },
+ {
+  "definition": "データレイクの柔軟な蓄積の上に、データウェアハウス並みの分析と管理の仕組みを重ねる考え方を指す。蓄積と分析の土台を分けず、複製と二重管理を減らす狙いがある。",
+  "reading": "れいくはうす",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/bigquery/docs/biglake-intro",
+   "https://cloud.google.com/storage/docs/introduction"
+  ],
+  "term": "レイクハウス"
+ },
+ {
+  "definition": "Cloud Storage上のデータとBigQueryのテーブルを、統一したアクセスと管理の対象として扱う仕組みを指す。データの置き場を移し替えずに、レイク側へ管理の考え方を及ぼす。",
+  "reading": "びっぐれいく",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/bigquery/docs/biglake-intro",
+   "https://cloud.google.com/bigquery/docs/introduction"
+  ],
+  "term": "BigLake"
+ },
+ {
+  "definition": "分散したデータの発見、整理、品質や権限を含む管理を横断的に担うガバナンスの仕組みを指す。保管場所や処理製品を置き換えず、その上に立って管理をそろえる位置づけである。",
+  "reading": "でーたぷれっくす",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/dataplex/docs/introduction",
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  ],
+  "term": "Dataplex"
+ },
+ {
+  "definition": "データの所在と意味の把握、利用権限、品質の維持、利用状況の追跡までを含む管理全体を指す。データを使える状態と使ってよい範囲を保つための約束事と仕組みの総称である。",
+  "reading": "でーたがばなんす",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/dataplex/docs/introduction",
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  ],
+  "term": "データガバナンス"
+ },
+ {
+  "definition": "データがどの元データから、どの処理を経て作られたかという生成の履歴を指す。誤りの原因追跡や、変更時の影響範囲の特定に使う。",
+  "reading": "でーたりねーじ",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/dataplex/docs/introduction",
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  ],
+  "term": "データリネージ（来歴）"
+ },
+ {
+  "definition": "データの中身が用途に耐える程度を指し、欠けのなさ、値の正しさ、形式のそろい方、新しさの保持といった観点で見る。品質が低いデータは、そのまま分析結果の誤りにつながる。",
+  "reading": "でーたひんしつ",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/dataplex/docs/introduction",
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  ],
+  "term": "データ品質"
+ },
+ {
+  "definition": "抽出（Extract）、変換（Transform）、格納（Load）の順に処理する方式を指す。蓄積先へ入れる前に変換を済ませるため、格納時点でデータが整った形になる。",
+  "reading": "いーてぃーえる",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/dataflow/docs/overview",
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  ],
+  "term": "ETL"
+ },
+ {
+  "definition": "抽出（Extract）、格納（Load）、変換（Transform）の順に処理する方式を指す。まず生に近い形で蓄積先へ格納し、その後に蓄積先の計算能力で変換する。",
+  "reading": "いーえるてぃー",
+  "section": "S6",
+  "sources": [
+   "https://cloud.google.com/bigquery/docs/introduction",
+   "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  ],
+  "term": "ELT"
+ },
+ {
+  "definition": "学習データに過度に適合し、未知のデータへの汎化性能が低下する現象。",
+  "origin": "transplant",
+  "reading": "かがくしゅう",
+  "section": "S7",
+  "sources": [
+   "https://developers.google.com/machine-learning/crash-course",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "過学習（Overfitting）"
+ },
+ {
+  "definition": "大規模モデル（教師）の知識を小規模モデル（生徒）に移し、軽量で高速なモデルを作る手法。",
+  "origin": "transplant",
+  "reading": "じょうりゅう",
+  "section": "S7",
+  "sources": [
+   "https://developers.google.com/machine-learning/crash-course",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "蒸留（Distillation）"
+ },
+ {
+  "definition": "機械学習の開発と運用をつなぎ、学習、評価、提供、監視を再現可能で自動化された形で回し続ける運用の考え方と仕組みの総称。手作業と属人的な判断を減らし、品質の変化へ継続的に対応する点に狙いがある。",
+  "origin": "new",
+  "reading": "えむえるおぷす",
+  "section": "S7",
+  "sources": [
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf",
+   "https://cloud.google.com/vertex-ai/docs/pipelines/intro"
+  ],
+  "term": "MLOps"
+ },
+ {
+  "definition": "提供後のモデルについて、入力データや予測、精度の変化を継続的に計測し、劣化の兆候を早く捉える仕組み。変化の証拠は、原因の切り分けや再学習の判断材料になる。",
+  "origin": "new",
+  "reading": "もでるかんし",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "モデル監視"
+ },
+ {
+  "definition": "本番へ入ってくる入力データの分布が、学習時点の分布からずれていく現象。利用者層や行動の変化が原因になり、モデルの前提が静かに崩れる兆候として監視の対象になる。",
+  "origin": "new",
+  "reading": "でーたどりふと",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+   "https://developers.google.com/machine-learning/crash-course"
+  ],
+  "term": "データドリフト"
+ },
+ {
+  "definition": "入力と正解の対応関係そのものが、環境や行動様式の変化で変わっていく現象。入力の分布が変わらなくても精度が落ちる点が特徴であり、データドリフトとは切り分けて捉える。",
+  "origin": "new",
+  "reading": "がいねんどりふと",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+   "https://developers.google.com/machine-learning/crash-course"
+  ],
+  "term": "概念ドリフト"
+ },
+ {
+  "definition": "特徴量の定義と値を一元管理し、学習と推論で同じ定義の特徴量を再利用できるようにする仕組み。学習時と推論時で特徴量の作り方がずれる問題を防ぎ、特徴量の共有と再利用を進める。",
+  "origin": "new",
+  "reading": "とくちょうりょうすとあ",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/featurestore/latest/overview",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "特徴量ストア（Feature Store）"
+ },
+ {
+  "definition": "学習済みモデルの版や系統、評価結果や提供状態を登録し管理する仕組み。どの版が本番で動くのかを追跡でき、新しい版の承認や旧版への切り戻しの土台になる。",
+  "origin": "new",
+  "reading": "もでるれじすとり",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/model-registry/introduction",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "モデルレジストリ"
+ },
+ {
+  "definition": "定めた指標や基準に基づき、プログラムやモデルで出力を自動的に採点する評価の方式。大量の出力を速く一貫した基準で測れる一方、文脈依存の品質の最終判断は担わない。",
+  "origin": "new",
+  "reading": "じどうひょうか",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/evaluate/overview",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "自動評価"
+ },
+ {
+  "definition": "評価者が定めた基準に沿って出力を読み、事実性や有用性などを採点する評価の方式。文脈依存の品質を捉える役割と、自動評価の基準や結果の妥当性を点検する役割を担う。",
+  "origin": "new",
+  "reading": "ひとでひょうか",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/evaluate/overview",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "人手評価"
+ },
+ {
+  "definition": "評価や学習の基準となる、現実に即した正解データのこと。予測や生成の正しさはこの基準との照合で測るため、基準自体の正確さと、本番の実態を代表する内訳かどうかが評価の信頼性を左右する。",
+  "origin": "new",
+  "reading": "ぐらうんどとぅるーす",
+  "section": "S7",
+  "sources": [
+   "https://developers.google.com/machine-learning/crash-course",
+   "https://cloud.google.com/vertex-ai/docs/evaluate/overview"
+  ],
+  "term": "グラウンドトゥルース"
+ },
+ {
+  "definition": "提供後のモデルを、新しいデータで学習し直して更新すること。監視で捉えた劣化やドリフトの証拠と、新しい正解データの蓄積を根拠に判断し、更新した版は評価と承認を経て提供する。",
+  "origin": "new",
+  "reading": "さいがくしゅう",
+  "section": "S7",
+  "sources": [
+   "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
+   "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  ],
+  "term": "再学習（リトレーニング）"
+ },
+ {
+  "term": "SLI",
+  "reading": "えすえるあい",
+  "definition": "SLIはサービスレベル指標の略称であり、可用性や応答の遅延など、利用者体験に直結する品質を数値で測った測定値である。測り方の定義が曖昧だと、同じ事象でも値がぶれて運用判断の土台が崩れる。",
+  "section": "S8",
+  "sources": [
+   "https://sre.google/sre-book/service-level-objectives/",
+   "https://sre.google/workbook/alerting-on-slos/"
+  ]
+ },
+ {
+  "term": "エラーバジェット",
+  "reading": "えらーばじぇっと",
+  "definition": "エラーバジェットは、目標とする信頼性の水準から逆算した、失敗を許容できる余地である。残量は変更のリスクを取る判断材料になり、枯渇は信頼性回復を優先する合図になる。",
+  "section": "S8",
+  "sources": [
+   "https://sre.google/sre-book/service-level-objectives/",
+   "https://sre.google/workbook/alerting-on-slos/"
+  ]
+ },
+ {
+  "term": "トイル",
+  "reading": "といる",
+  "definition": "トイルは、手作業で繰り返し発生し、自動化でき、規模の拡大に比例して増える運用作業である。トイルが多い状態は改善へ使う時間を圧迫し、信頼性の向上を遅らせる。",
+  "section": "S8",
+  "sources": [
+   "https://sre.google/sre-book/service-level-objectives/",
+   "https://sre.google/sre-book/eliminating-toil/"
+  ]
+ },
+ {
+  "term": "ブレームレス・ポストモーテム",
+  "reading": "ぶれーむれす・ぽすともーてむ",
+  "definition": "ブレームレス・ポストモーテムは、障害の振り返りで個人を責めず、仕組みと過程の弱点を特定する文化と実践である。事実を安心して共有できる環境が、正確な原因把握と再発防止の前提になる。",
+  "section": "S8",
+  "sources": [
+   "https://sre.google/sre-book/service-level-objectives/",
+   "https://sre.google/sre-book/postmortem-culture/"
+  ]
+ },
+ {
+  "term": "ゼロトラスト",
+  "reading": "ぜろとらすと",
+  "definition": "ゼロトラストは、ネットワークの内外を問わず暗黙の信頼を置かず、要求ごとに主体と文脈を検証する考え方である。場所ではなく検証の結果が、アクセス許可の根拠になる。",
+  "section": "S8",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework/security",
+   "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+  ]
+ },
+ {
+  "term": "BeyondCorp",
+  "reading": "びよんどこーぷ",
+  "definition": "BeyondCorpは、社内ネットワークへの接続を信頼の根拠とせず、利用者と端末の検証に基づいて業務資源へ接続するモデルである。ゼロトラストの考え方を企業向けアクセスへ具体化した取り組みとして知られる。",
+  "section": "S8",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework/security",
+   "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+  ]
+ },
+ {
+  "term": "多層防御",
+  "reading": "たそうぼうぎょ",
+  "definition": "多層防御は、性質の異なる対策を複数の層へ重ね、一つの対策が破られても別の層で被害を抑える考え方である。予防だけでなく、検知と対応の層まで含めると全体の耐性が高まる。",
+  "section": "S8",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework/security",
+   "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+  ]
+ },
+ {
+  "term": "監査ログ",
+  "reading": "かんさろぐ",
+  "definition": "監査ログは、誰が、いつ、何に対して、どの操作を行ったかを記録した追跡用の記録である。調査と説明責任の基盤であり、改変や欠落があると事後の検証が成り立たない。",
+  "section": "S8",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework/security",
+   "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+  ]
+ },
+ {
+  "term": "インシデント対応",
+  "reading": "いんしでんとたいおう",
+  "definition": "インシデント対応は、セキュリティや信頼性に関わる事象を検知し、評価と封じ込めと復旧を経て、学びを残すまでの一連の活動である。局面ごとに優先順位が変わり、拡大中は被害の停止が先に来る。",
+  "section": "S8",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework/security",
+   "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+  ]
+ },
+ {
+  "term": "オンコール",
+  "reading": "おんこーる",
+  "definition": "オンコールは、障害やアラートへの即時対応を担う当番体制である。呼び出しの負荷と頻度を見直し続けることが、担当者の持続可能性と対応品質の維持につながる。",
+  "section": "S8",
+  "sources": [
+   "https://sre.google/sre-book/service-level-objectives/",
+   "https://sre.google/workbook/alerting-on-slos/"
+  ]
+ },
+ {
+  "term": "セキュリティ運用センター（SOC）",
+  "reading": "せきゅりてぃうんようせんたー（えすおーしー）",
+  "definition": "セキュリティ運用センターは、検知された事象の監視と分析と初動の調整を担う運用の拠点である。検出の優先順位づけと関係部門への連携が、対応速度と質を左右する。",
+  "section": "S8",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework/security",
+   "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+  ]
+ },
+ {
+  "term": "コンプライアンス統制",
+  "reading": "こんぷらいあんすとうせい",
+  "definition": "コンプライアンス統制は、規制や方針の要求を、日常運用で実行と確認ができる具体的な管理策へ落としたものである。統制が機能しているかは、記録と定期的な確認によって確かめる。",
+  "section": "S8",
+  "sources": [
+   "https://docs.cloud.google.com/architecture/framework/security",
+   "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+  ]
+ }
+]

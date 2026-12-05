@@ -1,0 +1,1568 @@
+{
+ "questions": {
+  "nlm-151": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-152": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-153": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "nlm-154": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-155": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-156": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-157": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-158": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-159": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-160": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-161": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "nlm-162": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-163": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-164": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "nlm-165": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "nlm-166": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-167": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-168": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "nlm-169": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-170": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-171": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-172": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-173": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-174": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-175": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-176": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-177": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-178": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-179": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-180": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-181": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "nlm-182": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-183": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-184": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-185": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-186": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-187": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-188": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-189": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-190": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-191": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   }
+  ],
+  "nlm-192": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "nlm-193": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-194": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-195": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-196": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-197": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-198": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "nlm-199": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "nlm-200": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-201": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-202": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-203": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-204": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-205": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-206": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-207": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-208": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-209": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   }
+  ],
+  "nlm-210": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-211": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-212": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   }
+  ],
+  "nlm-213": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   }
+  ],
+  "nlm-214": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-215": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-216": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-217": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   }
+  ],
+  "nlm-218": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-219": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-220": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ],
+  "nlm-221": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-222": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ],
+  "nlm-223": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ],
+  "nlm-224": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   }
+  ],
+  "nlm-225": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   }
+  ],
+  "nlm-226": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "nlm-227": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   }
+  ],
+  "nlm-228": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-229": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-230": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-231": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-232": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "nlm-233": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "nlm-234": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-235": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-236": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   }
+  ],
+  "nlm-237": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   }
+  ],
+  "nlm-238": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   }
+  ],
+  "nlm-239": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-240": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   }
+  ],
+  "nlm-241": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "nlm-242": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-243": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-244": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-245": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   }
+  ],
+  "nlm-246": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-247": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ],
+  "nlm-248": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-249": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   }
+  ],
+  "nlm-250": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ]
+ },
+ "terms": {
+  "Deep Research": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "Fast Research": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "調査計画": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "取り込み（インポート）": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "レポートのソース化": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "Web検索ソース": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "Gemini Enterprise の Deep Research": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "一次情報": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "調査範囲（スコープ）": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "候補ソース": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "ソースの鮮度": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "ソースの自動ラベル": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "Gemini Notebook": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   }
+  ],
+  "Gemini アプリのノートブック": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "自動同期": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "Gems": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "知識ファイル（Gems）": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "Workspace 内 Gemini": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "サイドパネル": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "Gemini Enterprise": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "組織内検索": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Google Skills 学習パス「Gemini Enterprise and Gemini Notebook」（paths/3666）",
+    "url": "https://www.skills.google/paths/3666"
+   }
+  ],
+  "エージェント": [
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "Gemini チャット（ソース）": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "ノート文脈": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "解説形式（Explainer）": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "短尺形式（Short）": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "プロデューサーノート": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "会話スタイル": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "応答の長さ": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "学習ガイドスタイル": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "形式選択": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ],
+  "事前レビュー": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "叩き台（ドラフト）": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ],
+  "読者設定": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   }
+  ],
+  "参加型音声": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "粒度（要約の細かさ）": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "チャットビュー": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "Featured ノート": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "ノートのコピー": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "制限付き共有": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "公開ノート": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use public notebooks and featured notebooks in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16322204"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "ノート内コピー": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "組織境界": [
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ],
+  "管理者有効化": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   }
+  ],
+  "利用インサイト": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   }
+  ],
+  "読み取り専用": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "原典確認": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "人の最終確認": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   }
+  ]
+ },
+ "lessons": {
+  "nlm-lesson-s5-1": [
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-lesson-s5-2": [
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   },
+   {
+    "title": "Gemini Apps ヘルプ「Use Deep Research in Gemini Apps」",
+    "url": "https://support.google.com/gemini/answer/15719111"
+   }
+  ],
+  "nlm-lesson-s6-1": [
+   {
+    "title": "Google 公式ブログ「Notebooks in Gemini」",
+    "url": "https://blog.google/intl/en-ie/products/notebooks-gemini-notebooklm/"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Add or discover new sources for your notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16215270"
+   }
+  ],
+  "nlm-lesson-s6-2": [
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   },
+   {
+    "title": "Gemini Enterprise ドキュメント「Get reports with Deep Research」",
+    "url": "https://cloud.google.com/gemini/enterprise/docs/research-assistant"
+   }
+  ],
+  "nlm-lesson-s7-1": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Video Overviews in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16454555"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   }
+  ],
+  "nlm-lesson-s7-2": [
+   {
+    "title": "Gemini Notebook ヘルプ「Generate Audio Overview in Gemini Notebook」",
+    "url": "https://support.google.com/notebooklm/answer/16212820"
+   },
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   }
+  ],
+  "nlm-lesson-s8-1": [
+   {
+    "title": "Gemini Notebook ヘルプ「Create a notebook in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16206563"
+   },
+   {
+    "title": "Google Workspace ヘルプ「Generative AI in Google Workspace Privacy Hub」",
+    "url": "https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub"
+   }
+  ],
+  "nlm-lesson-s8-2": [
+   {
+    "title": "Gemini Notebook ヘルプ「Use chat in Gemini Notebook」",
+    "url": "https://support.google.com/gemininotebook/answer/16179559"
+   },
+   {
+    "title": "Google Classroom ヘルプ「Create and assign Gemini Notebook & Gems in Google Classroom」",
+    "url": "https://support.google.com/edu/classroom/answer/16534159"
+   }
+  ]
+ }
+}
