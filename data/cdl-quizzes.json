@@ -1,0 +1,197 @@
+[
+ {
+  "id": "skd-c1-q1",
+  "course": "skd-c1",
+  "courseTitle": "Digital Transformation with Google Cloud",
+  "moduleTitle": "モジュール1",
+  "questionIds": [
+   "cdl-s1-004",
+   "cdl-s1-007",
+   "cdl-s1-026",
+   "cdl-s1-017",
+   "cdl-s1-001"
+  ]
+ },
+ {
+  "id": "skd-c1-q2",
+  "course": "skd-c1",
+  "courseTitle": "Digital Transformation with Google Cloud",
+  "moduleTitle": "モジュール2",
+  "questionIds": [
+   "cdl-s1-033",
+   "cdl-s1-024",
+   "cdl-s1-039",
+   "cdl-s1-049",
+   "cdl-s1-047"
+  ]
+ },
+ {
+  "id": "skd-c2-q1",
+  "course": "skd-c2",
+  "courseTitle": "Exploring Data Transformation with Google Cloud",
+  "moduleTitle": "モジュール1",
+  "questionIds": [
+   "cdl-s2-002",
+   "cdl-s2-001",
+   "cdl-s2-005",
+   "cdl-s2-007",
+   "cdl-s2-009"
+  ]
+ },
+ {
+  "id": "skd-c2-q2",
+  "course": "skd-c2",
+  "courseTitle": "Exploring Data Transformation with Google Cloud",
+  "moduleTitle": "モジュール2",
+  "questionIds": [
+   "cdl-s2-021",
+   "cdl-s2-016",
+   "cdl-s2-018",
+   "cdl-s2-028",
+   "cdl-s2-027"
+  ]
+ },
+ {
+  "id": "skd-c2-q3",
+  "course": "skd-c2",
+  "courseTitle": "Exploring Data Transformation with Google Cloud",
+  "moduleTitle": "モジュール3",
+  "questionIds": [
+   "cdl-s2-036",
+   "cdl-s2-043",
+   "cdl-s2-037",
+   "cdl-s2-042",
+   "cdl-s2-035"
+  ]
+ },
+ {
+  "id": "skd-c3-q1",
+  "course": "skd-c3",
+  "courseTitle": "Innovating with Google Cloud Artificial Intelligence",
+  "moduleTitle": "モジュール1",
+  "questionIds": [
+   "cdl-s3-001",
+   "cdl-s3-007",
+   "cdl-s3-018",
+   "cdl-s3-006",
+   "cdl-s3-029"
+  ]
+ },
+ {
+  "id": "skd-c3-q2",
+  "course": "skd-c3",
+  "courseTitle": "Innovating with Google Cloud Artificial Intelligence",
+  "moduleTitle": "モジュール2",
+  "questionIds": [
+   "cdl-s3-016",
+   "cdl-s3-031",
+   "cdl-s3-048",
+   "cdl-s3-028",
+   "cdl-s3-050"
+  ]
+ },
+ {
+  "id": "skd-c4-q1",
+  "course": "skd-c4",
+  "courseTitle": "Modernize Infrastructure and Applications with Google Cloud",
+  "moduleTitle": "モジュール1",
+  "questionIds": [
+   "skd-c4-q1-1",
+   "cdl-s4-001",
+   "cdl-s4-002",
+   "cdl-s4-018",
+   "cdl-s4-023"
+  ]
+ },
+ {
+  "id": "skd-c4-q2",
+  "course": "skd-c4",
+  "courseTitle": "Modernize Infrastructure and Applications with Google Cloud",
+  "moduleTitle": "モジュール2",
+  "questionIds": [
+   "cdl-s4-040",
+   "cdl-s4-009",
+   "cdl-s4-010",
+   "cdl-s4-033",
+   "cdl-s4-015"
+  ]
+ },
+ {
+  "id": "skd-c4-q3",
+  "course": "skd-c4",
+  "courseTitle": "Modernize Infrastructure and Applications with Google Cloud",
+  "moduleTitle": "モジュール3",
+  "questionIds": [
+   "cdl-s4-011",
+   "cdl-s4-020",
+   "cdl-s4-039",
+   "cdl-s4-041",
+   "cdl-s4-043"
+  ]
+ },
+ {
+  "id": "skd-c5-q1",
+  "course": "skd-c5",
+  "courseTitle": "Trust and Security with Google Cloud",
+  "moduleTitle": "モジュール1",
+  "questionIds": [
+   "cdl-s5-001",
+   "cdl-s5-012",
+   "cdl-s5-017",
+   "cdl-s5-013",
+   "cdl-s5-054"
+  ]
+ },
+ {
+  "id": "skd-c5-q2",
+  "course": "skd-c5",
+  "courseTitle": "Trust and Security with Google Cloud",
+  "moduleTitle": "モジュール2",
+  "questionIds": [
+   "cdl-s5-039",
+   "skd-c5-q2-2",
+   "cdl-s5-015",
+   "cdl-s5-033",
+   "cdl-s5-049"
+  ]
+ },
+ {
+  "id": "skd-c5-q3",
+  "course": "skd-c5",
+  "courseTitle": "Trust and Security with Google Cloud",
+  "moduleTitle": "モジュール3",
+  "questionIds": [
+   "skd-c5-q3-1",
+   "cdl-s5-046",
+   "cdl-s5-050",
+   "cdl-s5-032",
+   "skd-c5-q3-5"
+  ]
+ },
+ {
+  "id": "skd-c6-q1",
+  "course": "skd-c6",
+  "courseTitle": "Scaling with Google Cloud Operations",
+  "moduleTitle": "モジュール1",
+  "questionIds": [
+   "cdl-s6-001",
+   "cdl-s6-004",
+   "cdl-s6-010",
+   "cdl-s6-025",
+   "cdl-s6-019"
+  ]
+ },
+ {
+  "id": "skd-c6-q2",
+  "course": "skd-c6",
+  "courseTitle": "Scaling with Google Cloud Operations",
+  "moduleTitle": "モジュール2",
+  "questionIds": [
+   "cdl-s6-036",
+   "cdl-s6-037",
+   "cdl-s6-026",
+   "cdl-s6-049",
+   "cdl-s6-042"
+  ]
+ }
+]

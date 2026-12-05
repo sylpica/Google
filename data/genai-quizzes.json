@@ -1,0 +1,184 @@
+[
+ {
+  "id": "sk-c1-q1",
+  "course": "sk-c1",
+  "courseTitle": "Gen AI: Beyond the Chatbot",
+  "moduleTitle": "Introduction to gen AI for businesses",
+  "questionIds": [
+   "sk-c1-q1-1",
+   "sk-c1-q1-2",
+   "sk-c1-q1-3",
+   "sk-c1-q1-4",
+   "gen-s1-063"
+  ]
+ },
+ {
+  "id": "sk-c1-q2",
+  "course": "sk-c1",
+  "courseTitle": "Gen AI: Beyond the Chatbot",
+  "moduleTitle": "Introduction to gen AI foundations",
+  "questionIds": [
+   "gen-s1-005",
+   "sk-c1-q2-2",
+   "sk-c1-q2-3",
+   "sk-c1-q2-4",
+   "sk-c1-q2-5"
+  ]
+ },
+ {
+  "id": "sk-c1-q3",
+  "course": "sk-c1",
+  "courseTitle": "Gen AI: Beyond the Chatbot",
+  "moduleTitle": "Gen AI strategy",
+  "questionIds": [
+   "sk-c1-q3-1",
+   "sk-c1-q3-2",
+   "sk-c1-q3-3",
+   "sk-c1-q3-4",
+   "sk-c1-q3-5"
+  ]
+ },
+ {
+  "id": "sk-c2-q1",
+  "course": "sk-c2",
+  "courseTitle": "Gen AI: Unlock Foundational Concepts",
+  "moduleTitle": "Core gen AI concepts",
+  "questionIds": [
+   "gen-s1-001",
+   "sk-c2-q1-2",
+   "sk-c2-q1-3",
+   "sk-c2-q1-4",
+   "gen-s1-021"
+  ]
+ },
+ {
+  "id": "sk-c2-q2",
+  "course": "sk-c2",
+  "courseTitle": "Gen AI: Unlock Foundational Concepts",
+  "moduleTitle": "Foundation Models",
+  "questionIds": [
+   "sk-c2-q2-1",
+   "gen-s3-006",
+   "gen-s1-031",
+   "sk-c2-q2-4",
+   "gen-s3-012"
+  ]
+ },
+ {
+  "id": "sk-c2-q3",
+  "course": "sk-c2",
+  "courseTitle": "Gen AI: Unlock Foundational Concepts",
+  "moduleTitle": "Building AI securely and responsibly",
+  "questionIds": [
+   "gen-s4-014",
+   "gen-s4-015",
+   "gen-s4-028",
+   "sk-c2-q3-4",
+   "sk-c2-q3-5"
+  ]
+ },
+ {
+  "id": "sk-c3-q1",
+  "course": "sk-c3",
+  "courseTitle": "Gen AI: Navigate the Landscape",
+  "moduleTitle": "Gen AI agents and applications",
+  "questionIds": [
+   "sk-c3-q1-1",
+   "sk-c3-q1-2",
+   "sk-c3-q1-3",
+   "sk-c3-q1-4",
+   "sk-c3-q1-5"
+  ]
+ },
+ {
+  "id": "sk-c3-q2",
+  "course": "sk-c3",
+  "courseTitle": "Gen AI: Navigate the Landscape",
+  "moduleTitle": "Gen AI platform to infrastructure",
+  "questionIds": [
+   "gen-s1-061",
+   "sk-c3-q2-2",
+   "sk-c3-q2-3",
+   "gen-s1-060",
+   "sk-c3-q2-5"
+  ]
+ },
+ {
+  "id": "sk-c3-q3",
+  "course": "sk-c3",
+  "courseTitle": "Gen AI: Navigate the Landscape",
+  "moduleTitle": "Where in the landscape",
+  "questionIds": [
+   "sk-c3-q3-1",
+   "sk-c3-q3-2",
+   "sk-c3-q3-3",
+   "sk-c3-q3-4",
+   "sk-c3-q3-5"
+  ]
+ },
+ {
+  "id": "sk-c4-q1",
+  "course": "sk-c4",
+  "courseTitle": "Gen AI Apps: Transform Your Work",
+  "moduleTitle": "Gen AI for productivity",
+  "questionIds": [
+   "gen-s2-019",
+   "gen-s2-020",
+   "sk-c4-q1-3",
+   "gen-s3-018",
+   "sk-c4-q1-5"
+  ]
+ },
+ {
+  "id": "sk-c4-q2",
+  "course": "sk-c4",
+  "courseTitle": "Gen AI Apps: Transform Your Work",
+  "moduleTitle": "Prompting gen AI apps",
+  "questionIds": [
+   "gen-s2-015",
+   "sk-c4-q2-2",
+   "sk-c4-q2-3",
+   "gen-s3-008",
+   "gen-s2-061"
+  ]
+ },
+ {
+  "id": "sk-c4-q3",
+  "course": "sk-c4",
+  "courseTitle": "Gen AI Apps: Transform Your Work",
+  "moduleTitle": "Gemini for Google Cloud",
+  "questionIds": [
+   "sk-c4-q3-1",
+   "sk-c4-q3-2",
+   "sk-c4-q3-3",
+   "sk-c4-q3-4",
+   "sk-c4-q3-5"
+  ]
+ },
+ {
+  "id": "sk-c5-q1",
+  "course": "sk-c5",
+  "courseTitle": "Gen AI Agents: Transform Your Organization",
+  "moduleTitle": "Building agents",
+  "questionIds": [
+   "sk-c5-q1-1",
+   "sk-c5-q1-2",
+   "gen-s3-037",
+   "gen-s3-021",
+   "gen-s2-052"
+  ]
+ },
+ {
+  "id": "sk-c5-q2",
+  "course": "sk-c5",
+  "courseTitle": "Gen AI Agents: Transform Your Organization",
+  "moduleTitle": "Strategy: Planning ahead",
+  "questionIds": [
+   "gen-s4-005",
+   "gen-s4-009",
+   "gen-s4-034",
+   "sk-c5-q2-4",
+   "sk-c5-q2-5"
+  ]
+ }
+]

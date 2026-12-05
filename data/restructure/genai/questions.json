@@ -1,0 +1,1931 @@
+[
+ {
+  "id": "sk-c1-q1-1",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q1",
+  "module": 1,
+  "target": "生成AIの定義と従来型AIとの違いの判別",
+  "lessonRefs": [
+   "sk-c1-l02"
+  ],
+  "question": "商品写真と説明文をもとに、販促用の新しい案内文を作成する仕組みを検討している。入力の振り分けや数値の予測ではなく、新しい文章そのものを生み出す点が要件の中心である。この仕組みの性質を最もよく表す説明はどれか。",
+  "choices": [
+   "入力を既定の分類へ振り分ける従来型の判断処理である",
+   "過去データから将来の数値を予測する従来型の処理である",
+   "学習したパターンに基づき新しいコンテンツを生み出す生成AIである",
+   "既存データを集計し図表へ可視化するだけの処理である"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は生成AIである。要件の中心は新しい案内文というコンテンツの生成であり、生成AIの定義に直接当たる。分類への振り分けと数値の予測は従来型AIの中心的な判断処理であり、新しい成果物は生まない。集計と可視化は既存データの加工であり、新規コンテンツの生成には当たらない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c1-q1-2",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q1",
+  "module": 1,
+  "target": "生成AIのビジネスインパクト（業務機能横断の変革）の説明",
+  "lessonRefs": [
+   "sk-c1-l03"
+  ],
+  "question": "生成AIの導入効果について、経営層への説明として最も適切なものはどれか。対象業務は文書作成、要約、問い合わせ対応、資料の調査など、部門をまたいで存在している。",
+  "choices": [
+   "効果は対話画面を使う部署だけに閉じ、他部門へは広がらない",
+   "文章を扱う業務が各部門に存在するため、影響は業務機能を横断して広がる",
+   "効果は定型手順の代替だけに限られ、判断を伴う業務には及ばない",
+   "効果は単一部門で完結するため、全社での設計は不要である"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、影響が業務機能を横断するという説明である。文書作成や要約などの対象業務は部門をまたいで存在するため、効果の範囲も横断的になる。対話画面を使う部署だけに閉じる説明は、対話以外の活用を見落としている。定型手順の代替だけに限る説明は、増強の形で判断業務へ及ぶ効果を落としている。単一部門で完結する前提は、対象業務の分布と矛盾する。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q1-3",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q1",
+  "module": 1,
+  "target": "増強と自動化の使い分け判断",
+  "lessonRefs": [
+   "sk-c1-l03"
+  ],
+  "question": "契約書の審査支援を検討している。条項ごとに事情が異なり、例外も多く、最終判断の責任は法務担当者が負う。この業務に適した生成AIの使い方として最も適切なものはどれか。",
+  "choices": [
+   "例外の有無にかかわらず全件を人の確認なしで処理する自動化とする",
+   "形式が定まった受付の振り分けと同じ方式で全面自動化する",
+   "文章を扱う業務であるため、判断の有無にかかわらず自動化とする",
+   "論点の抽出や文案の提示で担当者を助け、最終判断は人が担う増強とする"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は増強である。例外が多く最終判断の責任を人が負う業務では、AIが下書きや候補提示を担い、人が判断する形が適する。全件を無確認で処理する自動化は、例外と責任の条件に反する。形式の定まった振り分けと同じ方式にする判断は、業務の性質の違いを無視している。文章を扱う点だけを根拠にする判断も、使い分けの軸ではない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q1-4",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q1",
+  "module": 1,
+  "target": "マルチモーダル生成AIが有効なユースケースの特定",
+  "lessonRefs": [
+   "sk-c1-l04"
+  ],
+  "question": "現場点検の記録として、写真、点検員の音声メモ、短い動画が混在している。これらをあわせて読み取り、点検報告書の下書きを作る用途に必要なモデルの性質はどれか。",
+  "choices": [
+   "テキストだけを高速に処理できる単一モダリティ性",
+   "画像、音声、動画、テキストをあわせて扱えるマルチモーダル性",
+   "数値表の集計だけに特化した処理能力",
+   "入力形式を1種類へ統一しないと一切処理できない制約"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解はマルチモーダル性である。写真、音声、動画、テキストが混在する入力をあわせて扱う要件は、複数種類の情報を扱える性質に直接対応する。テキストだけの処理では写真や音声を取りこぼす。数値表の集計は報告書の下書き生成とは別の処理である。入力を統一しないと処理できないという前提は、要件が求める性質と逆である。",
+  "level": 1,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://cloud.google.com/vertex-ai/generative-ai/docs/models/gemini"
+  ]
+ },
+ {
+  "id": "sk-c1-q1-5",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q1",
+  "module": 1,
+  "target": "Agent Platformの役割と位置づけ",
+  "lessonRefs": [
+   "sk-c1-l04"
+  ],
+  "question": "Gemini Enterprise Agent Platformは、生成AIスタックの5層のうち、モデルの発見・選択や学習・デプロイ・運用の機能を提供する基盤として、どの層に位置づけられるか。",
+  "choices": [
+   "半導体チップを製造するインフラストラクチャ層",
+   "モデル利用と開発を支えるプラットフォーム層",
+   "消費者向け完成品アプリのアプリケーション層",
+   "広告配信だけを行うマーケティングの層"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解はプラットフォーム層である。同プラットフォームは、Model Gardenによるモデルの発見・選択や各種API、学習・デプロイ・運用の機能を通じて、モデル利用と開発を支える基盤に位置づけられる。チップを製造するインフラストラクチャ層でも、完成品アプリを提供するアプリケーション層でもない。広告配信だけを行う層は5層に存在しない。覚えるポイント：同プラットフォームの所属はプラットフォーム層である。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s1-063",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c1-q2-1",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q2",
+  "module": 2,
+  "target": "基盤モデルの特徴（多様なデータで学習し多用途へ適応できる点）",
+  "lessonRefs": [
+   "sk-c1-l05"
+  ],
+  "question": "モデルの種類について、大規模で多様なデータで事前学習され、ファインチューニングやプロンプトによって多様なタスクへ適応できるモデルを指すものはどれか。",
+  "choices": [
+   "大規模データで事前学習され多用途に適応できるモデル",
+   "一業務専用に小規模データで学習されたモデル",
+   "画像生成専用にノイズ除去の過程を学んだモデル",
+   "ラベルなしデータの群分け専用に作られたモデル"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、大規模データで事前学習され多用途に適応できるモデル、すなわち基盤モデルである。事前学習の規模と適応の汎用性が基盤モデルの定義である。一業務専用の小規模モデルは適応範囲が逆であり、基盤モデルには当たらない。ノイズ除去を学んだモデルは拡散モデルという生成方式の説明であり、汎用性で定義される概念ではない。群分け専用のモデルは教師なし学習の用途に限られ、多用途への適応という条件に合わない。覚えるポイント：基盤モデルは大規模事前学習と多用途への適応可能性で識別する。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s1-005",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q2-2",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q2",
+  "module": 2,
+  "target": "従来型AIモデルと基盤モデルの違い",
+  "lessonRefs": [
+   "sk-c1-l05"
+  ],
+  "question": "従来型AIモデルと基盤モデルの違いとして最も適切なものはどれか。比較の観点は、学習のさせ方と適用できるタスクの範囲である。",
+  "choices": [
+   "従来型モデルも基盤モデルも、業務ごとに最初から学習する点は全く同じである",
+   "基盤モデルは1つのタスク専用であり、他タスクへの適応は想定されない",
+   "基盤モデルは大規模で多様なデータで事前学習され、多様なタスクへ適応できる",
+   "従来型モデルは事前学習の汎用性が高く、基盤モデルは専用性が高い"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、基盤モデルが大規模で多様なデータで事前学習され多様なタスクへ適応できるという説明である。事前学習の汎用性が両者の識別の軸になる。業務ごとに最初から学習する点が同じという説明は、基盤モデルの特徴を消している。1つのタスク専用という説明と、汎用性と専用性を逆にした説明は、いずれも基盤モデルの定義と逆である。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q2-3",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q2",
+  "module": 2,
+  "target": "Googleの基盤モデルのユースケース適用",
+  "lessonRefs": [
+   "sk-c1-l06"
+  ],
+  "question": "長い会議の録音と配布資料をあわせて読み取り、議事録の下書きを作成したい。音声と文書をまたぐ処理と、新しい文章の生成の両方が要件である。この用途に適した考え方はどれか。",
+  "choices": [
+   "数値の集計だけを行う処理で代替し、文章生成は行わない",
+   "テキスト専用の仕組みに限定し、録音は対象から外す",
+   "生成は不要とみなし、資料の振り分けだけを行う",
+   "マルチモーダルな基盤モデルであるGeminiを適用する"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は、マルチモーダルな基盤モデルであるGeminiの適用である。音声と文書をまたぐ入力と議事録という新規文章の生成が、Geminiの特性に直接対応する。集計だけの処理では文章生成の要件を満たさない。録音を外す案は入力要件を満たさない。振り分けだけの案は生成の要件を落としている。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://cloud.google.com/vertex-ai/generative-ai/docs/models/gemini"
+  ]
+ },
+ {
+  "id": "sk-c1-q2-4",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q2",
+  "module": 2,
+  "target": "プロンプトの役割（入力がモデル出力を方向づけること）",
+  "lessonRefs": [
+   "sk-c1-l07"
+  ],
+  "question": "同じ基盤モデルに同じ資料を渡したのに、担当者ごとに成果物の形が大きく異なる。モデルは変更しない条件で、まず見直すべき要素はどれか。",
+  "choices": [
+   "モデルの事前学習に使われたデータの総量",
+   "各担当者がモデルへ渡すプロンプトの内容",
+   "モデル内部のパラメータの値そのもの",
+   "利用する基盤モデルの名称の変更"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解はプロンプトの内容である。プロンプトはモデルへの入力であり、タスクや出力形式の示し方が成果物の形を方向づけるため、ばらつきの原因として最初に点検する対象になる。事前学習データの総量とパラメータの値はモデル側の性質であり、担当者ごとの差は生まない。モデルを変更しない条件では、名称の変更も対象外である。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/introduction-prompt-design",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q2-5",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q2",
+  "module": 2,
+  "target": "プロンプトエンジニアリングが価値最大化に効く理由",
+  "lessonRefs": [
+   "sk-c1-l07",
+   "sk-c1-l08"
+  ],
+  "question": "プロンプトエンジニアリングが、導入初期に価値の最大化へ効くとされる理由として最も適切なものはどれか。",
+  "choices": [
+   "モデルを再学習させるため、初期費用と期間が最も大きくなるため",
+   "入力を一切示さなくても、モデルが目的を自動で確定できるため",
+   "モデル自体を変えずに入力の設計だけで出力を改善でき、試行と修正を速く回せるため",
+   "一度作った指示は、出力の確認なしで使い続けられるため"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、モデルを変えずに入力設計で改善でき、反復が速い点である。変更対象が入力側に限られるため、小さな試行を重ねて成果物の質を高められる。再学習を前提にする説明は、プロンプトエンジニアリングの対象を取り違えている。入力なしで目的が確定する説明と、確認なしで使い続ける説明は、指示と確認の反復という実践と矛盾する。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/introduction-prompt-design",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q3-1",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q3",
+  "module": 3,
+  "target": "AIファースト企業の特徴とGoogleの強みの特定",
+  "lessonRefs": [
+   "sk-c1-l09"
+  ],
+  "question": "AIファースト企業の特徴として最も適切なものはどれか。新規業務の設計場面を想定する。",
+  "choices": [
+   "最新モデルを購入した時点で、全社の業務設計は自動で変わる",
+   "業務設計の最初からAI活用を前提に含め、データと基盤と評価を一体で整える",
+   "部門ごとに別々のツールを場当たり的に入れ、連携は考えない",
+   "AIは既存業務への後付けに限定し、設計の前提には置かない"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、業務設計の最初からAI活用を前提に含める姿勢である。AIファーストは購入の有無ではなく設計の前提の置き方で識別する。モデル購入だけで業務設計が変わる説明は、組織側の整備を見落としている。部門ごとの場当たり的な導入はデータと評価を分断する。後付けに限定する姿勢はAIファーストの定義と逆である。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q3-2",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q3",
+  "module": 3,
+  "target": "生成AIソリューション導入の推奨ステップの順序と要点",
+  "lessonRefs": [
+   "sk-c1-l10"
+  ],
+  "question": "生成AI導入の進め方として、順序が適切なものはどれか。",
+  "choices": [
+   "ソリューション選定から始め、課題と成功条件は導入後に定める",
+   "効果測定から始め、導入前の現状値は記録しない",
+   "組織への統合から始め、要件と制約の確認は省略する",
+   "課題と成功条件の定義、要件と制約の特定、ソリューション選定、組織への統合、効果測定の順に進める"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は、課題と成功条件の定義から効果測定へ進む順序である。判断軸を先に定め、要件を確認した後に選ぶ流れが、各段階の前提を満たす。選定から始める順序は判断軸を欠く。現状値を記録しない効果測定は比較が成立しない。要件確認を省略する統合は、制約との衝突を招く。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q3-3",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q3",
+  "module": 3,
+  "target": "ユースケースの発掘と優先順位付けの判断",
+  "lessonRefs": [
+   "sk-c1-l11"
+  ],
+  "question": "候補が複数ある中で、最初に着手するユースケースの選び方として最も適切なものはどれか。",
+  "choices": [
+   "技術的に最も目新しい業務を、効果の測定方法にかかわらず優先する",
+   "判断基準が定まらず効果も測れない業務を最初に選ぶ",
+   "業務への影響が大きく、データがそろい効果を測れる業務を優先する",
+   "候補全件を同時に開始し、順位は付けない"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、影響の大きさと実現条件をあわせて判断し、効果を測れる業務を優先する選び方である。データの有無と測定可能性は実現条件の中心になる。目新しさだけを軸にする選び方は業務価値を見落とす。測定できない業務を最初に選ぶ案は、改善の検証が成立しない。全件同時開始は資源の分散を招き、優先順位付けの目的に反する。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q3-4",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q3",
+  "module": 3,
+  "target": "人間を中心に据えた導入の考え方",
+  "lessonRefs": [
+   "sk-c1-l12"
+  ],
+  "question": "人間を中心に据えた生成AI導入の進め方として最も適切なものはどれか。",
+  "choices": [
+   "説明も研修も行わずツールを配り、利用実績の数値だけを追う",
+   "現場の利用者を設計段階から関与させ、研修と出力の確認体制をあわせて整える",
+   "最終判断も含めて全てAIへ委ね、人の確認体制は設けない",
+   "人の関与は導入後の説明会だけに限定し、設計には入れない"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、利用者の関与、研修、確認体制を一体で整える進め方である。人間中心の導入では、最終判断を人が担う前提で、定着の条件を設計へ組み込む。配布と数値追跡だけの進め方は定着の条件を欠く。全てをAIへ委ねる案は人間中心の前提と逆である。関与を導入後だけに限定する案は、設計段階の関与という条件を満たさない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c1-q3-5",
+  "course": "sk-c1",
+  "quiz": "sk-c1-q3",
+  "module": 3,
+  "target": "具体ユースケース（字幕生成）における生成AI活用の要点",
+  "lessonRefs": [
+   "sk-c1-l13"
+  ],
+  "question": "研修動画へのAI支援字幕生成を導入する際の要点として最も適切なものはどれか。",
+  "choices": [
+   "変換が速ければ、固有名詞の誤りも含めて確認なしで公開する",
+   "字幕の価値は制作の速さだけにあり、視聴者の情報へのアクセスは関係しない",
+   "音声の文字化と整形で制作負担を下げつつ、固有名詞などの誤りは人が確認する体制を組む",
+   "字幕生成は翻訳だけの処理であるため、音声の文字化は対象外とする"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、生成の速さと人の確認体制を組み合わせる進め方である。字幕生成は音声の文字化と整形から成り、固有名詞や専門用語の誤りは公開前に確認する必要がある。確認なしの公開は品質の条件を欠く。視聴者の情報へのアクセスは字幕の価値の一面であり、無関係ではない。翻訳だけとする説明は、音声の文字化という中核処理を落としている。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c2-q1-1",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q1",
+  "module": 1,
+  "target": "AI・ML・生成AIの定義と包含関係の判別",
+  "lessonRefs": [
+   "sk-c2-l02"
+  ],
+  "question": "データから規則を学んで推論や判断を行う技術について、機械学習という一手法に限らず、分野全体を指す総称として使われる用語はどれか。",
+  "choices": [
+   "学習を含む技術分野全体を指す人工知能（AI）",
+   "データから規則を学ぶ手法群を指す機械学習",
+   "新しいコンテンツを作り出す技術を指す生成AI",
+   "人間の言語を扱う分野を指す自然言語処理"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は人工知能（AI）である。AIは、データから学び推論や判断を行う技術分野全体を指す総称であり、機械学習はその実現手法の一部に位置する。生成AIはコンテンツ生成に焦点を当てた技術であり、分野全体の総称ではない。自然言語処理は言語を扱う一分野であり、画像や数値など言語以外も含む全体は指さない。覚えるポイント：AIは最も広い総称であり、機械学習や生成AIはその内側に位置する。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s1-001",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "answer": 0,
+  "choices": [
+   "モデルは学習データに現れるパターンや偏りを学んで出力に反映するため、データの質と多様性が出力の質を決めるから",
+   "モデルは学習データを丸ごと記憶し、質問に一致する文を検索して返すため、データの量だけが性能を決めるから",
+   "データは応答の速度にだけ影響し、回答内容の正確さとは無関係であるから",
+   "データの内容にかかわらず、パラメータ数を増やせば性能は自動的に一定水準へそろうから"
+  ],
+  "course": "sk-c2",
+  "explanation": "正解は、モデルが学習データのパターンや偏りを学んで出力に反映するからである。データに偏りや誤りがあれば、その性質も出力へ移るため、データの質と多様性が性能の土台になる。学習データを丸ごと記憶して検索で返すという説明は生成の仕組みとして誤りであり、量だけが性能を決めるわけでもない。データは応答速度だけでなく回答内容の正確さにも影響する。パラメータ数の増加はデータの偏りを自動的には打ち消さず、偏ったデータで規模を大きくしても偏りは残る。",
+  "id": "sk-c2-q1-2",
+  "lessonRefs": [
+   "sk-c2-l03"
+  ],
+  "level": 2,
+  "module": 1,
+  "multi": false,
+  "origin": "new",
+  "question": "生成AIモデルの性能が学習データに強く左右される理由として、最も適切なものはどれか。",
+  "quiz": "sk-c2-q1",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ],
+  "target": "データの質と多様性がモデル性能を左右する理由の説明"
+ },
+ {
+  "answer": 3,
+  "choices": [
+   "決まったスキーマを持つ構造化データであり、ラベル付きデータである",
+   "決まったスキーマを持つ構造化データであり、ラベルなしデータである",
+   "定まったスキーマを持たない非構造化データであり、ラベル付きデータである",
+   "定まったスキーマを持たない非構造化データであり、ラベルなしデータである"
+  ],
+  "course": "sk-c2",
+  "explanation": "正解は、非構造化データかつラベルなしデータである。自由記述の文章は行と列のスキーマを持たないため非構造化データに当たり、正解タグやカテゴリが付いていないためラベルなしデータに当たる。構造化データとする選択肢は、自由記述という形式の条件に反する。ラベル付きデータとする選択肢は、タグが付いていないという条件に反する。2つの軸を別々に判定することが取り違えを防ぐ。",
+  "id": "sk-c2-q1-3",
+  "lessonRefs": [
+   "sk-c2-l04"
+  ],
+  "level": 2,
+  "module": 1,
+  "multi": false,
+  "origin": "new",
+  "question": "ある小売企業が、顧客から寄せられた自由記述のアンケート回答を大量に集めた。正解タグやカテゴリは付いていない。このデータの区分として正しいものはどれか。",
+  "quiz": "sk-c2-q1",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ],
+  "target": "データタイプ（構造の有無とラベルの有無）の判別と区分"
+ },
+ {
+  "answer": 1,
+  "choices": [
+   "入力と正解ラベルの組で答え方を学ぶ教師あり学習",
+   "ラベルなしデータから構造やグループを見つける教師なし学習",
+   "行動への報酬をもとに行動の選び方を学ぶ強化学習",
+   "多層のニューラルネットワークで複雑なパターンを学ぶ深層学習"
+  ],
+  "course": "sk-c2",
+  "explanation": "正解は教師なし学習である。条件は「正解ラベルが用意できない」ことと「似た者同士のグループ分け」が目的であることであり、ラベルなしデータから構造を見つける進め方だけが両方に合う。教師あり学習は正解ラベルとの組を必要とするため、本件の前提に反する。強化学習は行動への報酬を信号とする進め方であり、静的な購買履歴のグループ分けとは信号の種類が異なる。深層学習は手法の層を指す語であり、学習信号による学習タイプの区分ではない。",
+  "id": "sk-c2-q1-4",
+  "lessonRefs": [
+   "sk-c2-l05"
+  ],
+  "level": 2,
+  "module": 1,
+  "multi": false,
+  "origin": "new",
+  "question": "ECサイトの運営者が、購買履歴は大量にあるが「優良顧客」のような正解ラベルは用意できない状態で、購買傾向が似た顧客同士をグループ分けし、グループごとの施策を考えたい。この課題に適合する学習タイプはどれか。",
+  "quiz": "sk-c2-q1",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ],
+  "target": "学習タイプ（教師あり／教師なし／強化学習）の課題への適合判定"
+ },
+ {
+  "id": "sk-c2-q1-5",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q1",
+  "module": 1,
+  "target": "MLライフサイクル5段階の順序と各段階の役割",
+  "lessonRefs": [
+   "sk-c2-l06"
+  ],
+  "question": "MLライフサイクルの5段階について、データ取り込み、データ準備、モデル学習、デプロイ、モデル管理という依存関係に沿った正しい順序はどれか。",
+  "choices": [
+   "取り込み→準備→学習→デプロイ→管理の順",
+   "準備→取り込み→学習→デプロイ→管理の順",
+   "取り込み→準備→デプロイ→学習→管理の順",
+   "取り込み→学習→準備→デプロイ→管理の順"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、取り込み→準備→学習→デプロイ→管理の順である。データが無ければ準備できず、学習が無ければデプロイできないという依存関係から順序が決まる。準備を取り込みより前に置く並びは、対象データが存在しない段階で整形を行うことになり成立しない。デプロイを学習より前に置く並びは、配置するモデルが存在しない。学習を準備より前に置く並びは、未整形のデータで学ぶことになり段階の役割が崩れる。覚えるポイント：5段階は依存関係の順序ごと覚える。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s1-021",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "answer": 2,
+  "choices": [
+   "基盤モデルは深層学習を使わず、人が書いた規則の組み合わせだけで構築される",
+   "深層学習は基盤モデルの一種であり、大規模化したモデルだけを指す",
+   "基盤モデルの多くは深層学習によって大規模で多様なデータで事前学習され、多様なタスクへ適応できる",
+   "深層学習と基盤モデルは無関係であり、同じシステムで併用されることはない"
+  ],
+  "course": "sk-c2",
+  "explanation": "正解は、基盤モデルの多くが深層学習によって事前学習されたモデルであるという説明である。深層学習は手法、基盤モデルはその手法で構築されたモデルの実体であり、層の異なる語がこの関係で結び付く。規則の組み合わせだけで構築されるという説明は、データから学ぶという基盤モデルの成り立ちに反する。深層学習を基盤モデルの一種とする説明は、手法と実体の上下を取り違えている。無関係とする説明は、大規模言語モデルをはじめとする基盤モデルの実際の構築方法と矛盾する。",
+  "id": "sk-c2-q2-1",
+  "lessonRefs": [
+   "sk-c2-l07"
+  ],
+  "level": 2,
+  "module": 2,
+  "multi": false,
+  "origin": "new",
+  "question": "深層学習と基盤モデルの関係として正しいものはどれか。",
+  "quiz": "sk-c2-q2",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ],
+  "target": "深層学習と基盤モデルの関係の説明"
+ },
+ {
+  "id": "sk-c2-q2-2",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q2",
+  "module": 2,
+  "target": "基盤モデルの限界（ナレッジカットオフとハルシネーション）の特定",
+  "lessonRefs": [
+   "sk-c2-l07",
+   "sk-c2-l09"
+  ],
+  "question": "基盤モデルの限界として正しいものを2つ選べ。",
+  "choices": [
+   "知識のカットオフにより、学習時点より後の最新情報を知らないこと",
+   "もっともらしいが事実でない出力を生成し得ること",
+   "外部データを検索して根拠を渡す仕組みを、後から組み合わせられること",
+   "サンプリング設定により、出力のばらつきを調整できること"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "multi": true,
+  "explanation": "正解は2つで、知識のカットオフにより最新情報を知らないことと、もっともらしいが事実でない出力を生成し得ること（ハルシネーション）である。外部データを検索して根拠を渡す仕組みは限界への対処法であり、モデル自体の限界ではない。サンプリング設定による出力の調整は制御の手段であり、限界の内容ではない。覚えるポイント：カットオフとハルシネーションは、外部情報による補完と検証で対処するのが基本である。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s3-006",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c2-q2-3",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q2",
+  "module": 2,
+  "target": "モデル選定の判断軸（要件が属する選定観点の特定）",
+  "lessonRefs": [
+   "sk-c2-l08"
+  ],
+  "question": "基盤モデルの選定で、長文の契約書全体や数時間分の会話履歴を、一度にまとめて入力して処理させる要件がある。この要件が属する選定観点はどれか。",
+  "choices": [
+   "扱う入力の種類を指すモダリティ",
+   "一度に処理できる文量を指すコンテキストウィンドウ",
+   "応答遅延や処理量の上限を指す性能",
+   "自社データで追加学習できるかを指すファインチューニング可否"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解はコンテキストウィンドウである。一度に処理できる入出力の文量の上限が足りるかが、長文や長い履歴を扱う要件の可否を決める。モダリティはテキストや画像など入力形式の種類であり、文量の長さの条件ではない。性能は応答遅延や処理量の観点であり、一度に扱える文量とは別の条件である。ファインチューニング可否は追加学習の可否であり、入力文量の上限とは無関係である。覚えるポイント：文量の長さの要件はコンテキストウィンドウで判断する。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s1-031",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "answer": 0,
+  "choices": [
+   "出力を検証可能な情報源に結び付けるグラウンディングや人の確認を組み合わせ、限界が発生し得る前提で設計と運用を組み立てる",
+   "モデルの規模を大きくすれば限界は解消するため、より大きなモデルへの置き換えだけを行う",
+   "限界は利用者側の注意力の問題であるため、注意喚起の文面を添えるだけで足りる",
+   "誤った出力が見つかるたびに事後削除し、仕組みや運用は現状のまま維持する"
+  ],
+  "course": "sk-c2",
+  "explanation": "正解は、限界を前提に複数の対処を組み合わせる進め方である。ハルシネーションやナレッジカットオフは構造的な限界であり、根拠づけ、人の確認、継続的な評価を組み合わせて影響を抑える設計が推奨の骨格になる。規模の拡大は限界そのものを解消しない。注意喚起だけでは出力の誤り自体は減らない。事後削除は個別の出力への対処であり、発生の仕組みに手を入れないため再発を防げない。",
+  "id": "sk-c2-q2-4",
+  "lessonRefs": [
+   "sk-c2-l09"
+  ],
+  "level": 2,
+  "module": 2,
+  "multi": false,
+  "origin": "new",
+  "question": "基盤モデルの限界に対してGoogleが推奨する進め方として、最も適切なものはどれか。",
+  "quiz": "sk-c2-q2",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ],
+  "target": "基盤モデルの限界へのGoogle推奨戦略（限界を前提に複合的に対処する進め方）の説明"
+ },
+ {
+  "id": "sk-c2-q2-5",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q2",
+  "module": 2,
+  "target": "限界克服テクニック（RAGとファインチューニング）の使い分け",
+  "lessonRefs": [
+   "sk-c2-l10"
+  ],
+  "question": "商品の価格表は毎週更新される。回答の文体は現行のままでよく、モデルの振る舞いを変える必要はない。この条件で、常に最新の価格を正確に答えさせる方法はどれか。",
+  "choices": [
+   "価格表のデータで追加学習し、価格を重みに覚え込ませる",
+   "価格表を検索対象に登録し、質問ごとに最新情報を渡す",
+   "価格の入った例を複数示し、答え方の形式を覚えさせる",
+   "出力のランダムさを下げる設定にし、回答を安定させる"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、価格表を検索対象として質問ごとに最新情報を渡すRAGの方法である。条件は「毎週更新される情報」と「振る舞いは変えない」ことであり、モデルを変えずに実行時に情報を差し替える方式だけが合う。追加学習で重みに覚え込むファインチューニングは、更新のたびに再学習が要り、振る舞いを変えない条件にも反する。例示は答え方の形式を伝える手段であり、最新の価格データ自体は供給しない。ランダムさを下げる設定は出力の安定化であり、古い価格を新しい価格に置き換える働きはない。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s3-012",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c2-q3-1",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q3",
+  "module": 3,
+  "target": "Secure AIの要点（SAIFによるAIリスク管理と対策の体系化）",
+  "lessonRefs": [
+   "sk-c2-l11"
+  ],
+  "question": "GoogleのSAIF（Secure AI Framework）に関する説明として適切なものを2つ選べ。",
+  "choices": [
+   "生成モデルの精度を保証する規格である",
+   "AIシステムのリスク管理の枠組みである",
+   "課金額に応じて自動で適用される割引である",
+   "セキュリティ対策を体系化した枠組みである"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "multi": true,
+  "explanation": "正解は2つだ。SAIF（Secure AI Framework）は、AIシステム特有のリスクを管理するための枠組みであり、セキュリティ対策を体系化してライフサイクル全体で適用することを目指す。モデルの精度を保証する規格ではなく、課金額に応じた割引のような課金の仕組みでもない。覚えるポイント：SAIFは「AIのリスク管理」と「セキュリティの体系化」の2点で押さえる。",
+  "level": 1,
+  "origin": "reuse",
+  "reuseFrom": "gen-s4-014",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://saif.google/"
+  ]
+ },
+ {
+  "id": "sk-c2-q3-2",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q3",
+  "module": 3,
+  "target": "セキュアな開発・導入の実践（設計段階から安全性を作り込む原則）",
+  "lessonRefs": [
+   "sk-c2-l11"
+  ],
+  "question": "新規の生成AIアプリの開発で、個別の製品や統制の導入ではなく、開発の進め方そのものに関する原則を定めたい。脅威を想定した対策を、公開後の修正ではなく設計時点で組み込むという原則に当たるものはどれか。",
+  "choices": [
+   "AIのリスク管理を扱う枠組みであるSAIF",
+   "誰に何を許可するかを制御する仕組みであるIAM",
+   "設計段階から安全性を作り込む原則であるセキュア・バイ・デザイン",
+   "クラウド環境のセキュリティ状態を可視化するSecurity Command Center"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解はセキュア・バイ・デザインである。設計時点で脅威を想定し、対策を後付けではなく作り込むという設計原則がこの概念の内容である。SAIFはAIのリスク管理を扱う枠組み全体であり、設計原則そのものではない。IAMはアクセス許可を制御する仕組みであり、開発の進め方の原則ではない。Security Command Centerはセキュリティ状態の可視化を担う基盤であり、設計段階への組み込みを定める原則ではない。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s4-015",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://saif.google/"
+  ]
+ },
+ {
+  "id": "sk-c2-q3-3",
+  "course": "sk-c2",
+  "quiz": "sk-c2-q3",
+  "module": 3,
+  "target": "責任あるAIの原則と実践（透明性と人間参加型の取り組み）",
+  "lessonRefs": [
+   "sk-c2-l12"
+  ],
+  "question": "Responsible AIを実践するための取り組みを2つ選べ。",
+  "choices": [
+   "モデルやデータの情報を文書化して共有する",
+   "評価は導入時の一度だけ行い以後は設定を固定する",
+   "利用者の指摘は記録せず担当部門の判断で処理する",
+   "影響の大きい判断には人の確認を挟む"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "multi": true,
+  "explanation": "正解は2つである。モデルやデータの情報を文書化して共有する取り組みは透明性の実践であり、影響の大きい判断に人の確認を挟む取り組みは人間参加型の実践である。評価を導入時の一度で固定する進め方では、品質や環境の変化に対応できない。利用者の指摘を記録しない進め方では、問題の追跡と改善の根拠が残らない。覚えるポイント：責任あるAIは、開示と人の関与と継続評価を組み合わせて実践する。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s4-028",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://ai.google/principles/"
+  ]
+ },
+ {
+  "answer": 0,
+  "choices": [
+   "学習データの偏りを確認して収集と構成を見直し、属性ごとの出力差を評価する",
+   "出力のランダムさを下げる設定へ変更し、偏った出力が安定して出る状態にする",
+   "偏りに触れた説明文を利用者向けに追加し、モデルとデータは現状のまま運用する",
+   "安全設定の閾値を調整し、有害と判定される出力の範囲を広げる"
+  ],
+  "course": "sk-c2",
+  "explanation": "正解は、学習データの偏りの確認と属性ごとの出力差の評価である。出力の偏りは学習データの収集や構成の偏りが発生源になる場合が多く、発生源の是正と、属性間で差が出ていないかの評価が公平性対応の出発点になる。ランダムさを下げる設定は出力の安定化であり、偏り自体をむしろ固定する方向に働く。説明文の追加は透明性の一部にはなっても、偏りの是正にはならない。安全設定は有害出力の抑止を担う仕組みであり、属性間の公平性の評価とは対象が異なる。",
+  "id": "sk-c2-q3-4",
+  "lessonRefs": [
+   "sk-c2-l12"
+  ],
+  "level": 2,
+  "module": 3,
+  "multi": false,
+  "origin": "new",
+  "question": "採用支援に使う生成AIの出力に、特定の属性の候補者へ不利な偏りが見られた。公平性の観点から、まず取るべき対応はどれか。",
+  "quiz": "sk-c2-q3",
+  "reuseFrom": null,
+  "sources": [
+   "https://ai.google/principles/",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+  ],
+  "target": "バイアスと公平性への対応（発生源の確認と属性ごとの評価）"
+ },
+ {
+  "answer": 0,
+  "choices": [
+   "AはSecure AIの観点でアクセス制御や入力への防御を設計し、BはResponsible AIの観点で公平性の評価と是正を行う",
+   "AもBもSecure AIの観点であり、暗号化とアクセス制御だけで両方に対応する",
+   "AもBもResponsible AIの観点であり、原則を公表するだけで両方に対応する",
+   "AはResponsible AIの観点で公平性評価を行い、BはSecure AIの観点でアクセス制御を行う"
+  ],
+  "course": "sk-c2",
+  "explanation": "正解は、AをSecure AI、BをResponsible AIの観点で対応する組み合わせである。Aは攻撃者による悪用というセキュリティの問題であり、アクセス制御や入力への防御が対応になる。Bは社会への影響という責任の問題であり、公平性の評価と是正が対応になる。両方をSecure AIに寄せる選択肢は、偏りへの公平性対応を含まない。両方をResponsible AIに寄せ、原則の公表で足りるとする選択肢は、攻撃への技術的防御を含まない。AとBの対応を取り違えた選択肢は、各観点の対象を逆に当てている。両者は対立するものではなく、観点を分けた上で両立させる。",
+  "id": "sk-c2-q3-5",
+  "lessonRefs": [
+   "sk-c2-l11",
+   "sk-c2-l12"
+  ],
+  "level": 3,
+  "module": 3,
+  "multi": false,
+  "origin": "new",
+  "question": "生成AIシステムの導入検討で2種類の懸念が挙がった。懸念Aは「悪意ある入力でモデルを操られ、機密情報を引き出される」こと、懸念Bは「出力の偏りが特定の利用者層に不利益を与える」ことである。両懸念への対応の組み合わせとして正しいものはどれか。",
+  "quiz": "sk-c2-q3",
+  "reuseFrom": null,
+  "sources": [
+   "https://saif.google/",
+   "https://ai.google/principles/",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+  ],
+  "target": "Secure AIとResponsible AIの区別と両立"
+ },
+ {
+  "id": "sk-c3-q1-1",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q1",
+  "module": 2,
+  "target": "5層におけるエージェント層とアプリケーション層の上下の位置関係",
+  "lessonRefs": [
+   "sk-c3-l02",
+   "sk-c3-l03"
+  ],
+  "question": "生成AIスタックの5層で、エージェント層とアプリケーション層の位置関係として正しいものはどれか。",
+  "choices": [
+   "エージェント層が最上位であり、アプリケーション層はその下でエージェントを支える",
+   "アプリケーション層が最上位であり、エージェント層はその下に位置する",
+   "両層は同じ層の別名であり、上下関係はない",
+   "アプリケーション層はモデル層とインフラ層の間に位置する"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、アプリケーション層が最上位であり、エージェント層はその下に位置する組み合わせである。5層は下からインフラ、モデル、プラットフォーム、エージェント、アプリケーションの順に積み上がり、利用者が触れる完成アプリが最上位となる。エージェント層が最上位という並びは順序が逆である。両層は役割が異なる別の層であり、別名ではない。アプリケーション層をモデル層とインフラ層の間に置く並びは積み上げの順序に反する。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c3-q1-2",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q1",
+  "module": 2,
+  "target": "エージェントと通常の生成AIアプリケーションの違い",
+  "lessonRefs": [
+   "sk-c3-l03"
+  ],
+  "question": "エージェントと通常の生成AIアプリケーションの違いとして最も適切なものはどれか。",
+  "choices": [
+   "エージェントは基盤モデルを使わず、通常のアプリだけが基盤モデルを使う",
+   "エージェントは目標を受け取り手順を自律的に進め、通常のアプリは利用者の操作のたびに応答する",
+   "エージェントは文章生成を行わず、通常のアプリだけが文章を生成する",
+   "エージェントは計算資源を提供し、通常のアプリは計算資源を利用する"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、エージェントは目標を受け取り手順を自律的に進め、通常のアプリは利用者の操作のたびに応答するという違いである。識別の軸は自律性の有無にある。エージェントも基盤モデルを使うため、モデル利用の有無では区別できない。エージェントも文章生成を行い得るため、生成の有無でも区別できない。計算資源の提供はインフラ層の役割であり、両者の違いではない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c3-q1-3",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q1",
+  "module": 2,
+  "target": "エージェントの動作要素であるモデル・推論・ツールの組み合わせ",
+  "lessonRefs": [
+   "sk-c3-l04"
+  ],
+  "question": "エージェントの動作を構成する3要素の組み合わせとして正しいものはどれか。",
+  "choices": [
+   "モデル、推論、ツール",
+   "モデル、画面、帳票",
+   "学習データ、評価指標、課金",
+   "推論、ストレージ、ネットワーク"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、モデル、推論、ツールの組み合わせである。モデルが入力の解釈と生成を担い、推論が次の行動を決め、ツールが外部への取得と実行を担う。画面と帳票はアプリケーション側の表現要素であり、動作の構成要素ではない。学習データや評価指標や課金は開発や運用の周辺要素であり、動作中の3要素には入らない。ストレージとネットワークはインフラ側の資源であり、推論と並ぶ動作要素ではない。",
+  "level": 1,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951",
+   "https://cloud.google.com/products/agent-platform"
+  ]
+ },
+ {
+  "id": "sk-c3-q1-4",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q1",
+  "module": 2,
+  "target": "モデル単体では得られないエージェントの価値",
+  "lessonRefs": [
+   "sk-c3-l05"
+  ],
+  "question": "基盤モデル単体の利用では得られず、エージェント化によって得られる価値はどれか。",
+  "choices": [
+   "応答文の文法的な正しさの向上",
+   "学習データの量そのものの増加",
+   "文脈を保持しながら外部システムと連携し、複数ステップの作業を自律的に完結させること",
+   "モデルのパラメータ数の増加"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、文脈を保持しながら外部システムと連携し、複数ステップの作業を自律的に完結させることである。これはモデル単体の単発応答にはない性質である。文法的な正しさはモデル自体の生成能力の話であり、エージェント化の固有の価値ではない。学習データの量やパラメータ数はモデルの学習段階の性質であり、エージェントの構成で増えるものではない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c3-q1-5",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q1",
+  "module": 2,
+  "target": "業務課題に対するエージェント適用の判定",
+  "lessonRefs": [
+   "sk-c3-l03",
+   "sk-c3-l05"
+  ],
+  "question": "次の業務のうち、エージェントの適用が最も適するものはどれか。条件として、処理の途中で社内システムの参照と、結果に応じた次の手順の判断が必要である。",
+  "choices": [
+   "定型の挨拶文を一度だけ生成する作業",
+   "申請内容を読み、社内規程を検索し、不足項目を洗い出して下書きまで用意する作業",
+   "既存の文書の誤字を一覧化するだけの作業",
+   "決まった文面を決まった宛先へ送信するだけの作業"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、申請内容を読み、社内規程を検索し、不足項目を洗い出して下書きまで用意する作業である。途中で外部情報を参照し、結果に応じて次の手順を判断する多段階性が、エージェントの自律実行と合う。一度だけの生成、決まった観点の一覧化、決まった送信はいずれも単発処理や定型処理で足り、自律的な手順判断を必要としない。",
+  "level": 3,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951",
+   "https://cloud.google.com/products/agent-platform"
+  ]
+ },
+ {
+  "id": "sk-c3-q2-1",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q2",
+  "module": 3,
+  "target": "プラットフォーム層の役割と主要製品",
+  "lessonRefs": [
+   "sk-c3-l06"
+  ],
+  "question": "生成AIスタックの5層について、モデルの選択・利用・デプロイ・運用を助ける基盤サービスを提供するプラットフォーム層の役割はどれか。",
+  "choices": [
+   "モデルの利用や開発を助ける基盤サービスの提供",
+   "計算用チップそのものを製造して供給する役割",
+   "最終利用者向けの完成アプリを販売する役割",
+   "学習データの著作権を一括管理する役割"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、モデルの利用や開発を助ける基盤サービスの提供である。プラットフォーム層には、モデルの発見や選択、学習、デプロイ、運用を支える基盤サービスが位置し、Gemini Enterprise Agent Platformが代表例である。チップの製造と供給はインフラストラクチャ層側の話であり、完成アプリの販売はアプリケーション層の役割である。学習データの著作権を一括管理する層は5層には存在しない。覚えるポイント：プラットフォーム層はモデルを使う・作るための基盤サービスを担う。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s1-061",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c3-q2-2",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q2",
+  "module": 3,
+  "target": "モデル層とModel Gardenの役割",
+  "lessonRefs": [
+   "sk-c3-l07"
+  ],
+  "question": "モデル層におけるModel Gardenの役割として正しいものはどれか。",
+  "choices": [
+   "GPUやTPUのクラスタを構築し、計算資源を貸し出すこと",
+   "多数の基盤モデルを一覧し、特徴を確認して用途に合うモデルを選べるようにすること",
+   "完成した業務アプリを利用者へ販売すること",
+   "エージェントの推論ループを自動で設計すること"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、多数の基盤モデルを一覧し、特徴を確認して用途に合うモデルを選べるようにすることである。Model Gardenはモデル層へのアクセスを助けるカタログの仕組みである。計算資源の貸し出しはインフラ層の役割である。完成アプリの販売はアプリケーション層の話である。推論ループの設計はエージェント構築の話であり、カタログの役割ではない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://cloud.google.com/model-garden",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c3-q2-3",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q2",
+  "module": 3,
+  "target": "製造業ユースケースにおける各層への対応付け",
+  "lessonRefs": [
+   "sk-c3-l08"
+  ],
+  "question": "製造業の設備保全ソリューションで、保全担当者が使う点検アプリの応答が遅い。調査の結果、画面の設計には問題がなく、推論に使う計算資源の不足が原因と判明した。この原因が属する層はどれか。",
+  "choices": [
+   "アプリケーション層",
+   "エージェント層",
+   "モデル層",
+   "インフラストラクチャ層"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解はインフラストラクチャ層である。計算資源の不足は、学習と推論の土台であるインフラ側の問題であり、症状がアプリ画面に現れても原因の層は異なる。アプリケーション層は画面や利用体験の層であり、画面設計に問題がない以上は原因ではない。エージェント層は手順の自律実行の層であり、計算量の不足とは別の話である。モデル層はモデルそのものの層であり、資源の配分は担わない。",
+  "level": 3,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951",
+   "https://cloud.google.com/ai-hypercomputer"
+  ]
+ },
+ {
+  "id": "sk-c3-q2-4",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q2",
+  "module": 3,
+  "target": "インフラ層におけるTPUやGPUなどAI最適化計算基盤の特徴",
+  "lessonRefs": [
+   "sk-c3-l09"
+  ],
+  "question": "生成AIスタックの5層について、最下層のインフラストラクチャ層が担うものはどれか。",
+  "choices": [
+   "業務アプリの画面設計と操作導線の提供",
+   "自律的に作業を進めるエージェントの提供",
+   "文章生成を行う基盤モデルそのものの提供",
+   "GPUなど学習と推論に必要な計算基盤の提供"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は、GPUなど学習と推論に必要な計算基盤の提供である。インフラストラクチャ層はアクセラレータを含む計算基盤を提供し、上の全ての層を支える土台になる。業務アプリの画面提供はアプリケーション層、自律的に作業する仕組みはエージェント層、基盤モデルそのものの提供はモデル層の役割である。覚えるポイント：最下層のインフラは計算資源を担う。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s1-060",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c3-q2-5",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q2",
+  "module": 3,
+  "target": "課題に応じた参入する層の選択",
+  "lessonRefs": [
+   "sk-c3-l06",
+   "sk-c3-l07",
+   "sk-c3-l09"
+  ],
+  "question": "ある組織の課題は、自社専用の要件に合わせてモデルを選び、評価し、本番運用まで一貫して管理する基盤がないことである。最初に参入すべき層はどれか。",
+  "choices": [
+   "アプリケーション層で完成アプリを購入する",
+   "プラットフォーム層でモデルの利用と開発を支える基盤を導入する",
+   "インフラストラクチャ層でチップを自社製造する",
+   "エージェント層で完成済みの対話画面を導入する"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解はプラットフォーム層である。モデルの選択、評価、デプロイ、運用を一貫して支える基盤が欠けているという課題は、プラットフォーム層の役割に直接対応する。完成アプリの購入は個別の業務課題への対応であり、基盤の欠如は解消しない。チップの製造は利用者の参入先ではない。対話画面の導入は利用形態の話であり、モデル管理の基盤にはならない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951",
+   "https://cloud.google.com/products/agent-platform"
+  ]
+ },
+ {
+  "id": "sk-c3-q3-1",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q3",
+  "module": 4,
+  "target": "エッジAIが適する条件の判定",
+  "lessonRefs": [
+   "sk-c3-l10"
+  ],
+  "question": "エッジAIの適用が最も適する場面はどれか。条件として、判定は瞬時に必要であり、現場の通信は不安定であり、検査データは外部へ出せない。",
+  "choices": [
+   "大量の社内文書を横断して高度な分析を行う場面",
+   "製造ラインで製品の外観をその場で判定する場面",
+   "月次の経営報告の下書きを生成する場面",
+   "社員の質問に社内規程を根拠として回答する場面"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、製造ラインで製品の外観をその場で判定する場面である。瞬時の判定、不安定な通信、データを外へ出せない制約の3条件が、端末側で処理を完結させる形態と合う。大量文書の横断分析は大きなモデルと計算資源が要り、クラウド側が向く。月次の報告生成は即時性も通信制約もなく、クラウド処理で足りる。規程に基づく回答は社内データの検索基盤との連携が中心であり、エッジ側で完結させる必然性は低い。",
+  "level": 3,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c3-q3-2",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q3",
+  "module": 4,
+  "target": "プロジェクト資源である人・コスト・時間の観点",
+  "lessonRefs": [
+   "sk-c3-l11"
+  ],
+  "question": "生成AIプロジェクトの資源計画で、コストの見積りに含めるべき観点として適切なものはどれか。",
+  "choices": [
+   "クラウド基盤の利用料だけを見積もる",
+   "利用料に加え、開発と運用に要する人件費まで含めた総所有コストで見積もる",
+   "初期の開発費だけを見積もり、運用費は含めない",
+   "効果が出た後に実費だけを集計し、事前の見積りは行わない"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、利用料に加え、開発と運用に要する人件費まで含めた総所有コストで見積もる観点である。生成AIのコストは基盤の利用料だけでは決まらず、作る人と運用する人の負荷が継続的に発生する。利用料だけの見積りは過小評価となる。運用費を含めない見積りは、導入後の継続コストを見落とす。事前の見積りなしでは、範囲や優先順位の判断材料が得られない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c3-q3-3",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q3",
+  "module": 4,
+  "target": "ソリューション要件の整理方法",
+  "lessonRefs": [
+   "sk-c3-l12"
+  ],
+  "question": "ソリューション選定の前に行う要件整理として正しい進め方はどれか。",
+  "choices": [
+   "候補製品の機能一覧を集め、機能の多い順に比較する",
+   "解くべき課題、破れない制約、測定可能な成功条件の順に言語化してから候補を当てる",
+   "導入後に利用者の感想を集め、そこから課題を定義する",
+   "予算の上限だけを決め、課題と成功条件は選定後に考える"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、解くべき課題、破れない制約、測定可能な成功条件の順に言語化してから候補を当てる進め方である。要件が先に固まらなければ、候補の比較軸が定まらない。機能の多さによる比較は、自組織の課題との適合を測れない。導入後の感想から課題を定義する順序は逆である。予算だけの決定では、成功したかどうかを判定する基準が欠ける。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c3-q3-4",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q3",
+  "module": 4,
+  "target": "ソリューション選択におけるビジネス要因",
+  "lessonRefs": [
+   "sk-c3-l13"
+  ],
+  "question": "生成AIソリューションの選択で、ビジネス要因として重視すべき組み合わせはどれか。",
+  "choices": [
+   "要件への適合度、総コスト、運用の負荷、将来の拡張のしやすさ",
+   "モデルのパラメータ数、学習データの量、チップの製造プロセス",
+   "製品の知名度、広告の量、営業担当者の熱意",
+   "画面の色合い、ロゴの印象、製品名の覚えやすさ"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、要件への適合度、総コスト、運用の負荷、将来の拡張のしやすさの組み合わせである。これらは自組織の課題と資源の枠に対する適合を測る軸となる。パラメータ数や学習データの量や製造プロセスはモデルやインフラ内部の仕様であり、ビジネス上の適合を直接は測れない。知名度や広告量や熱意は評価の根拠にならない。色合いやロゴや製品名は導入効果と無関係である。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c3-q3-5",
+  "course": "sk-c3",
+  "quiz": "sk-c3-q3",
+  "module": 4,
+  "target": "選択後の維持・運用の要点",
+  "lessonRefs": [
+   "sk-c3-l13"
+  ],
+  "question": "導入した生成AIソリューションの維持・運用で欠かせない要点はどれか。",
+  "choices": [
+   "導入後はモデルの更新へ追随せず、設定を固定し続けること",
+   "出力品質を継続的に確認し、業務やデータの変化に応じて評価と調整を続けること",
+   "効果測定は導入後の数値だけで行い、導入前の現状値は記録しないこと",
+   "利用状況の把握は行わず、問題の報告があった場合のみ対応すること"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、出力品質を継続的に確認し、業務やデータの変化に応じて評価と調整を続けることである。業務内容やデータが変化すれば回答の質は下がり得るため、運用は継続的な監視と改善の工程となる。設定の固定はモデルの進化や業務変化への追随を止める。導入前の現状値がなければ改善の判定ができない。利用状況を把握しなければ、品質低下の兆候を捉えられない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf"
+  ]
+ },
+ {
+  "id": "sk-c4-q1-1",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q1",
+  "module": 1,
+  "target": "Google Workspace with Geminiの主要機能と価値",
+  "lessonRefs": [
+   "sk-c4-l02"
+  ],
+  "question": "Gemini for Google Workspaceで提供される支援として適切なものを2つ選べ。",
+  "choices": [
+   "Gmailでのスレッド要約や返信の下書き作成",
+   "ドキュメントでの文章の下書き生成や推敲支援",
+   "BigQueryでのSQLによる大規模データ分析の実行",
+   "Compute Engineでの仮想マシンの作成と運用"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "multi": true,
+  "explanation": "正解は2つである。1つ目はGmailでのスレッド要約や返信の下書き作成で、長文メールの処理を短縮する支援に当たる。2つ目はドキュメントでの文章の下書き生成や推敲支援で、執筆の負担を減らす支援に当たる。BigQueryでのSQL分析はデータ分析基盤の機能であり、WorkspaceのAI支援ではない。Compute Engineでの仮想マシンの作成と運用はコンピュート基盤の機能であり、業務アプリ内蔵の支援ではない。覚えるポイント：WorkspaceのAI支援の中心＝メールと文書の支援。",
+  "level": 1,
+  "origin": "reuse",
+  "reuseFrom": "gen-s2-019",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q1-2",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q1",
+  "module": 1,
+  "target": "WorkspaceでのAIワークフローのユースケース判定",
+  "lessonRefs": [
+   "sk-c4-l02",
+   "sk-c4-l03"
+  ],
+  "question": "GoogleドキュメントでGemini for Google Workspaceを使う典型的なユースケースはどれか。",
+  "choices": [
+   "文書の変更履歴から、編集者ごとの作業時間を集計する分析処理",
+   "箇条書きのメモから企画書の下書きを生成し、文体を整えて要約を作る使い方",
+   "文書ファイルを表計算形式へ変換し、数値の集計だけを行う処理",
+   "文書へアクセスした利用者の権限一覧を、監査ログへ出力する処理"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、箇条書きのメモから企画書の下書きを生成し、文体を整えて要約を作る使い方である。ドキュメント内のGeminiは執筆、推敲、要約という文章作業を支援する。変更履歴からの作業時間の集計は分析処理であり、生成AIの執筆支援ではない。表計算形式への変換と数値集計は形式変換の処理であり、文章生成の支援ではない。権限一覧の監査出力は管理機能であり、執筆支援ではない。覚えるポイント：ドキュメント×Gemini＝下書き生成・文体調整・要約。",
+  "level": 1,
+  "origin": "reuse",
+  "reuseFrom": "gen-s2-020",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q1-3",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q1",
+  "module": 1,
+  "target": "効果的なプロンプトの原則",
+  "lessonRefs": [
+   "sk-c4-l04"
+  ],
+  "question": "チームで議事録の要約をGeminiに任せたところ、担当者ごとに指示の書き方が異なり、出力の形式と詳しさがそろわない。出力のばらつきを減らすためのプロンプトの書き方として、最も適切なものはどれか。",
+  "choices": [
+   "指示は短いほど良いため、形式や条件の指定は省いて要点だけを書く",
+   "避ける表現を否定形で並べ、望ましい形はモデルに任せる",
+   "目的、対象読者、守る条件、出力形式を具体的に指定して指示する",
+   "文脈や前提は与えず、その場の思いつきで毎回自由に書く"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、目的、対象読者、条件、出力形式を具体的に指定する書き方である。ばらつきの原因は指示の不足であり、形式と条件を固定すると担当者が変わっても出力がそろう。短さだけを優先して指定を省く書き方は、不足分をモデルが補うため、ばらつきをむしろ広げる。否定形の列挙だけでは望ましい形が伝わらず、出力の方向は定まらない。文脈を与えず毎回自由に書く書き方は、指示の揺れそのものが原因であり対策にならない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q1-4",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q1",
+  "module": 1,
+  "target": "ロールプロンプトの使い方と効果",
+  "lessonRefs": [
+   "sk-c4-l05"
+  ],
+  "question": "ロールプロンプティングとはどれか。",
+  "choices": [
+   "複雑なタスクを段階に分け、前の出力を次の入力としてつなぐ手法",
+   "推論過程を段階的に書き出させ、複雑な問題の正答率を上げる手法",
+   "推論とツール利用などの行動を交互に行いながら課題を解く手法",
+   "モデルに専門家などの役割を与えて、視点や口調を誘導する手法"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解はロールプロンプティングで、モデルに専門家などの役割を与え、視点や口調を誘導する手法である。役割指定により回答の観点や専門性を寄せやすくなる。タスクを段階につなぐのはプロンプトチェーンの手法である。推論過程を書き出させるのはChain-of-Thoughtの手法である。推論と行動の交互実行はReActの枠組みであり、役割の指定とは仕組みが異なる。覚えるポイント：役割は「見方と口調」の誘導であり、事実性の担保はグラウンディング等で別途行う。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s3-018",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q1-5",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q1",
+  "module": 1,
+  "target": "プロンプトチェーンの構成と使いどころ",
+  "lessonRefs": [
+   "sk-c4-l06"
+  ],
+  "question": "長文の市場レポートから提案書を作る作業を、要点の抽出、論点の整理、提案文の作成という順序で処理し、各段階の結果を確認しながら進めたい。この構成に当たる技法はどれか。",
+  "choices": [
+   "モデルに専門家の役割を与え、視点と文体を寄せるロールプロンプト",
+   "前の段階の出力を次の段階の入力としてつなぐ、プロンプトチェーン",
+   "入出力の例を複数示し、形式と判断基準を読み取らせるフューショット",
+   "1つの回答の中で推論過程を段階的に展開させるChain-of-Thought"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解はプロンプトチェーンである。条件は、作業を段階に分け、各段階の出力を確認しながら次へ渡す点にあり、工程そのものを分割してつなぐ技法だけが合う。ロールプロンプトは役割の指定であり、工程の分割は行わない。フューショットは例の提示による誘導であり、段階処理の構成ではない。Chain-of-Thoughtは1つの回答の中で推論過程を展開させる工夫であり、段階ごとの出力確認と受け渡しを前提とする構成とは異なる。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q2-1",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q2",
+  "module": 2,
+  "target": "Gemsでプロンプトを再利用する仕組みと利点",
+  "lessonRefs": [
+   "sk-c4-l07",
+   "sk-c4-l08"
+  ],
+  "question": "Geminiの「Gems」の機能として正しいものはどれか。",
+  "choices": [
+   "学習済みモデルを圧縮して保存するファイル形式の名称",
+   "画像生成に使う乱数シードを管理する機能",
+   "特定の役割や指示をあらかじめ設定した、カスタム版のGeminiを作成・利用できる機能",
+   "課金明細を宝石のアイコンで表示する機能"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、特定の役割や指示をあらかじめ設定したカスタム版のGeminiを作成・利用できる機能だ。専門家役や校正役など目的別の指示を保存し、毎回同じ前置きを入力せずに再利用できる。モデル圧縮のファイル形式、画像生成のシード管理、課金明細の表示機能ではない。覚えるポイント：Gems＝指示を固定したカスタムGemini。",
+  "level": 1,
+  "origin": "reuse",
+  "reuseFrom": "gen-s2-015",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q2-2",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q2",
+  "module": 2,
+  "target": "Gemsの仕組み（カスタム指示）の理解",
+  "lessonRefs": [
+   "sk-c4-l08"
+  ],
+  "question": "週報の整形専用のGemを作る。毎回の対話で同じ前提が自動で効くようにするために、Gem側に設定する中核要素はどれか。",
+  "choices": [
+   "週報データで基盤モデルを追加学習し、重みを更新する構成",
+   "温度などのサンプリングパラメータだけを固定値にする構成",
+   "社内文書の検索インデックスを構築し、RAGとして検索させる構成",
+   "役割、手順、守る条件、出力形式を定めたカスタム指示を保存し、対話の前提として適用する構成"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は、カスタム指示を保存して対話の前提として適用する構成である。Gemの中核はカスタム指示であり、モデル自体は変更されない。追加学習による重みの更新はファインチューニングの考え方であり、Gemの仕組みではない。サンプリングパラメータの固定は生成のランダムさの調整であり、役割や手順や形式を担う指示の代わりにはならない。検索インデックスによるRAGは根拠データの検索の仕組みであり、定型指示の固定とは役割が異なる。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q2-3",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q2",
+  "module": 2,
+  "target": "グラウンディングの目的",
+  "lessonRefs": [
+   "sk-c4-l09"
+  ],
+  "question": "グラウンディングの目的として、最も適切なものはどれか。",
+  "choices": [
+   "モデルを追加学習し、新しい知識をパラメータに覚え込ませること",
+   "モデルの出力を信頼できる外部データに結び付け、根拠に基づく回答にすること",
+   "指示文の書き方を工夫し、出力の形式や文体を整えること",
+   "生成された回答を人が確認し、誤りを除いてから公開すること"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、モデル出力を信頼できる外部データに結び付け、根拠に基づく回答にすることである。グラウンディングは根拠の所在をモデル外部のデータに置く考え方である。追加学習によるパラメータの更新はファインチューニングであり、外部データへの結び付けではない。指示文の工夫はプロンプトエンジニアリングであり、出力の整え方であって根拠の結び付けではない。人の確認は人間参加型の対処であり、品質管理の工程であって根拠付けの仕組みそのものではない。",
+  "level": 1,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q2-4",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q2",
+  "module": 2,
+  "target": "RAGの仕組みと応答品質への効果",
+  "lessonRefs": [
+   "sk-c4-l09"
+  ],
+  "question": "社内規程は毎月改定される。モデルを再学習させずに、改定のたびに最新の社内規程を根拠として回答させたい。使うべき仕組みはどれか。",
+  "choices": [
+   "公開Webを検索し、その情報を根拠として回答を生成させる",
+   "社内文書から関連箇所を検索し、プロンプトに含めて生成させる",
+   "改定後の規程でモデルを追加学習し、重みに覚え込ませる",
+   "指示文を工夫し、モデルが既に持つ知識だけで回答させる"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、社内文書を検索してプロンプトに含めるRAGの仕組みである。条件は「再学習なし」「根拠は社内規程」「改定へ追随」の3点であり、検索で最新文書を取りに行く方式だけが全てを満たす。公開Webの検索では、公開されていない社内規程は根拠にできない。追加学習は重みを変えるファインチューニングであり、「再学習させず」の条件に反し、毎月の改定への追随にも向かない。指示文の工夫だけでは、モデルが持たない最新規程の内容は根拠にできない。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s3-008",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q2-5",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q2",
+  "module": 2,
+  "target": "NotebookLMの適用場面",
+  "lessonRefs": [
+   "sk-c4-l10",
+   "sk-c4-l11"
+  ],
+  "question": "NotebookLMの活用方法として適切なものを2つ選べ。",
+  "choices": [
+   "投入した資料に基づく要約や質問応答で、学習・調査を支援すること",
+   "資料の内容を音声で概説する機能で、耳から復習すること",
+   "資料を投入せず、一般的な知識だけで新規のレポートを作成すること",
+   "投入した資料を基盤モデルの学習データとして提供し、モデル自体を更新すること"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "multi": true,
+  "explanation": "正解は2つである。1つ目は投入した資料に基づく要約や質問応答で、根拠が自分の資料に限られるため学習・調査を信頼して進められる。2つ目は資料の内容を音声で概説する機能で、耳から復習できる。資料を投入せず一般知識だけで作る使い方は、根拠を自分の資料に限るNotebookLMの特徴に反する。投入資料が基盤モデルの学習に使われてモデル自体が更新される仕組みでもない。覚えるポイント：NotebookLMの活用は資料に基づく要約・質問応答と音声概要である。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s2-061",
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c4-q3-1",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q3",
+  "module": 3,
+  "target": "Gemini for Google Cloudの対象ユーザーと主要機能",
+  "lessonRefs": [
+   "sk-c4-l12"
+  ],
+  "question": "Gemini for Google Cloudの位置づけとして、最も適切なものはどれか。",
+  "choices": [
+   "全社員を対象に、文書作成とメール作成を支援する業務アプリ内蔵の機能群",
+   "個人を対象に、対話形式で文章作成や調べものを行うアシスタントアプリ",
+   "開発者と運用担当者を対象に、コード支援とクラウド運用の支援を行う機能群",
+   "顧客対応の担当者を対象に、会話の分析と応答支援を行う機能群"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、開発者と運用担当者を対象に、コード支援とクラウド運用の支援を行う機能群である。Gemini for Google Cloudは技術作業の支援であり、対象と作業の両方が他の提供物と異なる。業務アプリ内蔵の文書とメールの支援はGemini for Google Workspaceの位置づけである。個人向けの対話アプリはGeminiアプリの位置づけである。顧客対応の会話支援はカスタマーエンゲージメント系の製品の役割であり、開発と運用の支援ではない。",
+  "level": 1,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://cloud.google.com/gemini/docs/codeassist/overview"
+  ]
+ },
+ {
+  "id": "sk-c4-q3-2",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q3",
+  "module": 3,
+  "target": "開発ワークフローでのユースケース",
+  "lessonRefs": [
+   "sk-c4-l12",
+   "sk-c4-l13"
+  ],
+  "question": "開発者が、慣れない言語で書かれた既存コードの処理内容を理解し、定型的な関数の下書きと単体テストのひな形まで得たい。この場面で使う支援はどれか。",
+  "choices": [
+   "文書の下書き生成と推敲を支援するGoogle Workspace with Gemini",
+   "コードの説明、生成、補完とテスト作成を支援するGemini Code Assist",
+   "投入資料に基づく要約と質問応答を行うNotebookLM",
+   "メールのスレッド要約と返信の下書きを行うGmailの支援"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解はGemini Code Assistである。条件は、コードの理解、下書き生成、テストのひな形という開発作業への支援であり、コード支援の機能が全てを満たす。Workspace with Geminiは文書作業の支援であり、コードの説明やテスト作成は対象ではない。NotebookLMは投入資料に基づく調査支援であり、コード実装の支援ではない。Gmailの支援はメール処理に限られ、開発作業には届かない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://cloud.google.com/gemini/docs/codeassist/overview"
+  ]
+ },
+ {
+  "id": "sk-c4-q3-3",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q3",
+  "module": 3,
+  "target": "Gemini for Google Workspaceとの違い",
+  "lessonRefs": [
+   "sk-c4-l12"
+  ],
+  "question": "Gemini for Google WorkspaceとGemini for Google Cloudの違いの説明として、正しいものはどれか。",
+  "choices": [
+   "Workspace向けは開発者専用であり、Google Cloud向けは全社員向けである",
+   "Workspace向けはコード生成専用であり、Google Cloud向けは文書作成専用である",
+   "両者は名称だけの違いであり、対象ユーザーと機能は同一である",
+   "Workspace向けは業務アプリ内での文書とメールの作業を支援し、Google Cloud向けは開発と運用の技術作業を支援する"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は、対象ユーザーと対象作業の組み合わせで区別する説明である。Workspace向けは業務アプリを使う社員の文書とメールの作業を支援し、Google Cloud向けは開発者と運用担当者の技術作業を支援する。対象ユーザーの対応を逆にした説明は誤りである。コード生成と文書作成の割り当ても逆であり、実態と反する。名称だけの違いとする説明は、対象と機能の実在する差異を否定するため誤りである。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://cloud.google.com/gemini/docs/codeassist/overview"
+  ]
+ },
+ {
+  "id": "sk-c4-q3-4",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q3",
+  "module": 3,
+  "target": "Gemini for Google Cloud導入のビジネス価値",
+  "lessonRefs": [
+   "sk-c4-l12",
+   "sk-c4-l13"
+  ],
+  "question": "開発組織がGemini for Google Cloudを導入するビジネス価値として、最も適切なものはどれか。",
+  "choices": [
+   "広告配信の入札と予算配分を自動で最適化し、広告効果を高めること",
+   "定型的なコード作業と障害調査の初動を支援し、開発サイクルの短縮と新規参入者の立ち上がり支援につなげること",
+   "顧客からの問い合わせへ自動応答し、コンタクトセンターの応答を代替すること",
+   "売上データを自動で学習し、将来の売上予測モデルを自動構築すること"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、定型作業と障害初動の支援による開発サイクルの短縮と立ち上がり支援である。Gemini for Google Cloudの価値は開発と運用の生産性に現れる。広告配信の最適化は広告プラットフォームの領域であり、開発支援の価値ではない。問い合わせへの自動応答は顧客対応系の製品の価値であり、対象業務が異なる。売上予測モデルの自動構築はデータ分析と学習基盤の領域であり、本機能群の提供範囲ではない。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://cloud.google.com/gemini/docs/codeassist/overview"
+  ]
+ },
+ {
+  "id": "sk-c4-q3-5",
+  "course": "sk-c4",
+  "quiz": "sk-c4-q3",
+  "module": 3,
+  "target": "利用場面の判定（課題から機能への適合）",
+  "lessonRefs": [
+   "sk-c4-l12",
+   "sk-c4-l13"
+  ],
+  "question": "運用担当者が、本番環境で発生した障害について、ログと構成情報を手がかりに原因候補を絞り込みたい。新規コードの作成は不要であり、対象は文書でも資料調査でもない。この課題に合う支援はどれか。",
+  "choices": [
+   "コードの生成と補完を行う、Gemini Code Assistのコード支援",
+   "文書の下書きと要約を行う、Google Workspace with Geminiの支援",
+   "ログと構成情報を手がかりに原因候補を提示する、Gemini for Google Cloudの運用支援",
+   "投入資料に基づく要約と質問応答を行う、NotebookLMの支援"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、Gemini for Google Cloudの運用支援である。条件は、対象が運用担当者である点、本番障害の調査である点、新規コード作成が不要な点の3つであり、ログと構成情報から原因候補を提示する運用支援だけが全てに合う。Gemini Code Assistはコードの生成と補完が中心であり、新規コード不要の条件に合わない。Workspace with Geminiは文書作業の支援であり、障害調査の対象ではない。NotebookLMは投入資料に基づく調査支援であり、本番環境のログ解析の道具ではない。",
+  "level": 3,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://cloud.google.com/gemini/docs/codeassist/overview"
+  ]
+ },
+ {
+  "id": "sk-c5-q1-1",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q1",
+  "module": 2,
+  "target": "エージェントにおけるモデルの役割",
+  "lessonRefs": [
+   "sk-c5-l03"
+  ],
+  "question": "配送状況を調べるエージェントが、利用者の曖昧な依頼を読み取り、注文照会ツールの呼び出しを決め、返った結果を解釈して回答を組み立てている。この一連の判断を担っている要素はどれか。",
+  "choices": [
+   "状況を読み取り次に行う処理を判断する基盤モデル",
+   "外部システムへアクセスして情報取得や登録を実行するツール",
+   "検索やグラウンディングの対象として文書を蓄積するデータストア",
+   "役割や回答形式など振る舞いの基準を定める指示"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は基盤モデルである。依頼の解釈、ツールの選択、結果の解釈という判断の連なりはモデルの推論が担う。ツールは外部への取得と実行を担う部品であり、判断そのものは行わない。データストアは検索対象の知識の置き場であり、判断の主体ではない。指示は振る舞いの基準を定めるもので、状況に応じた判断を実行する主体はモデル側にある。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://cloud.google.com/products/agent-platform"
+  ]
+ },
+ {
+  "id": "sk-c5-q1-2",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q1",
+  "module": 2,
+  "target": "生成AI APIの使い分け",
+  "lessonRefs": [
+   "sk-c5-l04"
+  ],
+  "question": "自社アプリに、利用者の文章を受け取って基盤モデルに要約文を生成させる機能を組み込みたい。モデルを自前で学習させる計画はなく、プログラムからモデルを呼び出す形で実装する。この目的に当たる選択はどれか。",
+  "choices": [
+   "Gemini APIを使い、プログラムからGeminiモデルを呼び出して生成を組み込む",
+   "Agent Searchを使い、企業データを検索対象として登録して検索機能を組み込む",
+   "Customer Engagement Suiteを使い、コンタクトセンター向けのソリューション群を組み込む",
+   "Speech-to-Textを使い、音声入力をテキストへ変換する機能を組み込む"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解はGemini APIである。基盤モデルをプログラムから呼び出して生成を組み込む窓口がGemini APIの役割に当たる。Agent Searchは企業データの検索と根拠付けの仕組みであり、文章の要約生成そのものを担う窓口ではない。Customer Engagement Suiteは顧客接点向けのソリューション群であり、汎用の生成組み込みの窓口ではない。Speech-to-Textは音声からテキストへの変換であり、変換の対象も方向も条件と異なる。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://ai.google.dev/gemini-api/docs",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c5-q1-3",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q1",
+  "module": 2,
+  "target": "サンプリングパラメータ（温度等）の調整効果",
+  "lessonRefs": [
+   "sk-c5-l05"
+  ],
+  "question": "温度（temperature）を低く設定する効果はどれか。",
+  "choices": [
+   "出力がよりランダムで多様になること",
+   "候補トークンの集合が累積確率の範囲で広がること",
+   "出力がより決定論的で一貫しやすくなること",
+   "生成する出力の長さの上限が増えること"
+  ],
+  "answer": 2,
+  "multi": false,
+  "explanation": "正解は、温度を低くすると出力がより決定論的で一貫しやすくなることである。確率の高い候補が選ばれやすくなるため、事実確認系などブレの許されない用途に向く。ランダムで多様になるのは温度が高い場合の効果であり、向きが逆である。候補集合の広がりの制御はTop-Pの役割であり、温度の効果そのものではない。出力の長さの上限は最大トークン数の設定であり、温度とは別のパラメータである。覚えるポイント：「低温＝一貫性、高温＝多様性」の対比で覚える。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s3-037",
+  "sources": []
+ },
+ {
+  "id": "sk-c5-q1-4",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q1",
+  "module": 2,
+  "target": "推論ループとプロンプト設計の関係",
+  "lessonRefs": [
+   "sk-c5-l06",
+   "sk-c5-l07"
+  ],
+  "question": "ReActフレームワークの特徴はどれか。",
+  "choices": [
+   "入出力の例を複数示して、形式や判断基準を伝えること",
+   "推論と行動（ツール利用や検索）を交互に行いながら課題を解くこと",
+   "モデルに専門家などの役割を与えて、視点や口調を誘導すること",
+   "タスクを段階に分け、前の出力を次の入力としてつなぐこと"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、推論（Reasoning）と行動（Acting：ツール利用や検索）を交互に繰り返しながら課題を解く枠組みである。途中で外部情報を取り込めるため、知識不足を補いながら結論に進める。例を複数示すのはフューショットの手法であり、行動の実行は含まない。役割の指定はロールプロンプティングであり、視点の誘導が目的である。段階の連結はプロンプトチェーンであり、途中で外部へ働きかける行動とは異なる。覚えるポイント：ReActは名前の通り「推論＋行動」の組み合わせである。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s3-021",
+  "sources": []
+ },
+ {
+  "id": "sk-c5-q1-5",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q1",
+  "module": 2,
+  "target": "ツール連携とGoogleのエージェントツール群の理解",
+  "lessonRefs": [
+   "sk-c5-l08",
+   "sk-c5-l09"
+  ],
+  "question": "エージェントのツール接続のうち、連携用のコードを自前で用意するのではなく、あらかじめ用意された接続部品を使う「extensions（拡張機能）」の考え方として適切なものはどれか。",
+  "choices": [
+   "モデルが関数の名前と引数を構造化して出力し、アプリ側が実行する仕組み",
+   "文書や構造化データを取り込んで、検索対象として登録する仕組み",
+   "開発者が連携用のコードパッケージを作成してエージェントに追加し、既存の業務ツールを組み込む仕組み",
+   "あらかじめ用意された接続部品を通じて、エージェントから外部サービスを呼び出せるようにする仕組み"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は、あらかじめ用意された接続部品を通じて、エージェントから外部サービスを呼び出せるようにする仕組みである。extensionsは用意済みの接続部品を設定して使う捉え方であり、連携用のコードを自前で用意しない点が条件になる。関数名と引数を構造化して返すのはfunction callingの仕組みである。検索対象の登録はdata storeの役割である。開発者がコードパッケージを作成して追加する捉え方はpluginsの観点であり、自前でコードを用意しないという条件に反する。覚えるポイント：extensionsは用意済みの接続部品を使う仕組みであり、pluginsは開発者がコードパッケージを作って追加する仕組みである。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s2-052",
+  "sources": []
+ },
+ {
+  "id": "sk-c5-q2-1",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q2",
+  "module": 4,
+  "target": "AI統合の戦略立案の要点",
+  "lessonRefs": [
+   "sk-c5-l19"
+  ],
+  "question": "生成AI導入プロジェクトの初回会合で、対象業務の何を改善し、どうなれば成功とみなすかがまだ決まっていない。この状態で、モデル比較やデータ調査といった後工程の判断軸を作るために最初に合意すべき成果物はどれか。",
+  "choices": [
+   "利用可能なデータの所在と品質の確認結果",
+   "解くべき業務課題と成功条件を記した定義",
+   "候補モデルの精度と費用を比べた比較表",
+   "導入後の効果を示すKPIの実績値の一覧"
+  ],
+  "answer": 1,
+  "multi": false,
+  "explanation": "正解は、業務課題と成功条件の定義である。何を改善し、成功の判定基準が何かを先に定めることで、後の選定や測定の判断軸が成立する。データの所在と品質の確認は要件・制約の特定に属し、課題定義を前提に進める作業である。モデル比較表はソリューション選定の成果物であり、判断軸なしには作れない。KPIの実績値は導入後の効果測定で得るもので、初回会合では存在しない。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s4-005",
+  "sources": []
+ },
+ {
+  "id": "sk-c5-q2-2",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q2",
+  "module": 4,
+  "target": "組織への影響の見極め",
+  "lessonRefs": [
+   "sk-c5-l19"
+  ],
+  "question": "生成AIを組織に統合する際、ツールを提供するだけでは不十分とされる理由として最も適切なものはどれか。",
+  "choices": [
+   "業務手順や役割の見直しが定着を左右するため",
+   "利用には高性能な専用端末が必須であるため",
+   "生成結果はそのまま使えることが保証されるため",
+   "現場の合意は導入後に取れば足りると考えられるため"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、業務手順や役割の見直しが定着を左右するためである。組織への統合は、ツールの配布ではなく、業務の進め方と役割分担の変更を伴って初めて現場に定着する。専用端末の必須性は統合の成否を決める理由ではない。生成結果がそのまま使える保証はなく、確認の仕組みが別途必要である。現場の合意を導入後に回す進め方は、定着を妨げる進め方であり理由にはならない。覚えるポイント：統合の成否はツールではなく業務と役割の見直しで決まる。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s4-009",
+  "sources": []
+ },
+ {
+  "id": "sk-c5-q2-3",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q2",
+  "module": 4,
+  "target": "AIソリューションに伴う変革計画",
+  "lessonRefs": [
+   "sk-c5-l19"
+  ],
+  "question": "パイロットで効果が確認できた生成AIを他部門へ展開する際の進め方として最も適切なものはどれか。",
+  "choices": [
+   "パイロットの手順をそのまま全部門へ一斉に適用する",
+   "教育や支援体制を用意せず利用だけを広げる",
+   "部門ごとの業務差異を無視して同じ手順で展開する",
+   "得た知見と手順を整え段階的に広げる"
+  ],
+  "answer": 3,
+  "multi": false,
+  "explanation": "正解は、得た知見と手順を整え段階的に広げる進め方である。展開では、パイロットで得た知見と手順を共有し、部門ごとの業務差異に合わせて段階的に広げることで定着を図る。一斉適用は部門差異への調整を欠く。教育や支援体制なしの拡大は定着を妨げる。業務差異を無視した展開も、現場の手順とずれて機能しない。覚えるポイント：展開は知見と手順を整え、段階的に広げる。",
+  "level": 2,
+  "origin": "reuse",
+  "reuseFrom": "gen-s4-034",
+  "sources": []
+ },
+ {
+  "id": "sk-c5-q2-4",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q2",
+  "module": 4,
+  "target": "イノベーション文化の醸成とリーダーの役割",
+  "lessonRefs": [
+   "sk-c5-l19"
+  ],
+  "question": "生成AIの活用を一部の先行部門だけの取り組みで終わらせず、組織全体へ広げたい。現場の試行錯誤が続き、新しい使い方の提案が部門を越えて共有される状態を作るうえで、リーダーの役割として最も適切なものはどれか。",
+  "choices": [
+   "試行の余地と学びの共有を認める方向を示し、失敗から得た知見も次の試行へ活かす風土を後押しする",
+   "手順を細かく統一し、部門ごとの工夫や逸脱を認めない運用を徹底する",
+   "成果の出た部門の手順だけを正解とし、他部門には無条件で同じ手順の適用を求める",
+   "ツールの配布を終えた時点で変革は完了したと位置づけ、現場の使い方には関与しない"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、試行と共有を後押しする風土づくりである。イノベーション文化は、試す余地と知見の共有が続く状態であり、リーダーの方向づけがその土台になる。手順の統一と逸脱の排除は試行の余地を奪い、文化の醸成とは逆向きである。成功手順の無条件の横展開は部門差異を無視する進め方であり、定着を妨げる。配布で完了とする姿勢は、業務と役割の見直しを伴う統合の考え方に反する。",
+  "level": 2,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://www.skills.google/paths/1951"
+  ]
+ },
+ {
+  "id": "sk-c5-q2-5",
+  "course": "sk-c5",
+  "quiz": "sk-c5-q2",
+  "module": 4,
+  "target": "顧客体験エージェントの組織展開計画への反映",
+  "lessonRefs": [
+   "sk-c5-l15",
+   "sk-c5-l19"
+  ],
+  "question": "コンタクトセンターで顧客体験エージェントのパイロットを行い、定型問い合わせの自己解決率の改善が確認できた。他部門の窓口業務へ展開する計画に、この成果を反映する進め方として最も適切なものはどれか。条件として、各部門で問い合わせの内容と手順が異なり、複雑な案件の人への引き継ぎは維持する。",
+  "choices": [
+   "パイロットで得た知見と手順を整え、部門ごとの業務差異に合わせて段階的に広げ、効果はベースラインとKPIで測り続ける",
+   "パイロットの手順をそのまま全部門へ一斉に適用し、引き継ぎの条件も含めて統一する",
+   "自己解決率の改善だけを根拠に全ての窓口業務を無人化し、引き継ぎの経路は廃止する",
+   "効果測定の仕組みは用意せず、利用範囲の拡大そのものを成果として扱う"
+  ],
+  "answer": 0,
+  "multi": false,
+  "explanation": "正解は、知見と手順を整えた段階的な展開と、ベースラインとKPIによる継続測定の組み合わせである。部門差異への調整と引き継ぎの維持が条件に含まれており、段階展開はその両方を満たす。一斉適用と条件の統一は部門差異を無視し、条件に反する。無人化と引き継ぎの廃止は、複雑な案件を人へ渡す境界設計を壊す。測定なしの拡大は、効果の判定手段を持たない計画になる。",
+  "level": 3,
+  "origin": "new",
+  "reuseFrom": null,
+  "sources": [
+   "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+   "https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf",
+   "https://cloud.google.com/solutions/customer-engagement"
+  ]
+ }
+]
