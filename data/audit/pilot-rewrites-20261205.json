@@ -1,0 +1,3801 @@
+[
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "作成は新規文書の生成であり、既存記録の圧縮という条件に合わない",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "既存の長文を要点を保って短くする処理は要約の定義そのものである",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "発見はデータからの洞察抽出であり、個別記録の短文化ではない",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "自動化は手順処理の代替を指し、文章圧縮の類型ではない",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-001",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "作成・要約・発見・自動化という近傍類型同士を、入出力の性質という条件で識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 0,
+   "choices": [
+    "テキスト生成による要約と文書作成",
+    "画像生成によるイラストの自動作成",
+    "コード生成によるプログラムの作成",
+    "推薦による商品レコメンドの最適化"
+   ],
+   "explanation": "正解はテキスト生成だ。通話記録という既存の文章を読み取り、要約や返信文という新しい文章を作る作業は、言語を入力・出力とする生成の典型だ。画像生成は絵や写真、コード生成はプログラム、推薦は候補の順位付けが中心で、文章作成そのものは担わない。覚えるポイント：出力が「文章」ならテキスト生成、用途の出力形式から類型を判断する。",
+   "question": "コールセンターで通話記録の要約と返信文の下書きを自動生成したい。この用途に最も適した生成AIソリューションの類型はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "出力形式を見れば常識で判別でき、類型同士の境界知識がなくても解けるため",
+  "pool_group": "群GEN-1-7",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "素材なしに新規の文書を作り出す作成",
+    "既存の長文を要点を保って圧縮する要約",
+    "大量の記録から洞察や傾向を掘り出す発見",
+    "決まった手順の処理を代替する自動化"
+   ],
+   "explanation": "正解は要約である。入力が既存の長文であり、出力がその要点を保った短い文章である点が、圧縮としての要約の定義に一致する。作成は新規文書の生成であり、素材となる通話記録の圧縮ではない。発見は記録群から傾向や洞察を抽出する作業であり、1件ごとの短文化とは目的が異なる。自動化は定型手順の代替であり、文章の圧縮そのものを指す類型ではない。",
+   "question": "コールセンターで、1件あたり数千字ある既存の通話記録を読み取り、要点だけを残した短い文章として出力したい。新規文書の創作でも、記録群から隠れた傾向の抽出でも、定型手順の実行代行でもない。この作業に当たる生成AIのユースケース類型はどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Stem defines compressing existing long text keeping key points; only choice 1 matches summarization, others excluded in stem."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-1-7",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "既存の長文通話記録を要点を保って短くする作業は要約に当たる。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 1,
+    "flag": 1
+   }
+  },
+  "triage_rank": "A",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "集団単位の出し分けであり、個人の履歴を反映する条件に合わない",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "検索語一致による一覧表示であり、履歴に基づく順位付けではない",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "個人の閲覧・購買履歴から候補を順位付けして提示するのが推薦の定義である",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "対話応答は質問への回答生成であり、商品候補の提示ではない",
+    "source": "ガイド1.1／パス1951 コース1 モジュール1",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-004",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "配信・検索・推薦・応答という近傍の提示仕組みを、個人履歴に基づく順位付けという条件で識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 0,
+   "choices": [
+    "パーソナライズされた推薦と出し分け",
+    "定型文だけを返すルールベース応答",
+    "一律に同じ広告を表示する配信方式",
+    "手作業で行う個別メール送信の方式"
+   ],
+   "explanation": "正解はパーソナライズされた推薦と出し分けだ。閲覧履歴や購買傾向という顧客ごとのデータを基に、見せる商品やコンテンツを変えるのが推薦・パーソナライズの仕組みだ。定型文だけのルールベース応答や一律配信では個人差を反映できず、手作業の個別送信は規模に対応できない。覚えるポイント：個人データを使う分、プライバシー配慮と同意・管理が併せて必要だ。",
+   "question": "ECサイトで、顧客ごとの閲覧履歴や購買傾向に合わせて商品やコンテンツを出し分けたい。該当するソリューションの類型はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が一律配信や手作業といった対極の選択肢であり、常識だけで正解に届くため",
+  "pool_group": "群GEN-1-7",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "年齢層などの属性集団ごとに同じ候補を出す区分配信",
+    "入力された検索語に一致する商品を並べる検索表示",
+    "個人の履歴から候補を順位付けして提示する推薦",
+    "顧客の質問文に対して回答文を作る対話応答"
+   ],
+   "explanation": "正解は推薦である。個人の閲覧・購買履歴から候補を順位付けし、顧客ごとに提示を変える仕組みが推薦の役割である。区分配信は属性集団単位で同じ内容を出すため、個人単位の履歴反映という条件に合わない。検索表示は検索語への一致が軸であり、履歴に基づく順位付けではない。対話応答は質問への回答生成であり、商品候補の提示ではない。",
+   "question": "ECサイトで、顧客一人ひとりの閲覧履歴と購買履歴をもとに、その顧客向けに商品候補の並び順を変えて提示したい。属性で分けた集団単位の出し分けでも、検索語に一致する商品の一覧表示でも、問い合わせへの回答生成でもない。この仕組みに当たるものはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Personal history-based ranking of candidates is recommendation; stem excludes group, search, and dialogue options."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-1-7",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "個人の閲覧・購買履歴から候補を順位付けして提示するのは推薦である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 3,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "データ確認は要件・制約の特定であり、課題定義の後に位置する",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "課題と成功条件の定義が導入ステップの起点であり、後工程の判断軸になる",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "モデル比較はソリューション選定の作業であり、課題定義が前提になる",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "KPIの実績値は導入後の効果測定で得るものであり、開始時点の成果物ではない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-005",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "導入ステップの要素同士の前後関係という、順序の知識で識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 3,
+   "choices": [
+    "利用するモデル名を先に確定させる",
+    "全社員へ利用アカウントを配布する",
+    "既存システムとの連携開発を始める",
+    "解くべき業務課題と成功条件を定義する"
+   ],
+   "explanation": "正解は、解くべき業務課題と成功条件を定義することだ。何を改善し、どうなれば成功かを先に定めることで、後のモデル選定や効果測定の判断軸ができる。モデル名の確定、利用アカウントの配布、連携開発はいずれも課題定義の後に行う工程で、先行すると目的と手段が入れ替わる。覚えるポイント：導入は技術選定からではなく、課題と成功条件の定義から始める。",
+   "question": "生成AI導入の最初のステップとして、技術選定より前に行うべきことはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答はいずれも順序の常識で排除でき、導入ステップの体系知識がなくても解けるため",
+  "pool_group": "群GEN-4-1",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "利用可能なデータの所在と品質の確認結果",
+    "解くべき業務課題と成功条件を記した定義",
+    "候補モデルの精度と費用を比べた比較表",
+    "導入後の効果を示すKPIの実績値の一覧"
+   ],
+   "explanation": "正解は、業務課題と成功条件の定義である。何を改善し、成功の判定基準が何かを先に定めることで、後の選定や測定の判断軸が成立する。データの所在と品質の確認は要件・制約の特定に属し、課題定義を前提に進める作業である。モデル比較表はソリューション選定の成果物であり、判断軸なしには作れない。KPIの実績値は導入後の効果測定で得るもので、初回会合では存在しない。",
+   "question": "生成AI導入プロジェクトの初回会合で、対象業務の何を改善し、どうなれば成功とみなすかがまだ決まっていない。この状態で、モデル比較やデータ調査といった後工程の判断軸を作るために最初に合意すべき成果物はどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Before later steps, need agreed definition of business problem and success criteria as the decision axis."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-1",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "後工程の判断軸にするため、まず解くべき業務課題と成功条件を定義する。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "モダリティは入力形式の種類であり、遅延や処理量の条件ではない",
+    "source": "ガイド1.1／パス1951 コース3 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "コンテキストウィンドウは扱える文量の長さであり、応答速度の条件ではない",
+    "source": "ガイド1.1／パス1951 コース3 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "応答遅延と処理量の上限は性能の観点に分類される",
+    "source": "ガイド1.1／パス1951 コース3 モジュール1",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "追加学習の可否は運用時の応答能力とは別の観点である",
+    "source": "ガイド1.1／パス1951 コース3 モジュール1",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-006",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "選定観点の近傍概念同士を、条件がどの観点に属するかという境界知識で識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "利用者の年齢層などの属性情報だけ",
+    "応答遅延や処理量などの技術的制約",
+    "競合他社の広告出稿量などの情報",
+    "社内の会議室の空き状況などの情報"
+   ],
+   "explanation": "正解は、応答遅延や処理量などの技術的制約だ。チャットでは応答時間の上限、同時接続数、処理量、利用上限などが業務要件を満たすかを要件段階で確認し、合わないモデルは候補から外する。年齢層などの属性、競合の広告量、会議室の空き状況は、この技術的な可否判断とは直接関係しない。覚えるポイント：性能・遅延・処理量・上限は「制約」として選定前に洗い出す。",
+   "question": "チャット応答に生成AIを使う際、応答時間の上限や同時接続数といった観点で事前に確認すべきものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が会議室の空き状況など無関係な項目であり、選定観点の知識がなくても解けるため",
+  "pool_group": "群GEN-1-5",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "扱う入力の種類を指すモダリティ",
+    "一度に処理できる文量を指すコンテキストウィンドウ",
+    "応答遅延や処理量の上限を指す性能",
+    "自社データで追加学習できるかを指すファインチューニング可否"
+   ],
+   "explanation": "正解は性能である。応答遅延、同時接続数、処理量の上限はいずれも、モデルが運用条件を満たす速度と規模で応答できるかという性能の観点に属する。モダリティは音声や画像など入力形式の種類であり、時間や量の条件とは別の観点である。コンテキストウィンドウは一度に扱える文量の長さであり、応答速度の条件ではない。ファインチューニング可否は追加学習の可否であり、運用時の処理能力とは無関係である。",
+   "question": "顧客向けチャットの基盤モデル選定で、応答は2秒以内、同時接続は最大で数千件、1分あたりの処理量にも上限があるという運用条件が示された。この条件が属する選定観点はどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Response within 2s, concurrency and throughput limits are performance criteria."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-1-5",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "2秒以内の応答、同時接続数、処理量の上限は性能の観点である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 0,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "データの所在と品質の確認は要件・制約の特定として要件定義の初期作業に位置する",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 1,
+    "reason": "満足度の実績は導入後の測定値であり、初期段階では得られない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "契約単価は選定段階の項目であり、要件定義の初期確認ではない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "組織統合は展開段階の作業であり、初期のデータ確認とは工程が異なる",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-007",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "導入ステップの各要素を工程の位置で識別する知識が必要であり、元の複数選択を単一選択化して条件で分岐させたため",
+  "mode": "genai",
+  "original": {
+   "answer": [
+    0,
+    2
+   ],
+   "choices": [
+    "関係部門への聞き取りで業務課題を把握する",
+    "本番公開後に初めて利用部門を決める",
+    "利用可能なデータの所在と品質を確認する",
+    "効果測定の指標は導入後に定めない"
+   ],
+   "explanation": "正解は2つだ。関係部門への聞き取りで業務課題を把握することと、利用可能なデータの所在と品質を確認することは、要件定義の初期に欠かせない基礎作業だ。本番公開後に利用部門を決める進め方では現場の課題とずれてしまうし、効果測定の指標を定めなければ導入効果を検証できない。覚えるポイント：要件定義は「課題」「データ」「測り方」を初期に固めることだ。",
+   "question": "生成AI導入の要件定義で、初期段階に確認すべき事項を2つ選べ。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が否定文と順序違反の形で露骨に崩れており、常識だけで正解の組を選べるため",
+  "pool_group": "群GEN-4-1",
+  "rewritten": {
+   "answer": 0,
+   "choices": [
+    "利用可能なデータの所在と品質",
+    "本番運用後に測る利用者満足度の実績",
+    "選定を終えたモデルの契約単価の内訳",
+    "全社展開の段階で行う組織統合の手順"
+   ],
+   "explanation": "正解は、利用可能なデータの所在と品質である。要件定義では、根拠に使うデータがどこにあり、どの程度の品質かを初期に確認し、その結果が仕組みの組み立てを左右する。利用者満足度の実績は導入後の効果測定で得る値であり、初期段階には存在しない。モデルの契約単価はソリューション選定の段階で扱う項目であり、要件定義の初期確認ではない。組織統合の手順は展開段階の作業であり、データ確認とは工程が異なる。",
+   "question": "要件定義の初期段階で、社内文書を根拠に回答する仕組みを検討している。根拠データの置き場所や文書の鮮度・正確さによって、検索の組み立て方そのものが変わる。この段階で確認すべき対象はどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 0,
+    "correct": true,
+    "solver_reason": "Early stage and search design depends on where source data lives and its freshness/accuracy = location and quality."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-1",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 0,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "検索の組み立ては根拠データの所在・鮮度・正確さに依存するため、データの所在と品質を確認する。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "精度の強みがあっても遅延と費用が上限超過であり、要件適合を満たさない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3、コース3 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "全ての要件項目を満たす候補だけが選定の条件を満たす",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3、コース3 モジュール1",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "費用の安さがあっても精度が最低基準未満であり、業務要件を満たさない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3、コース3 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "文量の強みがあってもセキュリティ要件を満たさず、社内データの用途に使えない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3、コース3 モジュール1",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-008",
+  "impossible": false,
+  "level": 3,
+  "level_reason": "精度・遅延・費用・セキュリティという複数条件のトレードオフを組み合わせて初めて一意に絞れるため",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "知名度の高さだけを基準にして選定を決める",
+    "価格の安さだけを基準に決める",
+    "精度・費用・制約を要件と照らして比べる",
+    "試用せずにカタログだけで即決する"
+   ],
+   "explanation": "正解は、精度・費用・制約を要件と照らして比べることだ。モデル選定では精度だけでなく、費用、応答性、セキュリティ、利用上限などを自社の業務要件と突き合わせて総合的に比較する。知名度や価格の安さだけでは導入後にミスマッチが起きやすく、試用せずカタログだけで即決するのもリスクが高くなる。覚えるポイント：単一の観点で決めず、要件との適合で選定する。",
+   "question": "業務に使う生成AIモデルやサービスを選定する際の評価観点として、最も適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が単一基準や即決といった極端な姿勢であり、選定の知識がなくても常識で排除できるため",
+  "pool_group": "群GEN-4-1",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "精度は全候補で最高だが、応答遅延と月額費用が上限を超える候補",
+    "精度は基準を満たし、遅延・費用・セキュリティも要件内に収まる候補",
+    "月額費用は全候補で最安だが、回答精度が最低基準に届かない候補",
+    "扱える文量は全候補で最長だが、セキュリティ要件を満たさない候補"
+   ],
+   "explanation": "正解は、精度・遅延・費用・セキュリティの全てが要件内に収まる候補である。モデル選定は単一の強みではなく、要件との適合の総合で決まる。精度が最高でも遅延と費用が上限を超える候補は運用条件を満たさない。最安でも精度が最低基準に届かない候補は業務に使えない。文量の長さに強みがあっても、セキュリティ要件を満たさない候補は社内データを扱う用途では採用できない。",
+   "question": "問い合わせ対応に使うモデルを選定する。要件は、回答精度が業務の最低基準を上回ること、応答遅延と月額費用が上限内に収まること、社内データの取り扱いに関するセキュリティ要件を満たすことである。要件に照らして採用すべき候補はどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Only choice 1 satisfies all of accuracy, latency, cost, and security requirements."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-1",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "精度・遅延・費用・セキュリティの全要件を満たすのはこの候補だけである。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 4,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "KPIの目標水準は到達目標の設定であり、現状値の記録ではない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "導入前の現状値を記録するベースラインが前後比較の起点になる",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "パイロットの評価値は小規模導入の実施後に得るものである",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "満足度は導入後に測る主観評価であり、導入前の記録対象ではない",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-010",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "効果測定の部品同士を、測る時点が導入前か導入後かという軸で識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "測定は行わず感想だけで評価する",
+    "現状の処理時間など基準値を記録する",
+    "導入後に基準値を推測で決める",
+    "他社の数値を自社の基準値に使う"
+   ],
+   "explanation": "正解は、現状の処理時間など基準値を記録することだ。導入前の処理時間や工数といった基準値（ベースライン）があって初めて、導入後の改善幅を定量的に示せる。感想だけの評価では客観性がなく、導入後に基準値を推測したり他社の数値を流用したりしても、自社の効果の根拠にはならない。覚えるポイント：効果測定は導入前のベースライン記録から始まる。",
+   "question": "生成AI導入の効果測定で、導入前に行っておくべきことはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が感想評価や他社数値の流用といった非常識な選択肢であり、測定の知識がなくても解けるため",
+  "pool_group": "群GEN-4-2",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "導入後に到達を目指すKPIの目標水準",
+    "現在の処理時間や不良率などの基準値",
+    "小規模導入の結果として得る評価の値",
+    "導入後にアンケートで測る満足度の値"
+   ],
+   "explanation": "正解は、現在の処理時間や不良率などの基準値、すなわちベースラインである。導入前の現状値が記録されて初めて、導入後の値との差を改善幅として示せる。KPIの目標水準は到達を目指す値の設定であり、現状の記録ではない。小規模導入の評価値はパイロット実施後に得るものである。満足度の値は導入後に測る主観評価であり、導入前の準備にはならない。",
+   "question": "生成AI導入の効果を導入前後で定量比較する計画である。導入作業に入る前の時点で、効果測定の準備として記録しておくべきものはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Before introduction, record current baseline values (processing time, defect rate) for before/after comparison."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-2",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "導入前後を比較するには導入前に現在の処理時間や不良率などの基準値を記録する必要がある。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "現状値の記録はベースラインであり、導入前の作業に位置する",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "限定範囲で効果と課題を確かめ、結果で展開を調整するのがパイロット評価である",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "到達水準との最終判定は本格展開後のKPI評価に属する",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "一斉展開は組織への統合の段階であり、先行検証の後に位置する",
+    "source": "ガイド4.1／パス1951 コース1 モジュール3、コース5 モジュール4",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-012",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "効果測定と導入ステップの近傍要素を、工程上の位置づけの知識で識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "検証なしに全社展開する準備である",
+    "利用部門の教育を省略する手段である",
+    "効果と課題を小さい範囲で確かめる",
+    "費用をかけずに契約を完了させる"
+   ],
+   "explanation": "正解は、効果と課題を小さい範囲で確かめることだ。パイロットは限られた部門や期間で効果、運用上の課題、利用者の反応を確認する段階で、その結果を見て範囲や手順を調整してから展開する。検証なしの全社展開の準備でも、教育を省略する手段でも、契約を済ませる手続きでもない。覚えるポイント：本格展開の前に、小規模検証で学んでから広げる。",
+   "question": "生成AIの本格展開前に小規模な検証（パイロット）を行う主な目的はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が教育省略や契約完了など無関係な目的であり、パイロットの知識がなくても常識で解けるため",
+  "pool_group": "群GEN-4-2",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "導入前の現状値を基準として記録する段階",
+    "小さい範囲で効果と運用課題を確かめる段階",
+    "到達水準と比べて最終の成否を判定する段階",
+    "全部門へ一斉に広げて組織へ統合する段階"
+   ],
+   "explanation": "正解は、小さい範囲で効果と運用課題を確かめる段階、すなわちパイロット評価である。限定した部門と期間で確かめた結果をもとに、展開範囲や手順を調整してから本格展開へ進む。現状値の記録はベースラインとして導入前に行う作業である。最終の成否判定はKPIの到達水準との比較であり、本格展開後の評価に属する。全部門への一斉展開は組織への統合の段階であり、先行検証とは工程が逆である。",
+   "question": "生成AIの本格展開に先立ち、1部門だけに期間を限って先行導入し、その結果を見て展開範囲と運用手順を調整する計画である。この段階の位置づけとして正しいものはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Limited department and period trial to check effect and operational issues is the pilot stage."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-2",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "1部門への期間限定の先行導入は、小さい範囲で効果と運用課題を確かめる段階である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "SAIFはリスク管理の枠組みであり、設計への作り込みという原則そのものではない",
+    "source": "ガイド4.2／パス1951 コース2 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "IAMはアクセス許可の統制の仕組みであり、開発原則ではない",
+    "source": "ガイド4.2／パス1951 コース2 モジュール3",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "脅威対策を設計時点で組み込む原則がセキュア・バイ・デザインの定義である",
+    "source": "ガイド4.2／パス1951 コース2 モジュール3",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "Security Command Centerは状態の可視化基盤であり、設計原則ではない",
+    "source": "ガイド4.2／パス1951 コース2 モジュール3",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-015",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "枠組み・設計原則・アクセス統制・可視化基盤という同群概念の役割の違いを識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "公開後に見つけた欠陥だけを直す",
+    "設計段階から安全性を組み込んでおく",
+    "運用開始後に認証方式を検討する",
+    "監査の指摘があるまで対策の実施を先延ばしする"
+   ],
+   "explanation": "正解は、設計段階から安全性を組み込んでおくことだ。セキュア・バイ・デザインは、脅威を想定し対策を後付けではなく設計時点で組み込む考え方で、後からの修正は費用も影響も大きくなりがちだ。公開後に欠陥だけ直す、運用開始後に認証を検討する、監査指摘まで先延ばしする進め方はいずれもこの考え方に反する。覚えるポイント：「設計で作り込む」がセキュア・バイ・デザインだ。",
+   "question": "「セキュア・バイ・デザイン」の実践として最も適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "概念名と正解の文がほぼ同義であり、誤答も後付け姿勢の常識的な悪例で占められるため",
+  "pool_group": "群GEN-4-3",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "AIのリスク管理を扱う枠組みであるSAIF",
+    "誰に何を許可するかを制御する仕組みであるIAM",
+    "設計段階から安全性を作り込む原則であるセキュア・バイ・デザイン",
+    "クラウド環境のセキュリティ状態を可視化するSecurity Command Center"
+   ],
+   "explanation": "正解はセキュア・バイ・デザインである。設計時点で脅威を想定し、対策を後付けではなく作り込むという設計原則がこの概念の内容である。SAIFはAIのリスク管理を扱う枠組み全体であり、設計原則そのものではない。IAMはアクセス許可を制御する仕組みであり、開発の進め方の原則ではない。Security Command Centerはセキュリティ状態の可視化を担う基盤であり、設計段階への組み込みを定める原則ではない。",
+   "question": "新規の生成AIアプリの開発で、個別の製品や統制の導入ではなく、開発の進め方そのものに関する原則を定めたい。脅威を想定した対策を、公開後の修正ではなく設計時点で組み込むという原則に当たるものはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Choice text itself names secure-by-design: building safety in at design stage."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-3",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "設計時点で安全性を組み込む原則はセキュア・バイ・デザインである。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "バージョニングは版の管理であり、入力分布の変化を捉える仕組みではない",
+    "source": "ガイド3.1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "性能追跡は出力品質の指標追跡であり、入力分布の変化そのものは対象ではない",
+    "source": "ガイド3.1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "Feature Storeは特徴量の保管と再利用の基盤であり、分布監視ではない",
+    "source": "ガイド3.1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "入力分布の変化の継続監視がドリフトモニタリングの役割である",
+    "source": "ガイド3.1",
+    "verdict": "correct"
+   }
+  ],
+  "id": "gen-s4-018",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "継続的監視の近傍手法同士を、見る対象が入力分布か版か特徴量かという軸で識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 3,
+   "choices": [
+    "公開後は状態を確認せず放置する",
+    "利用者からの申告だけに頼って把握する",
+    "年1回の会議でまとめて振り返る",
+    "性能や入力の変化を継続的に監視する"
+   ],
+   "explanation": "正解は、性能や入力の変化を継続的に監視することだ。入力データの傾向変化（ドリフト）で精度が下がる現象は、継続的な監視で早期に捉え、必要に応じて再学習や調整を行って対処する。公開後に放置したり利用者の申告だけに頼ったり、年1回の振り返りだけでは変化への対応が遅れる。覚えるポイント：運用後も監視を続け、ドリフトを検知して改善につなげる。",
+   "question": "運用中の生成AIモデルで、入力データの傾向変化によって精度が下がる現象への対策として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が放置や年1回の振り返りといった常識的な悪例であり、監視手法の知識がなくても解けるため",
+  "pool_group": "群GEN-3-7",
+  "rewritten": {
+   "answer": 3,
+   "choices": [
+    "モデルの版を記録して切り替えを管理するバージョニング",
+    "出力の品質指標の推移を集計して追う性能追跡",
+    "学習と推論で使う特徴量を一元的に保管するFeature Store",
+    "入力分布の変化を継続的に監視するドリフトモニタリング"
+   ],
+   "explanation": "正解はドリフトモニタリングである。入力データの分布が当初の想定からずれるドリフトは、入力側の変化を継続的に監視することで早期に捉える。バージョニングはモデルの版の管理であり、入力分布の変化は捉えない。性能追跡は出力品質の指標を見る仕組みであり、精度低下の有無は分かっても、原因である入力分布の変化そのものを捉える役割ではない。Feature Storeは特徴量の一貫した保管と再利用の基盤であり、分布変化の監視ではない。",
+   "question": "運用中のモデルで、入力される問い合わせ文の傾向が導入当初から徐々にずれ、その影響で回答精度が下がり始めている。版の管理でも、特徴量の保管でも、出力品質の集計でもなく、入力側の分布の変化そのものを継続的に捉える仕組みはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 3,
+    "correct": true,
+    "solver_reason": "Input distribution gradually shifting is drift; choice 3 is drift monitoring."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-7",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 3,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "入力側の分布が当初からずれる現象を継続的に捉えるのはドリフトモニタリングである。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 2,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "学習データへのアクセス統制であり、モデル自体の弱さを公開前に洗い出す作業ではない",
+    "source": "試験ガイド4.2／パス1951 コース2 モジュール3（SAIFとIAMによる統制）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "公開前の段階で攻撃への弱さを洗い出すという条件に一致する唯一の統制である",
+    "source": "試験ガイド4.2／パス1951 コース2 モジュール3（SAIFのライフサイクル全体の統制）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "異常検知は有効な統制だが、実施時期が公開後であり「公開前」の条件に合わない",
+    "source": "試験ガイド4.2／パス1951 コース2 モジュール3（モニタリングツール）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "変更の追跡可能性を保つ統制であり、脆弱性の発見を目的とする評価とは役割が異なる",
+    "source": "試験ガイド4.2／パス1951 コース2 モジュール3（モデル管理と統制）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-021",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "全選択肢が実在の統制であり、「公開前」という段階条件と「弱さの洗い出し」という目的の組み合わせで初めて一意に決まるため",
+  "mode": "genai",
+  "original": {
+   "answer": [
+    1,
+    2
+   ],
+   "choices": [
+    "本番モデルへの変更履歴を残さず運用する",
+    "学習データへのアクセスを記録し管理する",
+    "デプロイ前に脆弱性の観点で評価を行う",
+    "運用中の異常検知は行わない方針とする"
+   ],
+   "explanation": "正解は2つだ。学習データへのアクセスを記録し管理することと、デプロイ前に脆弱性の観点で評価を行うことは、MLライフサイクルを通じた基本対策だ。本番モデルへの変更履歴を残さない運用では問題発生時に追跡できず、運用中の異常検知を行わない方針では攻撃や不具合の発見が遅れる。覚えるポイント：アクセス管理・記録、事前評価、変更履歴、異常検知を全体で揃える。",
+   "question": "MLライフサイクル全体のセキュリティを高める実践を2つ選べ。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答2件が否定形の不実施宣言であり、知識なしでも常識で除外できるため知識要求は実質ゼロ",
+  "pool_group": "群GEN-4-3：セキュリティの枠組みと統制（SAIF／セキュア・バイ・デザイン／IAM／Security Command Center）",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "学習データへのアクセス権をIAMで絞り、操作の記録を残す",
+    "公開前に、攻撃への弱さを洗い出す脆弱性評価を行う",
+    "公開後のトラフィックを監視し、異常な利用を検知する",
+    "本番モデルの版を管理し、変更履歴を追跡できる状態にする"
+   ],
+   "explanation": "正解は、公開前に脆弱性評価を行うことである。設問の条件は「公開前の段階」と「攻撃への弱さの洗い出し」であり、デプロイ前の評価だけがこの両方に合う。IAMによるアクセス統制と記録は学習データの保護策であり、弱さの洗い出し自体は担わない。公開後の監視は異常検知の手段だが、時期が公開後であり条件に合わない。版管理と変更履歴の追跡は変更の統制であり、脆弱性の発見とは役割が異なる。",
+   "question": "新しい生成AIモデルを来週、本番環境へ公開する。公開後に弱点を突かれる事態を避けるため、公開前の段階で実施する統制として最も適切なものはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Pre-release control to avoid weaknesses being exploited is a vulnerability assessment before launch."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-3：セキュリティの枠組みと統制（SAIF／セキュア・バイ・デザイン／IAM／Security Command Center）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "公開前に攻撃への弱さを洗い出す脆弱性評価が、公開後の悪用を防ぐ統制として最も適切である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "仮名化は対応表で復元できる可逆な方式であり、「復元手段を残さない」条件に反する",
+    "source": "試験ガイド4.2・4.3／パス1951 コース2 モジュール3（仮名化の定義）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "匿名化は復元できない形にする不可逆な加工であり、再特定不可と復元手段なしの両条件を満たす",
+    "source": "試験ガイド4.2・4.3／パス1951 コース2 モジュール3（匿名化の定義）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "最小化は収集範囲を絞る原則であり、提供用データの加工手法を問う設問には当たらない",
+    "source": "試験ガイド4.2・4.3／パス1951 コース2 モジュール3（データの最小化）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "マスキングは表示・出力段階の隠蔽であり、データ自体の識別可能性は残るため外部提供の条件を満たさない",
+    "source": "試験ガイド4.2・4.3／パス1951 コース2 モジュール3（DLPによるマスキング）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-024",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て実在のプライバシー手法であり、「復元手段を残さない」という復元可能性の条件1つで匿名化と仮名化の境界を識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 3,
+   "choices": [
+    "目的に不要な個人情報も集めて保管する",
+    "個人情報を含むデータを無断で公開する",
+    "アクセス権を全社員に一律で開放する",
+    "目的に必要な範囲に絞り匿名化等を行う"
+   ],
+   "explanation": "正解は、目的に必要な範囲に絞り匿名化等を行うことだ。プライバシー保護では収集・利用するデータを目的に必要な範囲に限定し、匿名化や仮名化、アクセス制御を組み合わせる。不要な個人情報まで集めて保管したり、無断で公開したり、アクセス権を全社員に一律開放する対応はいずれもリスクを高める。覚えるポイント：データ最小化と匿名化・仮名化・アクセス制御が基本だ。",
+   "question": "顧客データを分析に使う際、プライバシー保護の観点で適切な対応はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答3件が無断公開や一律開放といった非常識な行為であり、知識なしでも正解が残るため知識要求は実質ゼロ",
+  "pool_group": "群GEN-4-6：プライバシー手法（匿名化／仮名化）とデータガバナンス境界",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "氏名を符号に置き換え、対応表を鍵として自社で保管する仮名化",
+    "個人を特定できる情報を取り除き、復元できない形にする匿名化",
+    "収集する項目自体を、分析目的に必要な範囲まで絞る最小化",
+    "画面表示や出力の段階で、機密項目を伏せ字に変えるマスキング"
+   ],
+   "explanation": "正解は匿名化である。条件は「提供先でも自社でも再特定できない」ことと「復元手段を残さない」ことであり、不可逆な加工である匿名化だけが両方を満たす。仮名化は対応表を鍵として保管する方式であり、鍵を使えば個人へ戻せるため条件に反する。最小化は収集項目の範囲を絞る考え方であり、集めた後のデータの加工手法ではない。マスキングは表示や出力の段階で項目を隠す処理であり、データ自体から識別可能性を取り除く処理ではない。",
+   "question": "顧客データを外部の研究機関へ提供し、分析に使わせたい。提供先でも自社でも個人を再び特定できない形にし、対応表のような復元手段も残さない条件で選ぶべき手法はどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Irreversible removal of identifying info with no restoration table is anonymization; other choices keep a key, minimize, or mask."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-6：プライバシー手法（匿名化／仮名化）とデータガバナンス境界",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "復元手段を残さず個人を再特定できない形にするのは匿名化である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 2,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "自動化バイアスは運用段階で人がAI出力を過信する偏りであり、学習データの標本構成の偏りではない",
+    "source": "試験ガイド3.1・4.3（自動化バイアスの定義と発生段階）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "過去の採用記録という標本が母集団を代表していない状態であり、データ収集段階の選択バイアスに当たる",
+    "source": "試験ガイド3.1・4.3（選択バイアスの定義と発生段階）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "確証バイアスは結果の解釈における偏りであり、標本構成の偏りを指す分類ではない",
+    "source": "試験ガイド3.1・4.3（確証バイアスの定義）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "報告バイアスは記録方法の偏りであり、本件の偏りは記録された標本の構成そのものにある",
+    "source": "試験ガイド3.1・4.3（報告バイアスの定義）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-026",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て実在のバイアス分類であり、偏りの発生段階がデータ収集であるという条件から種類を識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "画面の配色が評価に影響していないか",
+    "サーバの処理速度が十分に速いかどうか",
+    "学習データや評価方法に偏りがないか",
+    "利用規約の文面が長すぎないかどうか"
+   ],
+   "explanation": "正解は、学習データや評価方法に偏りがないかを確認することだ。特定の属性の候補者が不当に低く評価されるのはバイアスの問題で、学習データの偏りや評価方法の偏りを確認し、属性ごとの結果を比べることが出発点になる。画面の配色やサーバの処理速度、利用規約の文面の長さは、この不当な評価差の原因確認とは関係しない。覚えるポイント：不公平な結果を見たら、まずデータと評価方法の偏りを疑う。",
+   "question": "採用支援AIが特定の属性の候補者を不当に低く評価していた。まず確認すべきこととして最も適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が配色や処理速度など無関係な項目であり、知識なしでも正解が残るため知識要求は実質ゼロ",
+  "pool_group": "群GEN-4-5：バイアスの分類と発生段階",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "出力結果を鵜呑みにして人が確認を省く、自動化バイアス",
+    "集めた標本が母集団を代表していない、選択バイアス",
+    "自分の見込みに合う結果だけを拾って解釈する、確証バイアス",
+    "記録の残し方の偏りで実態とずれる、報告バイアス"
+   ],
+   "explanation": "正解は選択バイアスである。設問では、偏りの発生場所が「学習に使った過去の採用記録」というデータ収集の段階に特定されており、標本が母集団を代表していない状態がそのままモデルの評価傾向に移っている。自動化バイアスは運用段階で人が出力を過信する偏りであり、データ自体の偏りではない。確証バイアスは結果の解釈の偏りであり、記録の偏りではない。報告バイアスは記録の残し方の偏りであり、本件では記録内容である標本構成自体が偏っている点が異なる。",
+   "question": "採用支援AIが特定の属性の候補者を一貫して低く評価していた。調べると、学習に使った過去の採用記録自体に、その属性の候補者が少なく、採用実績も偏っていた。この偏りの分類として最も適切なものはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Training records underrepresent the group, so sample does not represent population = selection bias."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [
+     "choice0:absurd"
+    ],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "機械検出は choice0 の「鵜呑み」を検出したが、これは自動化バイアスの正規の定義文であり近傍概念（バイアス分類）の誤答として妥当。禁止パターンではない",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-5：バイアスの分類と発生段階",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "学習に使った過去記録の標本が母集団を代表していない偏りは選択バイアスである。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "ベースラインとKPIの比較は導入効果の測定であり、グループ間の性能差を検出する評価ではない",
+    "source": "試験ガイド4.1／パス1951 コース1 モジュール3（ベースラインとKPIによる効果測定）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "データ量を増やしても全体平均の集計ではグループ別の低下が埋もれ、差は見えないままになる",
+    "source": "試験ガイド4.3／パス1951 コース2 モジュール3（公平性評価の考え方）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "公平性は全体平均ではなく属性グループ間の性能差で評価するものであり、設問の条件に一致する",
+    "source": "試験ガイド4.3／パス1951 コース2 モジュール3（公平性）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "目視と主観記録ではグループ間の性能差を定量的に比較できず、公平性の評価として成立しない",
+    "source": "試験ガイド4.3／パス1951 コース2 モジュール3（公平性評価の実践）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s4-027",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て実在の評価・測定の実践であり、「全体ではなくグループ間の差を見る」という公平性評価の要点を知らないと選べないため",
+  "mode": "genai",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "全体の平均精度だけを確認して終える",
+    "属性グループごとに性能の差を確認する",
+    "不都合な評価結果は記録に残さない",
+    "評価は開発者の感覚に委ねて行う"
+   ],
+   "explanation": "正解は、属性グループごとに性能の差を確認することだ。全体の平均精度だけでは特定グループでの性能低下や不公平な差を見落とすため、グループ別に性能を比較して偏りを検出す。不都合な結果を記録に残さない対応や、開発者の感覚に委ねる評価では公平性を客観的に確かめられない。覚えるポイント：公平性評価は「全体平均」ではなく「グループ別の差」で見る。",
+   "question": "モデルの公平性（fairness）を評価する実践として最も適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が記録隠しや感覚頼みといった非常識な実践であり、知識なしでも正解が残るため知識要求は実質ゼロ",
+  "pool_group": "群GEN-4-7：責任あるAIの要素（透明性／公平性／アカウンタビリティ／説明可能性／プライバシー）",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "導入前のベースラインと、全体のKPIの到達度を比べる",
+    "評価データを増やし、全体の平均精度のぶれを小さくする",
+    "属性グループごとに性能を分け、グループ間の差を比べる",
+    "出力例を担当者が目視で読み、違和感の有無を記録する"
+   ],
+   "explanation": "正解は、属性グループごとに性能を分けてグループ間の差を比べることである。設問の条件は「特定グループだけの精度低下の有無」であり、全体指標の確認ではグループ内部の差は埋もれて見えない。ベースラインと全体KPIの比較は導入効果の測定であり、公平性の評価ではない。評価データを増やしても、集計単位が全体のままではグループ間の差は検出できない。目視確認は主観に依存し、グループ間の性能差を定量的に比べる方法にはならない。",
+   "question": "モデルの全体精度は目標を達成しているが、特定の属性グループだけ精度が落ちていないかを確かめたい。公平性の評価として実施すべきものはどれか。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Check per-attribute-group performance and compare gaps between groups."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-4-7：責任あるAIの要素（透明性／公平性／アカウンタビリティ／説明可能性／プライバシー）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "公平性は属性グループごとに性能を分けてグループ間の差を比べることで評価する。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 1,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "カットオフは学習時点以降の情報を欠く限界であり、地域間の事例量の差による偏りの発生源ではない",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（ナレッジカットオフ）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "学習データの質・量・多様性の偏りが出力に反映される性質がデータ依存であり、設問の症状と発生源が一致する",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（データ依存）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "ハルシネーションは誤った生成の現れ方であり、特定地域への分布の偏りそのものの発生源ではない",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（ハルシネーション）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "エッジケースは稀で例外的な入力への弱さであり、本件は特定地域という通常範囲の入力で起きている",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（エッジケース）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-004",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て同群の実在の限界であり、症状が「時間の古さ」でも「稀な入力」でもなく分布の偏りであることを見分ける必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 3,
+   "choices": [
+    "出力は学習データと無関係に決まること",
+    "少量のデータでも最新知識が得られること",
+    "データの偏りは出力に影響しないこと",
+    "出力の品質は学習データの質、量、多様性に大きく左右されること"
+   ],
+   "explanation": "正解は、出力の品質が学習データの質・量・多様性に大きく左右されるというデータ依存性の説明である。モデルは学習データからパターンを獲得するため、出力がデータと無関係という主張や、偏りが一切影響しないという主張は誤りであり、少量のデータで常に最新知識が得られることもない。覚えるポイント：データの特性はそのままモデルの強みと弱みに反映される。",
+   "question": "基盤モデルのデータ依存性に関する説明として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答3件が「無関係」「影響しない」式の否定文であり、知識なしでも正解が残るため知識要求は実質ゼロ",
+  "pool_group": "群GEN-3-1：基盤モデルの限界",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "学習時点より後の情報を持たない、ナレッジカットオフ",
+    "学習データの質や量、多様性の偏りがそのまま出力に移る、データ依存",
+    "実在しない内容をもっともらしく作り出す、ハルシネーション",
+    "学習データにほぼ現れない稀な入力への弱さ、エッジケース"
+   ],
+   "explanation": "正解はデータ依存である。設問の症状は「事例の多い地域に寄り、乏しい地域で誤る」という分布の偏りであり、学習データの質・量・多様性の偏りが出力へ移った姿である。ナレッジカットオフは情報の新しさの限界であり、地域ごとの事例量の差とは発生源が異なる。ハルシネーションは誤出力の現れ方の一種であり、特定地域への偏りという分布の問題の発生源ではない。エッジケースは稀な入力への弱さであり、本件の入力は特定地域という日常的な範囲の質問である点が異なる。",
+   "question": "ある基盤モデルの出力は、特定の地域の事例ばかりを前提にした内容に寄っており、事例の乏しい地域の質問では誤りが目立つ。この限界の発生源として最も直接的なものはどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Output skewed by training data quality/quantity/diversity is data dependency."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [
+     "negation_only:1"
+    ],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "機械検出は否定語を含む短文を検出したが、当該選択肢は群GEN-3-1の実在概念（ナレッジカットオフ）の定義文であり、正解の単なる否定ではない",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-1：基盤モデルの限界",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "特定地域の事例に偏った学習データの質・量・多様性の偏りが出力に移るデータ依存が直接の発生源である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "手続きは学習時点より前から存在したと明記されており、カットオフによる知識欠落は原因にならない",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（ナレッジカットオフ）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "バイアスは特定属性への不公平な出力の問題であり、発生頻度の低い手続きでの誤答とは発生の仕方が異なる",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（バイアスと公平性）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "年に数回の稀な事例は学習データにほぼ現れず、頼れるパターンが乏しいことがエッジケースの難しさの理由である",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（エッジケース）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "もっともらしい誤生成は誤答の現れ方を述べたものであり、稀な事例で誤りが続く理由の説明にはならない",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（ハルシネーション）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-005",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て同群の実在の限界であり、「学習時点より前から存在」という条件でカットオフを外し、頻度の低さからエッジケースを特定する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 0,
+   "choices": [
+    "学習データにほとんど現れない稀で例外的な入力だから",
+    "入力が短すぎて処理できないからであり、であるとされる見方であること",
+    "言語に対応していないからであり、として扱われる運用上の概念であること",
+    "温度パラメータを設定できないからであり、と説明される仕組みであること"
+   ],
+   "explanation": "正解は、エッジケースが学習データにほとんど現れない稀で例外的な入力だからである。学習機会が少ない事例では、モデルは頼れるパターンを引けず、誤答や不安定な出力が起きやすい。入力の短さ、対応言語の範囲、温度パラメータの有無は主因ではない。覚えるポイント：稀な事例ほど事前テストとフォールバック設計が重要になる。",
+   "question": "エッジケースへの対応が基盤モデルで難しい理由はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答3件に定型句の埋め草が付き、正解だけが自然な文であることから知識なしでも選べるため知識要求は実質ゼロ",
+  "pool_group": "群GEN-3-1：基盤モデルの限界",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "学習時点以降の変更をモデルが知らないため",
+    "学習データの偏りが特定属性への不公平な出力として現れるため",
+    "学習データにほぼ現れない稀な事例で、頼れるパターンが乏しいため",
+    "根拠のない内容をもっともらしく生成する性質が強く出るため"
+   ],
+   "explanation": "正解は、稀な事例で頼れるパターンが乏しいためである。設問の条件は「年に数回しか発生しない」という頻度の低さと、「学習時点より前から存在した」という時期の指定であり、後者の条件によりカットオフは原因から外れる。学習機会の乏しい事例では、モデルは学習データから引けるパターンを持たず、誤答が起きやすい。バイアスは属性に対する不公平な出力の問題であり、頻度の低い手続きの誤答とは性質が異なる。もっともらしい誤生成は誤答の現れ方であり、稀な事例で誤りやすい理由そのものではない。",
+   "question": "問い合わせ対応モデルは定型的な質問には正確に答えるが、年に数回しか発生しない特殊な手続きの質問では誤答が続く。その手続き自体はモデルの学習時点よりずっと前から存在していた。この誤答の理由として最も適切なものはどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Procedure predates cutoff but is rare in training data, so few reliable patterns = edge case."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-1：基盤モデルの限界",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "学習時点より前から存在するが学習データにほぼ現れない稀な事例への弱さが理由である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "公開Webの検索によるグラウンディングでは、公開されていない社内規程を根拠にできない",
+    "source": "試験ガイド3.3／パス1951 コース2 モジュール3（世界データによるグラウンディング）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "自社データを検索してプロンプトに渡すRAGは、再学習なしに最新の社内文書を根拠化できる",
+    "source": "試験ガイド3.1・3.3／パス1951 コース2 モジュール3（RAG）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "追加学習で重みを変える方式は「再学習させず」の条件に反し、毎月の改定追随にも向かない",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（ファインチューニング）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "プロンプトの工夫はモデル内の知識の引き出し方を変えるだけであり、最新規程の内容自体は供給できない",
+    "source": "試験ガイド3.1／パス1951 コース2 モジュール3（プロンプトエンジニアリング）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-008",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答がグラウンディングの別形態、ファインチューニング、プロンプト工夫という実在の対処法であり、根拠データの所在と再学習の有無という条件でRAGを識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "モデル全体を毎回ゼロから再学習することであり、と説明される仕組みであることであり、と捉えられる一般的な説明であること",
+    "検索結果を使わずに温度だけを上げることであり、であるとされる見方であること",
+    "関連文書を検索してプロンプトに含め、その情報を根拠に生成すること",
+    "出力を音声に変換してから要約することであり、として扱われる運用上の概念であること"
+   ],
+   "explanation": "正解はRAGの基本動作で、質問に関連する文書を検索し、その内容をプロンプトに含めて根拠として生成させる仕組みである。再学習なしに最新・固有の情報を活用できる点が強みである。モデル全体の再学習はファインチューニング側の話、温度だけ上げる方法や音声変換は検索拡張とは無関係である。覚えるポイント：RAGは「検索して渡してから生成する」順序で覚える。",
+   "question": "RAG（検索拡張生成）の仕組みとして正しいものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答に定型句の埋め草が付き、正解だけが埋め草なしの自然な文であることから知識なしでも選べるため知識要求は実質ゼロ",
+  "pool_group": "群GEN-3-2：限界への対処法（グラウンディング／RAG／プロンプトエンジニアリング／ファインチューニング／HITL）",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "公開Webを検索し、その情報を根拠として回答を生成させる",
+    "社内文書から関連箇所を検索し、プロンプトに含めて生成させる",
+    "改定後の規程でモデルを追加学習し、重みに覚え込ませる",
+    "指示文を工夫し、モデルが既に持つ知識だけで回答させる"
+   ],
+   "explanation": "正解は、社内文書を検索してプロンプトに含めるRAGの仕組みである。条件は「再学習なし」「根拠は社内規程」「改定へ追随」の3点であり、検索で最新文書を取りに行く方式だけが全てを満たす。公開Webの検索では、公開されていない社内規程は根拠にできない。追加学習は重みを変えるファインチューニングであり、「再学習させず」の条件に反し、毎月の改定への追随にも向かない。指示文の工夫だけでは、モデルが持たない最新規程の内容は根拠にできない。",
+   "question": "社内規程は毎月改定される。モデルを再学習させずに、改定のたびに最新の社内規程を根拠として回答させたい。使うべき仕組みはどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Retrieve relevant passages from internal documents and include them in context = RAG over internal docs."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-2：限界への対処法（グラウンディング／RAG／プロンプトエンジニアリング／ファインチューニング／HITL）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "再学習せず最新規程を根拠にするには、社内文書を検索してプロンプトに含めるRAGを使う。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 2,
+    "flag": 0
+   }
+  },
+  "triage_rank": "A",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "ファインチューニングは重みを変える方式であり、毎週の更新への追随とモデル不変の条件の両方に反する",
+    "source": "試験ガイド3.1・3.3／パス1951 コース2 モジュール3（ファインチューニング）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "RAGはモデルを変えず、実行時に検索した最新情報を渡す方式であり、更新頻度とモデル不変の条件を満たす",
+    "source": "試験ガイド3.1・3.3／パス1951 コース3 モジュール2（RAG）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "フューショットの例示は形式や判断基準を伝える手段であり、最新の価格データ自体を供給しない",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（フューショット）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "温度などのサンプリング設定は出力のばらつきの制御であり、情報の鮮度を保つ働きはない",
+    "source": "試験ガイド3.3／パス1951 コース4 モジュール2（サンプリングパラメータ）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-012",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答がファインチューニング、フューショット、サンプリング設定という実在の手法であり、更新頻度とモデル不変という条件でRAGとの境界を識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "両者は完全に同じ手法の別名であることであり、として扱われる運用上の概念であることであり、に関する一般的な整理であること",
+    "RAGは重みを変更し、ファインチューニングは検索だけを行うことであり、と捉えられる一般的な説明であること",
+    "RAGは外部情報を検索して渡し、ファインチューニングはモデル自体を学習させること",
+    "どちらも実行時にインターネット接続が必須であることであり、として扱われる運用上の概念であること"
+   ],
+   "explanation": "正解は、RAGは外部情報を検索してモデルに渡す手法、ファインチューニングはモデル自体を学習させて重みを変える手法、という対比である。両者は別手法であり、役割が逆の説明も誤りである。またRAGは社内データベースなども対象にでき、実行時にインターネット接続が必須とは限らない。覚えるポイント：情報の鮮度はRAG、振る舞いの適応はファインチューニングが担う。",
+   "question": "RAGとファインチューニングの違いとして正しいものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答に定型句の埋め草が付き、正解だけが埋め草なしの自然な文であることから知識なしでも選べるため知識要求は実質ゼロ",
+  "pool_group": "群GEN-3-8：AIカスタマイズの段階（プロンプト設計／RAG／ファインチューニング）",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "価格表のデータで追加学習し、価格を重みに覚え込ませる",
+    "価格表を検索対象に登録し、質問ごとに最新情報を渡す",
+    "価格の入った例を複数示し、答え方の形式を覚えさせる",
+    "出力のランダムさを下げる設定にし、回答を安定させる"
+   ],
+   "explanation": "正解は、価格表を検索対象として質問ごとに最新情報を渡すRAGの方法である。条件は「毎週更新される情報」と「振る舞いは変えない」ことであり、モデルを変えずに実行時に情報を差し替える方式だけが合う。追加学習で重みに覚え込むファインチューニングは、更新のたびに再学習が要り、振る舞いを変えない条件にも反する。例示は答え方の形式を伝える手段であり、最新の価格データ自体は供給しない。ランダムさを下げる設定は出力の安定化であり、古い価格を新しい価格に置き換える働きはない。",
+   "question": "商品の価格表は毎週更新される。回答の文体は現行のままでよく、モデルの振る舞いを変える必要はない。この条件で、常に最新の価格を正確に答えさせる方法はどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Frequently updated facts should be retrieved per question rather than baked into weights."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [
+     "negation_only:1"
+    ],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "機械検出は否定語を検出したが、選択肢は全て群GEN-3-2／3-8の実在手法（追加学習・検索連携・例示・温度）であり近傍で構成されている",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-8：AIカスタマイズの段階（プロンプト設計／RAG／ファインチューニング）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "振る舞いを変えず最新価格を答えるには、価格表を検索対象にして質問ごとに最新情報を渡す。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 2,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "例を1つ示す方式はワンショットであり、「回答例なし」の条件に反する",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（ワンショット）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "例を複数示す方式はフューショットであり、「回答例なし」の条件に反する",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（フューショット）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "役割を与える方式はロールプロンプティングであり、「役割の設定なし」の条件に反する",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（ロールプロンプティング）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "例示数ゼロで指示だけで実行させる方式がゼロショットであり、全条件に一致する",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（ゼロショット）",
+    "verdict": "correct"
+   }
+  ],
+  "id": "gen-s3-015",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答がワンショット、フューショット、ロールという近傍のプロンプト手法であり、例示数と役割設定の有無という条件の組み合わせで識別する必要があるため",
+  "mode": "genai",
+  "original": {
+   "answer": 0,
+   "choices": [
+    "例を示さず、指示だけでタスクを実行させる手法",
+    "例を1つだけ示す手法であり、という位置付けの手法であること",
+    "例を複数示す手法であり、に関する基本的な考え方であること",
+    "モデルを再学習させる手法であり、に関する基本的な考え方であること"
+   ],
+   "explanation": "正解はゼロショットプロンプティングの定義で、例を一切示さず指示だけでタスクを実行させる手法である。モデルの既存能力に頼るため、単純で定型的なタスクに向く。例を1つ示せばワンショット、複数示せばフューショットとなり、モデルを再学習させるのはファインチューニングであってプロンプティングではない。覚えるポイント：例の数「0・1・複数」で3手法を区別する。",
+   "question": "ゼロショットプロンプティングとはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "定義の直接想起であり、加えて誤答に定型句の埋め草が付いて正解だけが自然な文になっているため知識要求はレベル1に留まる",
+  "pool_group": "群GEN-3-3：プロンプト手法（ゼロショット／ワンショット／フューショット）",
+  "rewritten": {
+   "answer": 3,
+   "choices": [
+    "入力と正解の組を1つだけ示してから実行させる手法",
+    "入力と正解の組を複数示してから実行させる手法",
+    "専門家などの役割を与え、その立場で実行させる手法",
+    "例も役割も示さず、指示だけで実行させる手法"
+   ],
+   "explanation": "正解は、例も役割も示さず指示だけで実行させるゼロショットである。条件は「回答例なし」「役割設定なし」「指示文だけ」であり、この3点を全て満たすのは例示数ゼロの手法だけである。例を1つ示す方式はワンショットであり、例なしの条件に反する。例を複数示す方式はフューショットであり、同じく条件に反する。役割を与える方式はロールプロンプティングであり、例は使わないものの役割設定なしの条件に反する。",
+   "question": "定型的な分類タスクを、回答例も役割の設定も用意せず、タスクの指示文だけでモデルに実行させたい。この進め方に当たる手法はどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 3,
+    "correct": true,
+    "solver_reason": "No examples and no role, instruction only = zero-shot."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-3：プロンプト手法（ゼロショット／ワンショット／フューショット）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 3,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "例も役割も示さず指示だけで実行させるのが該当する手法である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 3,
+    "flag": 0
+   }
+  },
+  "triage_rank": "A",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "ゼロショットは例を示さない方式であり、曖昧な境目を伝える材料を持たない",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（ゼロショット）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "ワンショットの例1つでは書式の見本にはなっても、判断の境目の位置までは伝わりにくい",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（ワンショット）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "フューショットは複数の例から判断基準と出力形式の両方を示せる方式であり、全条件に一致する",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（フューショット）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "ロールプロンプティングは役割と立場の指定であり、分類の境目や書式を例で示す働きはない",
+    "source": "試験ガイド3.2／パス1951 コース4 モジュール2（ロールプロンプティング）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-017",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答がゼロショット、ワンショット、ロールという近傍手法であり、境目の伝達には複数の例が要るという例示数の効果を知らないと選べないため",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "学習データを変更できることであり、という位置付けの手法であること",
+    "温度を自動で最適化できることであり、に関する一般的な整理であること",
+    "複数の例により出力形式や判断基準をモデルに示せること",
+    "モデルのカットオフを延長できることであり、に関する基本的な考え方であること"
+   ],
+   "explanation": "正解は、フューショットでは複数の例によって出力形式や判断基準をモデルに示せることである。例が複数あると、分類の境目や書式のパターンをモデルが読み取りやすくなる。プロンプト内の例示で学習データ自体は変更できず、温度の自動最適化やカットオフの延長も起きない。覚えるポイント：フューショットは「例で基準を教える」手法であり、モデルの中身は変えない。",
+   "question": "フューショットプロンプティングの利点はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答に定型句の埋め草が付き、正解だけが埋め草なしの自然な文であることから知識なしでも選べるため知識要求は実質ゼロ",
+  "pool_group": "群GEN-3-3：プロンプト手法（ゼロショット／ワンショット／フューショット）",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "分類名と指示だけを書き、例は示さずに実行させる",
+    "入力と正解の組を1つだけ示し、書式の見本にする",
+    "入力と正解の組を複数示し、境目と書式を読み取らせる",
+    "担当者という役割を与え、その立場で判断させる"
+   ],
+   "explanation": "正解は、入力と正解の組を複数示すフューショットである。条件は「境目の伝達」「書式の統一」「再学習なし」であり、複数の例は境目の位置と書式のパターンの両方を例から読み取らせるため、全条件に合う。例を示さないゼロショットでは、曖昧な境目を伝える材料がない。例が1つのワンショットでは書式の見本にはなっても、境目がどちら側にあるかまでは伝わりにくい。役割の設定は立場の指定であり、分類の境目も書式も例としては示さない。",
+   "question": "問い合わせの振り分け分類で、判断の境目が曖昧な事例が多く、出力の書式もそろえたい。モデルの再学習は行わない条件で、境目と書式の両方をモデルに伝える方法はどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Multiple input/answer pairs convey both decision boundary and format = few-shot."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-3：プロンプト手法（ゼロショット／ワンショット／フューショット）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "複数の入力と正解の組を示せば、境目の事例と書式の両方を読み取らせられる。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 1,
+    "flag": 1
+   }
+  },
+  "triage_rank": "A",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "文面だけを変え、評価用入力で変更前後を測る進め方は、対象の限定と客観的な確認という2条件の両方に合う。",
+    "source": "GenAI ガイド3.2・3.3／パス1951 コース4 モジュール2",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 1,
+    "reason": "ファインチューニングはモデル自体を変える手法であり、文面だけを変更対象とする条件に反する。",
+    "source": "GenAI ガイド3.1・3.3／パス1951 コース2 モジュール3（群GEN-3-8）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "フューショットは文面の工夫ではあるが、変更の効果を測定する仕組みを持たず、客観的に確かめる条件を満たさない。",
+    "source": "GenAI ガイド3.2／パス1951 コース4 モジュール2（群GEN-3-3）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "温度はサンプリングのランダムさを制御する値であり、品質改善の効果測定とは役割が異なる。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-022",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "文面だけを変更対象とする条件と、効果を測定する条件の2点を、ファインチューニング・フューショット・温度という同群の近傍手法と識別して初めて決まるため。",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "一度で完璧になるまで公開しないことであり、に関する一般的な整理であること",
+    "感覚だけで毎回大きく書き換えることであり、と説明される仕組みであること",
+    "評価用の入力で比較し、変更の影響を測定しながら反復すること",
+    "成功例だけを見て失敗例を捨てることであり、として扱われる運用上の概念であること"
+   ],
+   "explanation": "正解は、評価用の入力で変更前後を比較し、影響を測定しながら小さく反復する進め方である。測定に基づく改善は再現性があり、どの変更が効いたかを切り分けられる。感覚だけで毎回大きく書き換えると原因が追えず、成功例だけ見て失敗例を捨てると改善材料を失う。覚えるポイント：プロンプト改善も「測って直す」実験の繰り返しとして扱う。",
+   "question": "プロンプトの改善を進める進め方として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答3件が定型句の埋め草と非常識な進め方で占められ、測定しながら直すという常識だけで正解が残るため、知識要求は実質ゼロである。",
+  "pool_group": "群GEN-3-8（AIカスタマイズの段階）",
+  "rewritten": {
+   "answer": 0,
+   "choices": [
+    "評価用の入力セットで変更前後の出力を比較し、結果を測定しながら少しずつ反復する",
+    "モデルを自社データで再学習させ、応答の傾向そのものを変える",
+    "入力例と期待する出力例を複数並べ、望む形式を例示で示す",
+    "温度を低く固定し、出力のばらつきを抑えて安定させる"
+   ],
+   "explanation": "正解は、評価用入力での比較と測定を伴う反復である。対象をプロンプトの文面だけに限る条件では、モデルを再学習させるファインチューニングは変更対象の外にある。例示の追加は文面の変更ではあるが、効果を測る仕組みを持たないため、変更が効いたかを客観的に確かめる条件を満たさない。温度の固定は出力のばらつきを抑えるだけで、品質の改善幅を測る手段にはならない。",
+   "question": "チャットボットの応答品質を改善したい。変更の対象はプロンプトの文面だけとし、モデルも学習データも変えない。変更が効いたかどうかを感覚ではなく客観的に確かめながら進める方法はどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 0,
+    "correct": true,
+    "solver_reason": "Only prompt text changes; objectively compare before/after on an evaluation set and iterate."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-8（AIカスタマイズの段階）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 0,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "プロンプトだけを変え、評価用入力セットで前後を測定しながら反復するのが客観的な改善方法である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 2,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "温度は出力のランダムさを制御する値であり、表現を止める強さとは無関係である。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "Top-Pは候補トークンの累積確率の範囲を制御する値であり、有害表現の抑止は担わない。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "安全設定は有害コンテンツの分類ごとにブロック閾値を決める設定であり、文脈で必要な表現まで一律に止めない調整が可能になる。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "最大トークン数は出力の長さの上限を決める値であり、止める表現の種類や強さは決めない。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-042",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て同じサンプリングパラメータ群の実在の設定であり、各パラメータが何を制御するかという境界知識がないと識別できないため。",
+  "mode": "genai",
+  "original": {
+   "answer": 3,
+   "choices": [
+    "無効化して自由に生成させること",
+    "精度を上げるための設定であること",
+    "出力長を決める設定であること",
+    "用途のリスクに応じて有害コンテンツのブロック閾値を設定すること"
+   ],
+   "explanation": "正解は安全設定の考え方で、用途のリスクに応じて有害コンテンツのブロック閾値をカテゴリごとに設定することである。正当な利用まで過度に止めないよう、バランスを取って調整する。全て無効化して自由に生成させるのは危険であり、精度を上げる設定でも、出力長を決める設定でもない。覚えるポイント：安全設定は「リスクに応じた閾値管理」であり、オン・オフの単純な話ではない。",
+   "question": "安全設定（safety settings）を調整する際の考え方はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が無効化・精度・出力長という別カテゴリの話で占められ、安全設定の語義を知らなくても常識で消去できるため。",
+  "pool_group": "群GEN-3-6（サンプリングパラメータ）",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "温度：出力のランダムさの度合いを制御する値",
+    "Top-P：候補トークンを絞る累積確率の範囲を制御する値",
+    "安全設定：有害コンテンツの分類ごとに止める閾値を決める設定",
+    "最大トークン数：生成する出力の長さの上限を決める値"
+   ],
+   "explanation": "正解は安全設定である。安全設定は有害コンテンツの分類ごとに止める閾値を決める仕組みであり、種類ごとに強さを変える条件に合う。温度はランダムさ、Top-Pは候補の絞り込み幅、最大トークン数は出力の長さを制御するものであり、いずれも表現を止める強さの調整とは役割が異なる。",
+   "question": "子どもも利用する公開サービスに生成AIを組み込む。不適切な表現の出力は抑えたいが、教育や医療の文脈で必要な表現まで一律に止めたくはない。表現の種類ごとに止める強さを調整する対象はどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Per-category blocking thresholds for harmful content are the safety settings choice."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [
+     "negation_only:1"
+    ],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "機械検出は否定語を検出したが、選択肢は全て群GEN-3-6の実在パラメータ（温度／Top-P／安全設定／最大トークン数）であり近傍で構成されている",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-6（サンプリングパラメータ）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "表現の分類ごとに止める強さを調整するのは安全設定の閾値である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 2,
+    "flag": 0
+   }
+  },
+  "triage_rank": "A",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "トークンは単語単位の数え方ではなく、上限は出力側だけで決まるわけでもない。",
+    "source": "GenAI ガイド1.1・3.3／パス1951 コース3 モジュール1（群GEN-1-5）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "トークンは文字と1対1に対応せず、上限の判定には出力側も含まれる。",
+    "source": "GenAI ガイド1.1・3.3／パス1951 コース3 モジュール1（群GEN-1-5）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "トークンは課金だけでなく文脈ウィンドウの上限管理にも使われる単位であり、文字数で別管理されるわけではない。",
+    "source": "GenAI ガイド1.1・3.3／パス1951 コース3 モジュール1（群GEN-1-5）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "トークン化の単位は文字数と一致するとは限らず、入力と出力の合計が文脈ウィンドウの上限に収まる必要があるため、想定より早く上限へ達する現象を説明できる。",
+    "source": "GenAI ガイド1.1・3.3／パス1951 コース3 モジュール1（群GEN-1-5）",
+    "verdict": "correct"
+   }
+  ],
+  "id": "gen-s3-043",
+  "impossible": false,
+  "level": 3,
+  "level_reason": "単位が文字数と一致しない点と、入出力の合計が上限を消費する点という2つの要素を同時に満たす選択肢だけが残り、混同しやすい定義の精密な識別が要るため。",
+  "mode": "genai",
+  "original": {
+   "answer": 0,
+   "choices": [
+    "入力と出力の合計トークンが文脈ウィンドウの上限に影響すること",
+    "トークンは文字数と完全に一致することであり、と説明される仕組みであること",
+    "日本語はトークンに変換されないことであり、と説明される仕組みであること",
+    "トークン数は料金や制限と無関係であることであり、として扱われる運用上の概念であること"
+   ],
+   "explanation": "正解は、入力と出力の合計トークンが文脈ウィンドウの上限に影響することである。長い文書や会話履歴はトークンを消費するため、上限管理が必要になる。トークンは文字単位とは限らず文字数と完全には一致せず、日本語もトークンに変換され、トークン数は料金や制限にも関係する。覚えるポイント：「入力＋出力の合計」で上限とコストを考えるのが基本である。",
+   "question": "トークン数に関する説明として正しいものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答3件が定型句付きの明らかな誤りで占められ、トークンの知識がなくても文面の自然さだけで正解が選べるため。",
+  "pool_group": "群GEN-3-6（サンプリングパラメータ）",
+  "rewritten": {
+   "answer": 3,
+   "choices": [
+    "トークンは単語を単位として数えられ、上限は出力側の単語数だけで決まる",
+    "トークンは文字と1対1に対応し、上限は入力の文字数だけで決まる",
+    "トークンは課金の計算にだけ使う単位で、上限は文字数で別に管理される",
+    "トークンは文字数と一致するとは限らない単位で、入力と出力の合計が文脈ウィンドウの上限を消費する"
+   ],
+   "explanation": "正解は、トークンが文字数と一致するとは限らない単位であり、入出力の合計が文脈ウィンドウを消費するという説明である。日本語は文字単位で均等に数えられるわけではなく、長文も会話履歴も入力トークンとして上限を消費する。単語単位で出力だけが決めるという説明、文字との1対1対応という説明、課金専用の単位という説明は、いずれもこの仕組みと食い違う。",
+   "question": "日本語の長文と会話履歴をまとめて入力したところ、文字数から見積もった想定より早く上限に達し、応答が生成できなくなった。この現象の説明として正しいものはどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 3,
+    "correct": true,
+    "solver_reason": "Tokens do not map 1:1 to characters, and input plus output consume the context window limit."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-6（サンプリングパラメータ）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 3,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "トークンは文字数と一致しない単位で、入力と出力の合計が文脈ウィンドウの上限を消費する。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 3,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "温度はランダムさの制御であり、長さの上限への到達という原因には作用しない。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "最大出力トークン数は生成できる長さの上限を決める値であり、上限到達が原因という条件に直接合う。要約や分割の促しも1回分の出力を上限内に収める対処になる。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "Top-Pは候補トークンの絞り込み幅の制御であり、生成できる長さは変わらない。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "安全設定は有害コンテンツのブロック閾値であり、途中で止まった原因が長さ上限である以上、緩めても長さは伸びない。",
+    "source": "GenAI ガイド3.3／パス1951 コース4 モジュール2（群GEN-3-6）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s3-044",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て同じサンプリングパラメータ群の実在の設定であり、長さを制御するパラメータはどれかという境界知識で初めて決まるため。",
+  "mode": "genai",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "温度を最大にすることであり、と説明される仕組みであることであり、として扱われる運用上の概念であること",
+    "最大出力トークン数を増やすか、要約や分割を促すこと",
+    "安全設定を切ることであり、と説明される仕組みであること",
+    "ロール指定を追加することであり、という位置付けの手法であること"
+   ],
+   "explanation": "正解は、出力が途中で切れる場合の対処は最大出力トークン数を増やすか、要約や分割を促すことである。切断の多くは長さ上限に達したことが原因なので、設定とプロンプトの両面から対処する。温度を最大にしても長さは伸びず、安全設定を全て切ることやロール指定の追加も切断の解決にはならない。覚えるポイント：切れたらまず「長さ上限」を疑う。",
+   "question": "出力が途中で切れる場合の対処として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が定型句の埋め草で占められ、長さの問題には長さの設定という対応の連想だけで解けるため。",
+  "pool_group": "群GEN-3-6（サンプリングパラメータ）",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "温度を下げて、出力のランダムさを抑える",
+    "最大出力トークン数を増やし、収まりきらない場合は要約や分割を促す",
+    "Top-Pを狭めて、候補トークンの範囲を絞る",
+    "安全設定の閾値を緩めて、止められる出力を減らす"
+   ],
+   "explanation": "正解は最大出力トークン数の増加であり、必要に応じて要約や分割で1回分の出力を収める工夫を組み合わせる。原因が長さの上限への到達と分かっている条件では、ランダムさを制御する温度やTop-P、表現のブロックを制御する安全設定を変えても、生成できる長さは伸びない。",
+   "question": "生成された文章が文の途中で止まってしまった。応答の内容やばらつきには問題がなく、生成が長さの上限に達したことが原因と分かった。対処として適切なものはどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Output stopped at length limit, so increase max output tokens and prompt summarization/splitting if needed."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [
+     "negation_only:1"
+    ],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "機械検出は否定語を検出したが、選択肢は全て群GEN-3-6の実在パラメータであり近傍で構成されている",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-3-6（サンプリングパラメータ）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "長さの上限が原因なら最大出力トークン数を増やし、収まらない場合は要約や分割を促す。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 0,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "既存記録の要約は「要約」の類型であり、新しい広告文案のたたき台を複数そろえる条件には合わない。",
+    "source": "GenAI ガイド1.1／パス1951 コース1 モジュール1（群GEN-1-7）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "集計から傾向を読み取る使い方は「発見」の類型であり、文案そのものを生成する作業ではない。",
+    "source": "GenAI ガイド1.1／パス1951 コース1 モジュール1（群GEN-1-7）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "顧客層ごとに訴求点を変えた文案を複数生成する使い方は「作成」の類型であり、下書きを短時間で複数そろえる条件に合う。",
+    "source": "GenAI ガイド1.1／パス1951 コース1 モジュール1（群GEN-1-7）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "日時に合わせた自動送信は「自動化」の類型であり、下書き作成の効率化とは工程が異なる。",
+    "source": "GenAI ガイド1.1／パス1951 コース1 モジュール1（群GEN-1-7）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "gen-s1-049",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が全て倫理的に成立する使い方であり、作成・要約・発見・自動化というユースケース類型の識別知識がないと条件に合う使い方を選べないため。",
+  "mode": "genai",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "顧客の個人情報を無断で収集し販売する活用",
+    "競合製品の虚偽の評価文を大量に生成する活用",
+    "顧客層に合わせた文案のバリエーション作成",
+    "広告審査を回避するための文面改変への活用"
+   ],
+   "explanation": "マーケティングでは、顧客層に合わせた文案のバリエーション作成や下書き生成が、適切で代表的な生成AI活用だ。効率よく多様な案を出せる。個人情報の無断収集・販売、競合への虚偽の評価文の生成、広告審査の回避は、いずれも法令・倫理・ポリシーに反する不適切な活用だ。なお生成した文案も、正確性と表現の確認は別途必要だ。覚えるポイント：活用の可否は、効率化でも不正目的でないかで判断する。",
+   "question": "マーケティングでの生成AI活用として適切な例はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答3件が全て非倫理的な行為であり、生成AIの知識がなくても善悪の常識だけで正解が残るため。",
+  "pool_group": "群GEN-1-7（生成AIのユースケース類型）",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "過去の問い合わせ記録を短くまとめ、よくある質問の下書きを作る使い方",
+    "購買履歴の集計から売れ筋の傾向を読み取り、販促の判断材料を得る使い方",
+    "顧客層ごとに訴求点を変えた広告文案のバリエーションを生成する使い方",
+    "決まった日時に合わせて投稿文を自動で送信し続ける使い方"
+   ],
+   "explanation": "正解は文案バリエーションの生成であり、ユースケース類型では「作成」に当たる。問い合わせ記録の要約は既存文の圧縮であり、新規の文案作りにはならない。購買履歴からの傾向の読み取りは「発見」であり、文案そのものは生まない。投稿の自動送信は「自動化」であり、下書き作成の場面とは工程が異なる。いずれの誤答も倫理面では問題のない使い方であり、問いの条件との適合だけで優劣が決まる。",
+   "question": "新商品の発売に向け、マーケティング担当者が広告文の下書きを作る場面である。既存の商品情報とブランドのガイドラインの範囲で、顧客層ごとに訴求点を変えた文案のたたき台を、短時間で複数そろえたい。生成AIの使い方として当てはまるものはどれか。"
+  },
+  "section": "S1",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Generating multiple ad copy variations per customer segment matches the described use."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群GEN-1-7（生成AIのユースケース類型）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "顧客層ごとに訴求点を変えた広告文案のバリエーション生成が求める使い方である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 1,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "フリーウェアは実行形式の無償利用の形態であり、ソースコードの検証や改変はできない。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "閲覧のみが認められる公開形態は検証までは可能でも、改変が制限されるため条件の後半を満たさない。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "オープンソースはコードが公開され、ライセンス条件の下で利用・改変・再配布が認められる形態であり、検証と改変の両条件に合う。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "商用ソフトウェアは購入者への実行形式の利用許諾が中心であり、コードの検証や改変は認められない。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s1-005",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答がフリーウェア・閲覧のみの公開形態・商用という実在の提供形態であり、改変の可否という軸で各形態の境界を識別する知識が要るため。",
+  "mode": "cdl",
+  "original": {
+   "answer": [
+    1,
+    2
+   ],
+   "choices": [
+    "ソースコードは開発企業だけが閲覧でき、外部には公開されない",
+    "利用者は検証や改変を通じてコミュニティの改善に参加できる",
+    "ソースコードが公開され、利用や改変がライセンスに基づき許可される",
+    "有償ライセンスを購入しなければ利用することができない"
+   ],
+   "explanation": "正解は2つだ。1つ目は、利用者が検証や改変を通じてコミュニティの改善に参加できること。2つ目は、ソースコードが公開され、利用や改変がライセンスに基づき許可されることだ。この公開性と参加可能性がオープンソースの核だ。他の選択肢は、コードが非公開であること、必ず有償ライセンスが必要であることであり、定義と正反対だ。覚えるポイント：オープンソース＝コード公開＋ライセンスに基づく利用・改変＋コミュニティ改善だ。",
+   "question": "オープンソースソフトウェアの特徴として正しいものを選べ。（2つ選択）"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答2件が定義の正反対そのものであり、公開か非公開かという表層の対立だけで解けるため。なお書き換えでは出力形式に合わせ単一選択へ変換した。",
+  "pool_group": "同群なし（CDL S1・ソフトウェアの提供形態、ガイド1.2の範囲）",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "提供元が実行形式のプログラムだけを無償で配布するフリーウェア",
+    "ソースコードを閲覧でき、改変と再配布にはライセンス上の制限がかかるソフトウェア",
+    "ソースコードが公開され、ライセンス条件の下で利用・改変・再配布が認められるオープンソースソフトウェア",
+    "有償ライセンスの購入者だけに実行形式の利用が認められる商用ソフトウェア"
+   ],
+   "explanation": "正解はオープンソースソフトウェアである。コードの公開に加え、ライセンス条件の下で改変まで認められる点が、検証と改変を求める条件に合う。フリーウェアは実行形式の無償利用にとどまり、コードは手元に来ない。閲覧だけが認められる公開形態では改変ができない。商用ソフトウェアは購入者への実行形式の利用許諾が中心であり、コードの検証や改変は前提にならない。",
+   "question": "業務システムに組み込むソフトウェアについて、ソースコードを自社で検証し、必要に応じて改変も行いたい。この使い方が認められるソフトウェアの形態はどれか。"
+  },
+  "section": "S1",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Public source with use/modify/redistribute under license is open source software."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "同群なし（CDL S1・ソフトウェアの提供形態、ガイド1.2の範囲）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "ソースコードの閲覧・改変・再配布がライセンス条件の下で認められるのはオープンソースソフトウェアである。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 3,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "オートスケーリングは負荷に応じた台数の増減であり、障害台からの切り替えによる継続は担わない。",
+    "source": "CDL ガイド4.1（群CDL-4-4）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "バックアップは復旧のための複製保存であり、障害の最中にサービスを継続する設計ではない。",
+    "source": "CDL ガイド1.2・4.1／パス9 コース1 モジュール2",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "複数台への分担と正常な台への切り替えは冗長化の中心であり、1台の障害でも販売を止めないという条件に合う。",
+    "source": "CDL ガイド1.2・4.1／パス9 コース1 モジュール2",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "1台への集約は単一障害点を残し、その台の障害で全体が止まるため継続の条件に反する。",
+    "source": "CDL ガイド1.2・4.1／パス9 コース1 モジュール2",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s1-014",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答がオートスケーリングとバックアップという可用性に近接する実在の仕組みであり、障害の最中に継続するかという軸で識別する知識が要るため。",
+  "mode": "cdl",
+  "original": {
+   "answer": 3,
+   "choices": [
+    "利用者が手動で毎日バックアップを取得する運用",
+    "障害が起きたら復旧まで長期間サービスを止める設計",
+    "単一のサーバーだけで冗長化せずに運用する設計",
+    "障害時にもサービスを継続できるよう冗長化された設計"
+   ],
+   "explanation": "正解は、障害時にもサービスを継続できるよう冗長化された設計だ。高可用性は、複数配置や切り替えにより一部障害の影響を避け、停止時間を短くする性質だ。他の選択肢は、毎日の手動バックアップ運用、復旧まで長期間止める設計、単一サーバーで冗長化しない設計であり、可用性を高める考え方ではない。覚えるポイント：高可用性＝冗長化と切り替えで止めない設計だ。",
+   "question": "クラウドの高可用性（high availability）に関する説明として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が可用性と正反対の運用や設計で占められ、止めない設計が良いという常識だけで解けるため。",
+  "pool_group": "群CDL-4-4（可用性と拡張の仕組み）",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "負荷の増減に合わせてサーバーの台数を自動で増減させる設計",
+    "障害に備え、データの複製を定期的に別の場所へ保存しておく設計",
+    "複数台で処理を分担し、障害が起きた台から正常な台へ切り替える設計",
+    "処理を1台の高性能なサーバーへ集約し、故障の機会を減らす設計"
+   ],
+   "explanation": "正解は、複数台での分担と障害時の切り替えを備えた冗長化の設計である。台数の自動増減は負荷への追随であり、障害の最中に処理を継続する仕組みそのものではない。データ複製の保存は障害後の復旧の材料であり、障害の最中に販売を続ける仕組みにはならない。1台への集約は、その1台が止まれば全体が止まる単一障害点を残す。",
+   "question": "オンライン販売のサイトで、稼働中のサーバーの1台に障害が起きても、利用者への販売を止めずに処理を継続したい。この要件を満たす設計はどれか。"
+  },
+  "section": "S1",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Multiple servers sharing load with failover to healthy servers keeps service running on failure."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群CDL-4-4（可用性と拡張の仕組み）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "複数台で分担し障害の起きた台から正常な台へ切り替える設計が販売継続を満たす。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 3,
+    "flag": 0
+   }
+  },
+  "triage_rank": "A",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "ゾーンはリージョンの内側の配置単位であり、複数の配置単位を含む側ではない。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2（群CDL-1-3）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "エッジロケーションはコンテンツ配信の拠点であり、都市圏に対応する配置エリアの単位ではない。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2（群CDL-1-3）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "リージョンは地理的なエリアの単位であり、複数のゾーンを含む構造が都市圏対応と包含関係の両条件に合う。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2（群CDL-1-3）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "リージョンは複数のゾーンを含む単位であり、単一のデータセンターだけで構成される最小単位ではない。",
+    "source": "CDL ガイド1.2／パス9 コース1 モジュール2（群CDL-1-3）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s1-033",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答がゾーンとエッジロケーションという同群の地理単位であり、包含関係と役割の境界を知らないと識別できないため。",
+  "mode": "cdl",
+  "original": {
+   "answer": 0,
+   "choices": [
+    "リソースを配置する地理的なエリアの単位で、複数のゾーンを含む",
+    "単一のサーバーラックだけを指す物理的な単位（ラック内の物理サーバー1台の単位）",
+    "利用者の国籍を管理するためのアカウント属性",
+    "請求通貨を決めるためだけに使われる設定項目"
+   ],
+   "explanation": "正解は、リソースを配置する地理的なエリアの単位で、複数のゾーンを含むことだ。利用者に近いリージョンを選ぶと遅延を抑えやすく、データ配置の要件にも対応できる。他の選択肢は、単一のサーバーラックだけを指す単位、利用者の国籍を管理する属性、請求通貨を決めるだけの設定であり、地理的配置単位の説明ではない。覚えるポイント：リージョン＝地理的エリア、中に複数ゾーンだ。",
+   "question": "Google Cloud のリージョン（region）の説明として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答に国籍属性や請求通貨という無関係な項目が並び、地理の単位という語感だけで正解が残るため。",
+  "pool_group": "群CDL-1-3（配置の地理単位）",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "ゾーン：1つのリージョンの中に置かれる、独立した配置単位",
+    "エッジロケーション：利用者の近くに置かれ、コンテンツ配信に使われる拠点",
+    "リージョン：複数のゾーンを含む、地理的なエリアの単位",
+    "リージョン：単一のデータセンターだけで構成される、最小の配置単位"
+   ],
+   "explanation": "正解はリージョンである。リージョンは地理的なエリアの単位であり、内部に複数のゾーンを含む。ゾーンはリージョンの中の独立した配置単位であり、都市圏に対応するエリアそのものではない。エッジロケーションは利用者に近い配信拠点であり、リソース配置の地理単位とは役割が異なる。リージョンが単一のデータセンターだけで構成されるという説明も、複数ゾーンを含む構造と食い違う。",
+   "question": "Google Cloud でリソースを配置する地理的な単位のうち、東京や大阪のような都市圏に対応し、内部に複数の独立した配置単位を含むものはどれか。"
+  },
+  "section": "S1",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Geographic area unit containing multiple independent placement units is the region choice."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群CDL-1-3（配置の地理単位）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "都市圏に対応し複数のゾーンを含む地理的単位はリージョンである。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 2,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "指標定義の一元管理はBI・分析段階の取り組みであり、収集したデータの出どころの記録とは別工程の話である。",
+    "source": "CDL ガイド2.3／パス9 コース2 モジュール3（群CDL-2-8）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "出典と取得方法の記録は収集段階でしか作れない情報であり、欠落が信頼性を説明できない事態の直接の原因に当たる。",
+    "source": "CDL ガイド2.1・3.1／パス9 コース2 モジュール1（群CDL-3-5）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "形式を問わない蓄積はデータレイク的な保管方法であり、出典の記録の有無とは別の論点である。",
+    "source": "CDL ガイド2.1／パス9 コース2 モジュール1（群CDL-2-1）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "クレンジングは収集後の準備工程であり、重複や欠損の整形はできても、欠けた出典情報は作れない。",
+    "source": "CDL ガイド2.1・3.1／パス9 コース2 モジュール1（群CDL-3-5）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s2-048",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が指標管理・蓄積方式・クレンジングという後工程や別工程の実在の取り組みであり、問題の発生段階が収集段階である点を見極める知識が要るため。",
+  "mode": "cdl",
+  "original": {
+   "answer": 0,
+   "choices": [
+    "目的や品質基準を定め、必要なデータを適切な方法で集めること",
+    "とにかく量を優先し、形式は問わず集めること",
+    "収集元を記録せず、出典を不明のままにすること（出典を残さないこと）",
+    "重複や欠損があっても確認せず次工程へ渡すこと"
+   ],
+   "explanation": "データの収集段階で大切なのは、活用目的や品質基準を定め、必要なデータを適切な方法で集めることだ。出典を記録し、重複や欠損を確認することで後の工程の信頼性につながる。量だけを優先すること、出典を不明のままにすること、品質を確認せず次工程へ渡すことはいずれも不適切だ。覚えるポイント：目的・出典・品質を押さえて集めるのが収集段階の基本だ。",
+   "question": "データの収集段階で注意すべき点として最も適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が量の優先・出典の放置・未確認の受け渡しという怠慢の列挙であり、丁寧な方を選ぶ常識だけで解けるため。",
+  "pool_group": "群CDL-3-5（データ品質の6次元）",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "分析の指標定義を一元管理し、部門間で同じ物差しを使う取り組み",
+    "収集の時点で出典と取得方法を記録し、定めた品質基準に沿って確認する取り組み",
+    "形式を問わずデータをそのまま蓄積し、分析のたびに変換する取り組み",
+    "収集後に重複や欠損を取り除くクレンジングを自動化する取り組み"
+   ],
+   "explanation": "正解は、収集時点での出典と取得方法の記録、および品質基準に沿った確認である。信頼性を説明できない原因は、データの出どころをたどる記録が収集段階にない点にある。指標定義の一元管理は分析段階の物差しの統一であり、出どころの記録にはならない。形式を問わない蓄積は保管方法の話であり、出典の欠落を補わない。クレンジングは収集後の整形であり、欠けた出典情報を後から作ることはできない。",
+   "question": "収集したデータについて、どこから得たものか分からず、分析結果の信頼性を社内で説明できない事態になった。データの収集段階で欠けていた取り組みはどれか。"
+  },
+  "section": "S2",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Unknown provenance points to missing recording of source and acquisition method plus quality checks at collection."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群CDL-3-5（データ品質の6次元）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "出典が分からない事態は、収集時点で出典と取得方法を記録し品質基準で確認する取り組みの欠如による。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 1,
+    "overlap_max_distractor": 1,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "事前学習済みAPIは自社データ整備を回避する利用形態であり、散在した自社データの統合という課題には答えない。",
+    "source": "CDL ガイド3.2／パス9 コース3 モジュール2（群CDL-3-3）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "構造化・非構造化データの統合と活用しやすい形での管理は、部門ごとの散在と個別収集という条件に直接対応する価値である。",
+    "source": "CDL ガイド2.1・3.2／パス9 コース2 モジュール1、コース3 モジュール2（群CDL-2-1）",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "再学習はモデル側の改良であり、データが部門ごとに散在する状態そのものは変わらない。",
+    "source": "CDL ガイド3.2／パス9 コース3 モジュール2（群CDL-3-3）",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "分析専用基盤への集約は構造化データのSQL集計が中心であり、文書などの非構造化データを含む統合の条件に合わない。",
+    "source": "CDL ガイド2.1／パス9 コース2 モジュール1（群CDL-2-1）",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s3-014",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "誤答が事前学習済みAPI・再学習・分析専用基盤という実在のAI活用の形であり、課題がデータの所在側にある点を見極める知識が要るため。",
+  "mode": "cdl",
+  "original": {
+   "answer": 3,
+   "choices": [
+    "データを保存せずにAIモデルだけを運用できる点",
+    "分析担当者を置かずに経営判断まで自動で完了できる点",
+    "他社クラウド上のデータを無断で取得して利用できる点",
+    "散在するデータをAIが活用しやすい形で統合し管理できる点"
+   ],
+   "explanation": "AI-ready data cloudの価値は、散在する構造化・非構造化データをAIが活用しやすい形で統合し、安全に管理できる点にある。モデルの性能は土台のデータ基盤に大きく依存するため、この整備が重要だ。データを保存しない運用や経営判断の自動完了はうたわれず、他社データを無断で取得することもない。覚えるポイント：AI活用の前提は「使える形に統合されたデータ基盤」だ。",
+   "question": "Google Cloud の「AI-ready data cloud」がビジネスにもたらす価値はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が保存しない運用・判断の自動完了・他社データの無断取得という誇張と不正で占められ、地道な統合だけが残る形で常識解法が成立するため。",
+  "pool_group": "群CDL-2-1（データ基盤の器）",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "学習済みのAPIを呼び出す形に切り替え、自社データを一切使わずにAIを活用できる点",
+    "散在する構造化・非構造化データを統合し、AIが活用しやすい形で管理できる点",
+    "自社データで基盤モデルを再学習させ、モデル自体の精度を引き上げられる点",
+    "データを分析専用の基盤へ集約し、SQLによる集計だけに用途を絞れる点"
+   ],
+   "explanation": "正解は、データの統合と、AIが活用しやすい形での管理である。課題が部門ごとの散在と個別収集にある以上、土台のデータをそろえる点が価値になる。学習済みAPIの利用は自社データを使わない割り切りであり、散在の解消にはならない。再学習はモデル側の改良であり、データの所在は変わらない。SQL集計だけへの用途の限定は、文書などの非構造化データを含む統合の条件に合わない。",
+   "question": "社内の構造化データと文書などの非構造化データが部門ごとに散在し、AIを活用するたびに担当者が個別にデータを集めている。この状態を解消するデータ基盤の価値はどれか。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Value is integrating scattered structured and unstructured data into an AI-usable managed form."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群CDL-2-1（データ基盤の器）",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "散在する構造化・非構造化データを統合しAIが活用しやすい形で管理できる点が基盤の価値である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 6,
+    "overlap_max_distractor": 3,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "稼働を止められない条件の下で、機能単位の切り出しと段階連携が移行の橋渡しになるため",
+    "source": "CDL 試験ガイド 4.3／Skills パス9 コース4 モジュール3",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 1,
+    "reason": "外部パートナーへの提供と収益化は、API を製品として管理・公開する形態に当たるため",
+    "source": "CDL 試験ガイド 4.3（API as a product、Apigee）／Skills パス9 コース4 モジュール3",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "そのまま移す移行形態の説明であり、API 層による段階連携という条件を満たさないため",
+    "source": "CDL 試験ガイド 4.1（移行戦略）／Skills パス9 コース4 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "コンテナ基盤への移行はコンピュート形態の話であり、API の公開・管理とは役割が異なるため",
+    "source": "CDL 試験ガイド 4.2／Skills パス9 コース4 モジュール2",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s4-050",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "停止不可と外部収益化という2条件を、移行形態やコンピュート形態といった近傍概念と切り分ける識別が要るため",
+  "mode": "cdl",
+  "original": {
+   "answer": [
+    0,
+    1
+   ],
+   "choices": [
+    "レガシーシステムの機能を API で切り出し、段階的に新しいサービスと連携させる",
+    "モダナイズした基盤の上に API を公開し、新しいビジネス機会を創出する",
+    "API 化する場合はレガシーシステムを一度全停止しなければならない",
+    "モダナイゼーションと API 戦略は互いに無関係に進めるべきである"
+   ],
+   "explanation": "正解は、レガシー機能をAPIで切り出して段階的に新サービスと連携させる点と、モダナイズした基盤の上にAPIを公開して新しいビジネス機会を創出する点だ。両者は組み合わせてこそ効果を発揮する。API化に全停止が必須ということはなく、無関係に進めるべきでもない。覚えるポイント：APIは段階的移行の橋渡しであり、新規事業の入口。",
+   "question": "モダナイゼーションと API 活用を組み合わせた戦略として適切なものを選べ。（2つ選択）"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答2件が全停止や無関係といった否定型の極論であり、学習知識なしでも常識で排除できるため",
+  "pool_group": "群CDL-4-6",
+  "rewritten": {
+   "answer": [
+    0,
+    1
+   ],
+   "choices": [
+    "レガシー機能を API で切り出し、新サービスへ段階的に連携先を移していく進め方",
+    "Apigee で API を管理し、外部パートナー向けの製品として公開する進め方",
+    "レガシーをそのまま VM へ移し、API 層を設けずデータベース直接連携でつなぐ進め方",
+    "アプリをコンテナ化して GKE へ移すこと自体を API 公開とみなす進め方"
+   ],
+   "explanation": "正解は0と1の組み合わせである。0は稼働停止が許されない条件に対し、機能を API で切り出して段階的に移す橋渡しとなり、条件に合う。1は外部提供と収益化の条件に対し、管理基盤の上で API を製品として公開する形となり、条件に合う。2は移行形態の話であり、API 層を欠くため段階連携の条件を満たさない。3はコンピュート形態の変更であり、API の公開や管理とは別物であるため収益化の条件を満たさない。",
+   "question": "基幹のレガシーシステムは稼働を止められない。在庫機能を残したまま新サービスとつなぎ、将来は外部パートナーにも機能を提供して収益化したい。この条件に合う API 戦略の組み合わせを2つ選ぶ問題である。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": [
+     0,
+     1
+    ],
+    "correct": true,
+    "solver_reason": "Two-choice stem: gradual API extraction from legacy plus API management to productize for partners."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群CDL-4-6",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": [
+     0,
+     1
+    ],
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "レガシー機能のAPI切り出しによる段階的連携と、Apigeeによる外部パートナー向け製品化が条件に合う。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 1,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "透明性レポートは事業者の対応状況を外部へ開示し、利用者が評価する根拠になるため",
+    "source": "CDL 試験ガイド 5.2／Skills パス9 コース5",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 1,
+    "reason": "脅威インテリジェンスは攻撃情報の把握が役割であり、事業者の信頼を裏づける開示や検証とは軸が異なるため",
+    "source": "CDL 試験ガイド 5.2（Google Threat Intelligence）／Skills パス9 コース5",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "第三者監査と認証は独立した検証であり、自己申告を超える信頼の根拠になるため",
+    "source": "CDL 試験ガイド 5.2／Skills パス9 コース5",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "状態の可視化は利用者側の運用基盤の役割であり、事業者側の開示や第三者検証には当たらないため",
+    "source": "CDL 試験ガイド 5.2（Security Command Center）／Skills パス9 コース5 モジュール2",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s5-046",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "開示と第三者検証という信頼の根拠を、脅威情報や状態可視化という同じセキュリティ領域の近傍概念と識別する必要があるため",
+  "mode": "cdl",
+  "original": {
+   "answer": [
+    0,
+    2
+   ],
+   "choices": [
+    "透明性レポートの公開による情報開示の取り組み",
+    "監査結果を公開しない方針の徹底の取り組み",
+    "第三者機関による監査や認証の取得の取り組み",
+    "利用者のデータ所在地の選択肢をなくす取り組み"
+   ],
+   "explanation": "正解は2つだ。透明性レポートの公開は、政府からの要請対応などについて情報開示し、利用者が事業者を評価できる根拠となる。第三者機関による監査や認証の取得は、自社申告ではなく独立した検証によって信頼を裏付ける。監査結果を公開しない方針や、データ所在地の選択肢をなくすことは、透明性や顧客の統制を損ない信頼獲得には逆行する。覚えるポイント：信頼の根拠は「開示」と「第三者による検証」だ。",
+   "question": "Google Cloudへの信頼を支える取り組みとして正しいものはどれか。（2つ選択）"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が公開しない、選択肢をなくすという逆行表現であり、内容を知らなくても文面の方向だけで排除できるため",
+  "pool_group": "群CDL-5-6",
+  "rewritten": {
+   "answer": [
+    0,
+    2
+   ],
+   "choices": [
+    "政府要請への対応状況などを透明性レポートで公開する取り組み",
+    "脅威情報を Google Threat Intelligence から継続的に取り入れる取り組み",
+    "第三者機関による監査を受け、認証を取得して結果を示す取り組み",
+    "Security Command Center で自組織のセキュリティ状態を可視化する取り組み"
+   ],
+   "explanation": "正解は0と2の組み合わせである。0は事業者の対応を開示する仕組みであり、外部の利用者が確かめられる根拠になる。2は独立した第三者による検証であり、自己申告を超える裏づけになる。1は脅威情報の収集であり、守る側の運用に役立つが、事業者の信頼を外部へ示す根拠とは役割が異なる。3は自組織の状態を自組織が見える化する仕組みであり、事業者の開示や第三者検証には当たらない。",
+   "question": "導入検討中の企業が、事業者の自己申告だけでは不十分だとして、外部から確かめられる信頼の根拠を求めた。この要求に直接応える取り組みを2つ選ぶ問題である。"
+  },
+  "section": "S5",
+  "gates": {
+   "masking": {
+    "solver_answer": [
+     0,
+     2
+    ],
+    "correct": true,
+    "solver_reason": "Two-choice stem: externally verifiable trust comes from transparency reporting and third-party audit/certification."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群CDL-5-6",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": [
+     0,
+     2
+    ],
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "透明性レポートの公開と第三者監査・認証は、自己申告でなく外部から確かめられる根拠になる。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 0,
+    "overlap_max_distractor": 0,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "ポリシーは階層の上位から下位へ継承される仕組みであるため",
+    "source": "CDL 試験ガイド 6.1（リソース階層）／Skills パス9 コース6 モジュール1",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 1,
+    "reason": "フォルダは複数プロジェクトを束ね、共通ポリシーの適用単位になるため",
+    "source": "CDL 試験ガイド 6.1（リソース階層）／Skills パス9 コース6 モジュール1",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "請求や費用把握の単位はポリシー継承の軸ではなく、フォルダを集計単位とする説明は階層の役割とずれるため",
+    "source": "CDL 試験ガイド 6.1（請求先アカウントとコスト管理）／Skills パス9 コース6 モジュール1",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "階層は組織、フォルダ、プロジェクト、リソースの順に包含する構造であり、リソースの置き場所を取り違えているため",
+    "source": "CDL 試験ガイド 6.1（リソース階層）／Skills パス9 コース6 モジュール1",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "cdl-s6-007",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "継承と一括適用という正しい仕組みを、請求の単位や階層の包含関係という同群の取り違えと識別する必要があるため",
+  "mode": "cdl",
+  "original": {
+   "answer": [
+    0,
+    2
+   ],
+   "choices": [
+    "上位で設定したポリシーは、下位のリソースにも原則として継承される",
+    "ポリシーはプロジェクトごとに独立し、上位の設定は影響しない",
+    "フォルダ配下の複数プロジェクトへ、共通ポリシーをまとめて適用できる",
+    "継承されたポリシーは、下位では内容を確認することができない"
+   ],
+   "explanation": "正解は2つだ。第一に、上位で設定したポリシーは下位のリソースへ原則として継承される。第二に、フォルダ配下の複数プロジェクトへ共通ポリシーをまとめて適用できる。プロジェクトごとに完全に独立するという説明や、継承内容を確認できないという説明は誤りで、内容は確認でき下位で追加設定も可能だ。覚えるポイント：継承と一括適用が階層の強み。",
+   "question": "リソース階層におけるポリシーの継承と伝播について、正しい説明を2つ選べ。（2つ選択）"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が継承の否定と確認不可という否定型であり、正解文の裏返しだけで判別できるため",
+  "pool_group": "群CDL-6-3",
+  "rewritten": {
+   "answer": [
+    0,
+    1
+   ],
+   "choices": [
+    "上位のフォルダで設定したポリシーは、配下のプロジェクトやリソースへ継承されるという説明",
+    "共通ポリシーはフォルダに置き、配下の複数プロジェクトへまとめて適用できるという説明",
+    "費用の集計単位はフォルダであり、プロジェクトごとに分けて把握する単位にはならないという説明",
+    "リソースは組織の直下にだけ置く単位であり、プロジェクトの中には作成しないという説明"
+   ],
+   "explanation": "正解は0と1の組み合わせである。0は階層の継承そのものであり、上位の設定が下位へ効く仕組みを述べている。1はフォルダの一括適用であり、複数プロジェクトへ共通ポリシーを効かせる狙いに合う。2は請求の単位を取り違えた説明であり、費用の把握は請求先アカウントやプロジェクトの軸で扱う話で、ポリシー継承の説明にはならない上に内容自体も階層の単位とずれる。3は階層の包含関係を取り違えた説明であり、リソースはプロジェクト配下に置く単位である。",
+   "question": "組織配下に部門用フォルダを作り、配下の複数プロジェクトへ共通のポリシーを効かせたい。リソース階層の仕組みとして、この運用に合う説明を2つ選ぶ問題である。"
+  },
+  "section": "S6",
+  "gates": {
+   "masking": {
+    "solver_answer": [
+     0,
+     1
+    ],
+    "correct": true,
+    "solver_reason": "Two-choice stem: policies inherit downward and a folder-level policy applies across its projects."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群CDL-6-3",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": [
+     0,
+     1
+    ],
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "フォルダのポリシーは配下へ継承され、複数プロジェクトへまとめて適用できる。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 7,
+    "overlap_max_distractor": 3,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "ホストの会話形式は音声概要の生成設定であり、チャット回答の言語を決める要素ではないため",
+    "source": "NotebookLM 公式ヘルプ「音声概要を生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "多言語対応により日本語のソースと質問を扱え、回答も日本語で得られるため",
+    "source": "NotebookLM 公式ヘルプ「NotebookLM の利用開始と対応言語」",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "ソースの取り込み形式は対応形式の話であり、回答言語の決定要素ではないため",
+    "source": "NotebookLM 公式ヘルプ「ソースを追加する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "共有相手の表示言語は共有や表示の話であり、回答言語を決める仕組みではないため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを共有する」",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "nlm-026",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "回答言語の決定要素を、音声概要の形式やソース形式や共有設定といった別機能の設定項目と識別する必要があるため",
+  "mode": "nlm",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "ソースは英語でなければ取り込めない決まりである",
+    "日本語のソースに日本語で質問でき、回答も日本語で得られる",
+    "質問は英語で入力しないと回答が生成されない",
+    "回答の言語はソースの言語に関係なくランダムに決まる"
+   ],
+   "explanation": "正解は日本語のソースに日本語で質問でき、回答も日本語で得られる。多言語対応で、日本語資料・日本語質問が使える。英語必須ではない 他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：日本語のソースと質問でそのまま使える。 なお、ソースの種類や上限は更新で変わることがあるため、実務では公式ヘルプの最新案内もあわせて確かめる姿勢が大切だ。",
+   "question": "ソースの言語と質問の言語について正しい理解はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が英語必須やランダムといった極端な否定型であり、製品知識なしでも排除できるため",
+  "pool_group": "群NLM-1",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "回答の言語は、音声概要で選ぶホストの会話形式に連動して決まるという理解",
+    "日本語のソースと日本語の質問で扱え、回答も日本語で得られるという理解",
+    "回答の言語は、ソースの形式が PDF かドキュメントかで切り替わるという理解",
+    "回答の言語は、ノートブックの共有相手の表示言語に合わせて変わるという理解"
+   ],
+   "explanation": "正解は1である。NotebookLM は多言語に対応し、日本語のソースと日本語の質問でそのまま扱え、回答も日本語で得られる。0は音声概要という別機能の設定との取り違えであり、チャットの回答言語を決める要素ではない。2はソース形式との取り違えであり、取り込み形式は回答言語の決定要素ではない。3は共有や表示設定との取り違えであり、共有相手の設定が回答言語を左右する仕組みではない。",
+   "question": "日本語の業務マニュアルをソースに入れ、日本語で質問して日本語の回答を得る運用を想定する。この運用について正しい理解を選ぶ問題である。"
+  },
+  "section": "S1",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Japanese sources with Japanese questions can be handled and answered in Japanese."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群NLM-1",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "日本語のソースと日本語の質問で扱え、回答も日本語で得られる。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 5,
+    "overlap_max_distractor": 3,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "音声概要の生成と共有は成果物の段階であり、土台作りの段階という条件に合わないため",
+    "source": "NotebookLM 公式ヘルプ「音声概要を生成する」「ノートブックを共有する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "ノートブックの新規作成は土台作りの基本操作であるため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを作成する」",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "マインドマップは Studio の生成物であり、土台作りの段階という条件に合わないため",
+    "source": "NotebookLM 公式ヘルプ「マインドマップを生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "ソースの追加と削除は作成後も行える基本操作であり、資料の入れ替え運用に当たるため",
+    "source": "NotebookLM 公式ヘルプ「ソースを追加する」",
+    "verdict": "correct"
+   }
+  ],
+  "id": "nlm-034",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "実在する操作同士を、土台作りか生成・共有かという機能の段階の軸で識別する必要があるため",
+  "mode": "nlm",
+  "original": {
+   "answer": [
+    1,
+    3
+   ],
+   "choices": [
+    "ノートブックは一度作ると削除ができない",
+    "ノートブックを新規作成できる",
+    "ソースは作成時に選んだものから変更できない",
+    "ソースを後から追加・削除できる"
+   ],
+   "explanation": "正解は「ノートブックを新規作成できるとソースを後から追加・削除できる」の組み合わせだ。作成、ソースの追加・削除はいずれも基本操作として可能だ。作成後に変更できないという制限はない 他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：作成とソースの増減はどちらも可能。",
+   "question": "ノートブックの基本操作として正しいものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が削除不可や変更不可という否定型であり、正解の裏返しとして判別できるため",
+  "pool_group": "群NLM-1",
+  "rewritten": {
+   "answer": [
+    1,
+    3
+   ],
+   "choices": [
+    "音声概要を生成し、共有リンクで関係者へ配る操作",
+    "テーマごとにノートブックを新規に作成する操作",
+    "マインドマップを生成し、枝を展開して眺める操作",
+    "会議資料のソースを後から追加したり削除したりする操作"
+   ],
+   "explanation": "正解は1と3の組み合わせである。1の新規作成と3のソースの追加・削除は、生成や共有の前に土台を整える基本操作であり、週次で資料を入れ替える運用の土台作りに当たる。0の音声概要の生成と共有は成果物の生成と配布の段階であり、土台作りには当たらない。2のマインドマップ生成も成果物の生成段階であり、土台作りには当たらない。",
+   "question": "週次会議のたびに資料を入れ替える運用を始める。生成や共有に入る前の、ノートブックの土台作りの段階に当たる操作を2つ選ぶ問題である。"
+  },
+  "section": "S1",
+  "gates": {
+   "masking": {
+    "solver_answer": [
+     1,
+     3
+    ],
+    "correct": true,
+    "solver_reason": "Two-choice stem: foundation steps before sharing are creating the notebook and adding/removing sources."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群NLM-1",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": [
+     1,
+     3
+    ],
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "テーマごとのノートブック作成と、会議資料ソースの追加・削除が土台作りの操作である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 2,
+    "overlap_max_distractor": 3,
+    "flag": 0
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "長さとホスト形式は音声概要の調整項目であり、クイズ生成の条件に合わないため",
+    "source": "NotebookLM 公式ヘルプ「音声概要を生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "出力形式の選択はレポート生成の調整であり、クイズ生成の条件に合わないため",
+    "source": "NotebookLM 公式ヘルプ「レポートを生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "クイズでは問題数、難易度、トピックを指定して生成できるため",
+    "source": "NotebookLM 公式ヘルプ「クイズとフラッシュカードを生成する」",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "用語と定義の表裏はフラッシュカードの構成であり、クイズの調整項目とは別機能の話であるため",
+    "source": "NotebookLM 公式ヘルプ「クイズとフラッシュカードを生成する」",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "nlm-085",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "クイズの調整項目を、音声概要やレポートやフラッシュカードといった別生成物の調整項目と識別する必要があるため",
+  "mode": "nlm",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "クイズは100問に固定され調整できない",
+    "問題数や難易度、扱うトピックを指定できる",
+    "難易度は共有相手の成績で自動決定される",
+    "トピックの指定はクイズではできない"
+   ],
+   "explanation": "正解は問題数や難易度、扱うトピックを指定できる。クイズは量・難易度・トピックを寄せて生成できる。固定100問などではない 他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：クイズは「量×難易度×トピック」を指定して作る。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。",
+   "question": "クイズ生成で調整できることの例はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が固定や自動決定や指定不可という否定型であり、常識で排除できるため",
+  "pool_group": "群NLM-2",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "音声概要の長さと、ホスト同士の掛け合いの形式を指定する調整",
+    "レポートの出力形式を、ブリーフィング資料か FAQ かで指定する調整",
+    "クイズの問題数と難易度と、扱うトピックを指定する調整",
+    "フラッシュカードの表裏に出す用語と定義の割り当てを指定する調整"
+   ],
+   "explanation": "正解は2である。クイズ生成では問題数や難易度や扱うトピックを指定でき、特定の章に絞って少なめ・高めに寄せる狙いに合う。0は音声概要の調整項目であり、理解度確認の生成には当たらない。1はレポートの形式選択であり、問題形式の生成には当たらない。3はフラッシュカード側の構成の話であり、クイズの調整項目の取り違えである。",
+   "question": "試験範囲のうち特定の章だけを扱い、問題数は少なめ、難易度は高めにして理解度確認を作りたい。この狙いに合う Studio の調整を選ぶ問題である。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Quiz adjustment specifying question count, difficulty, and topic matches the goal."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群NLM-2",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "章を絞り問題数少なめ・難易度高めにするにはクイズの問題数・難易度・トピックを指定する。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 1,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 1.0,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "問題数の指定はクイズ生成の調整項目であり、音声の長さとは無関係であるため",
+    "source": "NotebookLM 公式ヘルプ「クイズとフラッシュカードを生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "出力形式の選択はレポート生成の調整であり、音声の長さを決める要素ではないため",
+    "source": "NotebookLM 公式ヘルプ「レポートを生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "音声概要は形式や設定に応じて長さの傾向を選べる場合があるため",
+    "source": "NotebookLM 公式ヘルプ「音声概要を生成する」",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "共有権限の段階は共有の仕組みであり、生成物の長さとは無関係であるため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを共有する」",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "nlm-099",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "音声概要の長さに関わる設定を、クイズやレポートや共有といった別機能の設定項目と識別する必要があるため",
+  "mode": "nlm",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "音声は30分ちょうどに固定される（NotebookLMの標準的な使い方に含まれる）",
+    "長さはソースのページ数で厳密に決まる",
+    "形式や設定に応じて長さの傾向を選べる場合がある",
+    "長さは調整できずランダムに決まる"
+   ],
+   "explanation": "正解は形式や設定に応じて長さの傾向を選べる場合がある。長さは形式（概要は短め等）や設定で傾向を選べる。固定30分やランダムではない 他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：音声の長さは形式・設定で傾向を調整する。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。",
+   "question": "音声解説の長さについて正しい理解はどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が固定や厳密決定やランダムといった極端な決定論であり、常識で排除できるため",
+  "pool_group": "群NLM-2",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "長さの傾向は、クイズ生成で指定する問題数の設定に連動するという理解",
+    "長さの傾向は、レポート生成で選ぶ出力形式の種類で決まるという理解",
+    "長さの傾向は、音声概要の形式や設定に応じて選べる場合があるという理解",
+    "長さの傾向は、ノートブックの共有権限の段階に応じて変わるという理解"
+   ],
+   "explanation": "正解は2である。音声概要の長さは、選ぶ形式や設定に応じて傾向を寄せることができ、短めに寄せたい狙いに合う。0はクイズ側の設定との取り違えであり、音声の長さとは無関係である。1はレポート側の形式選択との取り違えであり、音声の長さを決める要素ではない。3は共有権限との取り違えであり、権限の段階は生成物の長さとは無関係である。",
+   "question": "移動中に聴くため、音声概要を短めに寄せたい。音声の長さの傾向に関わる要素として正しい理解を選ぶ問題である。"
+  },
+  "section": "S3",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Audio length tendency can be selectable depending on format and settings."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群NLM-2",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "音声概要の長さの傾向は、その形式や設定に応じて選べる場合がある。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 2,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.67,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "公開リンクは社外を含む閲覧を生み、外部共有禁止という条件に反するため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを共有する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "閲覧者と編集者は権限の段階が異なり、閲覧のみの共有に共同編集は含まれないため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを共有する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 2,
+    "reason": "投入資料の線引きと、共有範囲と権限段階の統制を先に固める扱いが規程の条件に合うため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを共有する」／組織の情報管理規程の適用範囲",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 3,
+    "reason": "音声概要への変換は生成形式の変更であり、元の資料への規程適用を外す根拠にはならないため",
+    "source": "NotebookLM 公式ヘルプ「音声概要を生成する」",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "nlm-121",
+  "impossible": false,
+  "level": 3,
+  "level_reason": "外部共有禁止、共同編集の限定、投入前の線引きという複数条件を、公開リンクや権限段階や生成形式といった近傍概念と組み合わせて判定する必要があるため",
+  "mode": "nlm",
+  "original": {
+   "answer": 2,
+   "choices": [
+    "非公開ノートブックならどんな機密資料でも無条件に入れてよい",
+    "機密資料は音声化すれば安全になる",
+    "入れてよい資料の線引きと共有範囲を先に決めてから使う",
+    "機密資料は共有リンクで配る方が安全"
+   ],
+   "explanation": "正解は入れてよい資料の線引きと共有範囲を先に決めてから使う。非公開でも無条件に安全とは言えない。組織のルールと共有範囲の確認が先だ 他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：機密資料は「線引き→共有範囲確認→投入」の順で扱う。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。",
+   "question": "機密性の高い資料を扱うときの姿勢として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が無条件投入や音声化で安全といった非常識な主張であり、製品知識なしでも正解の慎重な選択肢を選べるため",
+  "pool_group": "群NLM-3",
+  "rewritten": {
+   "answer": 2,
+   "choices": [
+    "公開リンクを発行し、リンクを知る社外の関係者も閲覧できる状態にする扱い方",
+    "閲覧のみで共有した相手にも、そのまま共同編集の操作を委ねる扱い方",
+    "投入する資料の線引きを先に決め、共有は社内の指定メンバーに権限を分けて絞る扱い方",
+    "資料を音声概要へ変換して配れば、元の資料の共有規程の対象外とする扱い方"
+   ],
+   "explanation": "正解は2である。資料の線引きを先に決める点が投入可否の条件に合い、共有先を社内の指定メンバーに絞り、閲覧と編集の権限を分ける点が外部共有禁止と共同編集の限定という規程に合う。0の公開リンクは社外閲覧を生み、外部共有禁止に反する。1は閲覧者と編集者の権限の段階を取り違えた扱いであり、権限の限定に反する。3は生成物の形式を変えても規程の適用が外れるわけではなく、資料の扱いとしての条件を満たさない。",
+   "question": "組織の規程で外部共有は禁止、共同編集は社内の指定メンバーだけに限る。機密資料のノートブックを作る際、この規程に合う扱い方を選ぶ問題である。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 2,
+    "correct": true,
+    "solver_reason": "Decide material scope first and restrict sharing to designated internal members with split permissions."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群NLM-3",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 2,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "投入資料の線引きを決め、共有を社内の指定メンバーに権限を分けて絞る扱いが規程に合う。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 1,
+    "flag": 1
+   }
+  },
+  "triage_rank": "A",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "共有は閲覧や共同編集のための仕組みであり、別テーマ用の複製を自動生成する仕組みではないため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを共有する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "ソース選定や指示文といった構成要素は型として切り出し、別テーマのノートブックへ転用できるため",
+    "source": "NotebookLM 公式ヘルプ「ノートブックを作成する」「チャットで質問する」",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "転用対象を音声概要の設定だけに限る根拠はなく、指示文も構成要素に含まれるため",
+    "source": "NotebookLM 公式ヘルプ「音声概要を生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "マインドマップの枝構造は生成物の表示構造であり、指示文として流用する対象ではないため",
+    "source": "NotebookLM 公式ヘルプ「マインドマップを生成する」",
+    "verdict": "wrong"
+   }
+  ],
+  "id": "nlm-139",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "構成要素の転用という考え方を、共有による複製や特定生成物の設定や生成物の構造といった別機能との取り違えと識別する必要があるため",
+  "mode": "nlm",
+  "original": {
+   "answer": 1,
+   "choices": [
+    "構成の転用は規約で禁止されている（NotebookLMの標準的な使い方に含まれる）",
+    "うまくいった構成（ソース選定や指示文）は次のノートブックにも転用できる",
+    "再利用は同じテーマでしかできない",
+    "転用すると元のノートブックが消えてしまう"
+   ],
+   "explanation": "正解はうまくいった構成（ソース選定や指示文）は次のノートブックにも転用できる。型の転用は正当な効率化だ。禁止でもテーマ限定でも、元が消えることもない 他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：良い構成は「型」として横展開する。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。",
+   "question": "ノートブックの複製や再利用の考え方として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が禁止やテーマ限定や元が消えるといった否定型の極論であり、常識で排除できるため",
+  "pool_group": "群NLM-1",
+  "rewritten": {
+   "answer": 1,
+   "choices": [
+    "元のノートブックを共有すれば、相手の側で別テーマ用の複製が自動で作られるという考え方",
+    "うまくいった構成要素を型として、新しいノートブックの選定や指示文に持ち込む考え方",
+    "生成済みの音声概要の設定だけが転用対象であり、指示文は対象に含めないという考え方",
+    "マインドマップの枝の並びを、そのまま指示文の文章として流用する考え方"
+   ],
+   "explanation": "正解は1である。ソース選定の基準や指示文といった構成要素は型として切り出し、別テーマの新しいノートブックへ持ち込んで再利用できる。0は共有機能との取り違えであり、共有は閲覧や共同編集の仕組みで、別テーマ用の複製を自動で作る仕組みではない。2は転用対象を音声概要の設定だけに狭める取り違えであり、指示文も構成要素に含まれる。3は生成物の構造との取り違えであり、枝の並びそのものは指示文として流用する対象ではない。",
+   "question": "前回の調査でうまくいったソース選定の基準とチャットへの指示文を、別テーマの新しいノートブックでも活かしたい。この再利用の考え方として適切なものを選ぶ問題である。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": 1,
+    "correct": true,
+    "solver_reason": "Carry successful components over as a reusable pattern/template into the new notebook."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群NLM-1",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": 1,
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "うまくいった構成要素を型として新しいノートブックの選定や指示文に持ち込むのが再利用である。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 2,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.33,
+  "level_field_proposal": "level"
+ },
+ {
+  "grounding": [
+   {
+    "choice_index": 0,
+    "reason": "音声概要は聴取用の生成物であり、引用で根拠を確かめる作業という条件に合わないため",
+    "source": "NotebookLM 公式ヘルプ「音声概要を生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 1,
+    "reason": "チャットはソースに基づく引用付き回答が役割であり、横断検索と論点整理に当たるため",
+    "source": "NotebookLM 公式ヘルプ「チャットで質問する」",
+    "verdict": "correct"
+   },
+   {
+    "choice_index": 2,
+    "reason": "レポートは文書化のための生成物であり、根拠確認や理解度確認という条件とは役割が異なるため",
+    "source": "NotebookLM 公式ヘルプ「レポートを生成する」",
+    "verdict": "wrong"
+   },
+   {
+    "choice_index": 3,
+    "reason": "クイズとフラッシュカードは理解度確認のための生成物であり、学習の定着確認に当たるため",
+    "source": "NotebookLM 公式ヘルプ「クイズとフラッシュカードを生成する」",
+    "verdict": "correct"
+   }
+  ],
+  "id": "nlm-147",
+  "impossible": false,
+  "level": 2,
+  "level_reason": "実在する活用同士を、対話による根拠確認か生成物の作成かという機能の役割の軸で識別する必要があるため",
+  "mode": "nlm",
+  "original": {
+   "answer": [
+    1,
+    3
+   ],
+   "choices": [
+    "他人の機密資料を無断で取り込む活用",
+    "会議資料の横断検索と論点整理",
+    "出典を示さず生成物をそのまま公式文書として提出する活用",
+    "教材を使った学習と理解度確認"
+   ],
+   "explanation": "正解は「会議資料の横断検索と論点整理と教材を使った学習と理解度確認」の組み合わせだ。横断検索や学習活用は正当な用途だ。無断取り込みや無確認の公式提出は不適切だ 他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：正当な活用と不適切な活用を見分ける。",
+   "question": "活用の場面として適切なものはどれか。"
+  },
+  "original_level": 1,
+  "original_level_reason": "誤答が無断取り込みや出典なし提出という非倫理的な活用であり、製品知識なしでも常識で排除できるため",
+  "pool_group": "群NLM-1",
+  "rewritten": {
+   "answer": [
+    1,
+    3
+   ],
+   "choices": [
+    "音声概要を生成し、移動時間に聴いて概要をつかむ活用",
+    "複数の会議資料を横断して聞き、引用で根拠を確かめながら論点を整理する活用",
+    "レポートを生成し、資料の要点を文書の形にまとめる活用",
+    "教材をソースに入れ、クイズやフラッシュカードで理解度を確かめる活用"
+   ],
+   "explanation": "正解は1と3の組み合わせである。1はチャットの役割であり、複数資料の横断と引用による根拠確認という目的に合う。3はクイズとフラッシュカードの役割であり、理解度の確認という目的に合う。0の音声概要は聴くための生成物であり、引用で確かめながら読み解く作業には当たらない。2のレポート生成は文書化のための生成であり、根拠確認や理解度確認という目的とは役割が異なる。",
+   "question": "根拠を引用で確かめながら資料を読み解く作業と、学んだ内容の定着を確かめる作業を行いたい。この目的に合う活用を2つ選ぶ問題である。"
+  },
+  "section": "S4",
+  "gates": {
+   "masking": {
+    "solver_answer": [
+     1,
+     3
+    ],
+    "correct": true,
+    "solver_reason": "Two-choice stem: cross-source Q&A checking citations for grounding, and quizzes/flashcards to verify retention."
+   },
+   "banned_pattern_scan": {
+    "mechanical_hits": [],
+    "genuine_hits_after_adjudication": 0,
+    "adjudication_note": "",
+    "desumasu_hits": 0,
+    "pass": true
+   },
+   "scope_check": {
+    "pool_group": "群NLM-1",
+    "oos_concepts_used": [],
+    "pass": true,
+    "note": "設計資料の範囲逸脱候補（gen-s1-014/015/016/017/019、蒸留・過学習・転移学習・半教師あり・Lyria）は不使用。プール群は自モード範囲内（7件は知識点の所在セクションと異なる群を使用したが、いずれも同一資格のパス＋ガイド内）"
+   },
+   "blind_resolve": {
+    "solver_answer": [
+     1,
+     3
+    ],
+    "agree": true,
+    "ambiguous_flag": false,
+    "solver_reason": "引用で根拠を確かめる横断的な読み解きと、クイズやフラッシュカードによる定着確認が目的に合う。"
+   },
+   "clang_recheck": {
+    "overlap_correct": 3,
+    "overlap_max_distractor": 2,
+    "flag": 1
+   }
+  },
+  "triage_rank": "S",
+  "triage_nn_ratio": 0.5,
+  "level_field_proposal": "level"
+ }
+]

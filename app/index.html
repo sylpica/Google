@@ -57,6 +57,7 @@ p{margin:6px 0} ul{margin:6px 0;padding-left:20px} li{margin:2px 0}
 .feedback.ok{background:var(--okbg)} .feedback.ng{background:var(--ngbg)}
 .qmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px}
 .tag{background:var(--tagbg);color:var(--blue-d);border-radius:99px;padding:1px 9px;font-size:12.5px;white-space:nowrap}
+.tag.lvtag{font-weight:700;border:1px solid var(--blue)}
 input[type="search"],input[type="text"]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
 .term{border-bottom:1px solid var(--line);padding:6px 2px} .term:last-child{border-bottom:0}
 .term b{font-size:15px}
@@ -135,7 +136,7 @@ const BACKUP_KEY = LS_KEY + ':backup';
 const VIEWS = [['dashboard','ダッシュボード'],['lessons','レッスン'],['practice','問題演習'],['review','復習'],['saved','保存'],['mock','模試'],['glossary','用語集'],['cards','単語帳'],['stats','分析'],['settings','設定']];
 let state = loadState();
 let view = 'dashboard';
-let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, phase:'setup', session:null, reviewIdx:0};
+let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0};
 let mock = null; // {ids, answers:{}, idx, endsAt, timerId, submitted, result}
 let cardState = {section:'ALL', idx:0, flipped:false, phase:'setup', session:null, shuffle:true, resultFilter:'ALL'};
 let glossary = {q:'', section:'ALL', filter:'ALL'};
@@ -361,7 +362,7 @@ function renderTabs(){
   tabsEl.innerHTML = VIEWS.map(([k,label])=>{ const lb = k==='mock'? (M().mockDistribution? '模試':'総合テスト') : label; return `<button type="button" data-view="${k}" ${view===k?'aria-current="page"':''}>${lb}</button>`; }).join('');
   tabsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ view=b.dataset.view; currentLesson=null; if(view==='cards') cardState.flipped=cardStartFlipped(); render(); }));
 }
-function setMode(m){ if(state.mode===m) return; state.mode=m; save(); practice={section:'ALL',idx:0,checked:false,selected:[],listMode:'section',pfilter:'ALL',qid:null,q:'',limit:0,order:null,orderFor:null,shuffle:true,shuffledIds:null,shuffleSig:null,phase:'setup',session:null,reviewIdx:0}; cardState={section:'ALL',idx:0,flipped:cardStartFlipped(),phase:'setup',session:null,shuffle:true,resultFilter:'ALL'}; glossary={q:'',section:'ALL',filter:'ALL'}; currentLesson=null; stopMockTimer(); mock=null; render(); }
+function setMode(m){ if(state.mode===m) return; state.mode=m; save(); practice={section:'ALL',idx:0,checked:false,selected:[],listMode:'section',pfilter:'ALL',qid:null,q:'',limit:0,order:null,orderFor:null,shuffle:true,shuffledIds:null,shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup',session:null,reviewIdx:0}; cardState={section:'ALL',idx:0,flipped:cardStartFlipped(),phase:'setup',session:null,shuffle:true,resultFilter:'ALL'}; glossary={q:'',section:'ALL',filter:'ALL'}; currentLesson=null; stopMockTimer(); mock=null; render(); }
 function sectionChips(current, onAll){
   const secs = Object.keys(M().sections);
   return `<div class="chips" role="group" aria-label="セクション絞り込み"><button type="button" data-sec="ALL" aria-pressed="${current==='ALL'}">すべて</button>${secs.map(s=>`<button type="button" data-sec="${s}" aria-pressed="${current===s}">${s} ${esc(M().sections[s])}</button>`).join('')}</div>`;
@@ -456,9 +457,18 @@ function practiceList(){
     else if(practice.pfilter==='WEAK') list = list.filter(q=>{ const a=at[q.id]; return a && a.ok<a.n; });
   }
   if(practice.q){ const needle = practice.q.toLowerCase(); list = list.filter(q=>q.question.toLowerCase().includes(needle)); }
-  if(practice.listMode==='section' && practice.shuffle){
-    const sig = [mode(), practice.section, practice.pfilter, practice.q].join('|');
-    if(practice.shuffleSig!==sig || !practice.shuffledIds){ practice.shuffledIds = shuffle(list.map(q=>q.id)); practice.shuffleSig = sig; }
+  if(practice.listMode==='section' && practice.levelFilter!=='ALL') list = list.filter(q=>q.level===practice.levelFilter);
+  if(practice.listMode==='section'){
+    const sig = [mode(), practice.section, practice.pfilter, practice.q, practice.levelFilter, practice.orderMode].join('|');
+    if(practice.shuffleSig!==sig || !practice.shuffledIds){
+      const ids = shuffle(list.map(q=>q.id));
+      if(practice.orderMode==='asc' || practice.orderMode==='desc'){
+        const lv = new Map(list.map(q=>[q.id, [1,2,3].includes(q.level)? q.level : 2]));
+        const dir = practice.orderMode==='asc'? 1 : -1;
+        ids.sort((a,b)=> dir * (lv.get(a) - lv.get(b)));
+      }
+      practice.shuffledIds = ids; practice.shuffleSig = sig;
+    }
     const pos = new Map(practice.shuffledIds.map((id,i)=>[id,i]));
     list = list.slice().sort((a,b)=> (pos.has(a.id)?pos.get(a.id):1e9) - (pos.has(b.id)?pos.get(b.id):1e9));
   }
@@ -468,17 +478,26 @@ function practiceList(){
   }
   return list;
 }
+function levelCounts(){
+  const base = practice.section==='ALL'? Qs() : Qs().filter(q=>q.section===practice.section);
+  const c = {ALL: base.length, 1:0, 2:0, 3:0};
+  base.forEach(q=>{ if([1,2,3].includes(q.level)) c[q.level]++; });
+  return c;
+}
+function levelTag(q){ return (q && [1,2,3].includes(q.level))? `<span class="tag lvtag">Lv${q.level}</span>` : ''; }
 function startPractice(listMode, qid){
-  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, phase:'setup', session:null, reviewIdx:0};
+  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0};
   if(qid){ const list = practiceList(); const i = list.findIndex(q=>q.id===qid); if(i>=0) practice.idx=i; }
   view='practice'; render();
 }
 function practiceHead(){
   if(practice.listMode==='bookmarks') return `<div class="qmeta"><span class="tag">保存した問題だけ</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
   if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進む）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
+  const lc = levelCounts();
   return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">弱点のみ</button></div>
   <div class="chips" role="group" aria-label="出題数"><span class="mut" style="align-self:center">出題数</span>${[0,10,20,50].map(n=>`<button type="button" data-lim="${n}" aria-pressed="${practice.limit===n}">${n===0?'全て':n+'問'}</button>`).join('')}</div>
-  <div class="chips" role="group" aria-label="出題順"><button type="button" data-shuffle="1" aria-pressed="${!!practice.shuffle}">問題シャッフル：${practice.shuffle?'ON':'OFF'}</button>${practice.shuffle?'<button type="button" data-reshuffle="1">再シャッフル</button>':''}</div>
+  <div class="chips" role="group" aria-label="難易度"><span class="mut" style="align-self:center">難易度</span>${[['ALL','すべて'],[1,'易しい（Lv1）'],[2,'普通（Lv2）'],[3,'難しい（Lv3）']].map(([v,label])=>`<button type="button" data-lv="${v}" aria-pressed="${String(practice.levelFilter)===String(v)}">${label}（${lc[v]}）</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="出題順"><span class="mut" style="align-self:center">出題順</span>${[['shuffle','シャッフル'],['asc','易しい順'],['desc','難しい順']].map(([v,label])=>`<button type="button" data-order="${v}" aria-pressed="${practice.orderMode===v}">${label}</button>`).join('')}${practice.orderMode==='shuffle'?'<button type="button" data-reshuffle="1">再シャッフル</button>':''}</div>
   <input type="search" id="pq" value="${esc(practice.q)}" placeholder="問題文を検索" autocomplete="off" aria-label="問題文を検索">`;
 }
 function bindPracticeHead(){
@@ -487,14 +506,15 @@ function bindPracticeHead(){
   viewEl.querySelectorAll('[data-pf]').forEach(b=>b.addEventListener('click',()=>{ practice.pfilter=b.dataset.pf; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); }));
   viewEl.querySelectorAll('[data-lim]').forEach(b=>b.addEventListener('click',()=>{ practice.limit=Number(b.dataset.lim); practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); }));
   const keepPos=()=>{ const keepId=practice.qid; const nl=practiceList(); const i=nl.findIndex(q=>q.id===keepId); practice.idx=i>=0?i:0; practice.checked=false; practice.selected=[]; };
-  viewEl.querySelectorAll('[data-shuffle]').forEach(b=>b.addEventListener('click',()=>{ practice.shuffle=!practice.shuffle; practice.shuffledIds=null; practice.shuffleSig=null; keepPos(); render(); }));
+  viewEl.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{ practice.levelFilter = b.dataset.lv==='ALL'? 'ALL' : Number(b.dataset.lv); practice.shuffledIds=null; practice.shuffleSig=null; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; render(); }));
+  viewEl.querySelectorAll('[data-order]').forEach(b=>b.addEventListener('click',()=>{ practice.orderMode=b.dataset.order; practice.shuffledIds=null; practice.shuffleSig=null; keepPos(); render(); }));
   viewEl.querySelectorAll('[data-reshuffle]').forEach(b=>b.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; keepPos(); render(); }));
   const pq=document.getElementById('pq'); if(pq) pq.addEventListener('input',()=>{ practice.q=pq.value; practice.idx=0; practice.checked=false; practice.selected=[]; practice.qid=null; renderPractice(); const n=document.getElementById('pq'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
 }
 /* ---------- practice session flow (section mode) ---------- */
 const SESSION_LS = 'google-cloud-master:session:v1';
-function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(SESSION_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
-function loadSessionStore(){ try{ const s=JSON.parse(localStorage.getItem(SESSION_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
+function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(SESSION_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res, levelFilter:s.levelFilter||'ALL', orderMode:s.orderMode||'shuffle'})); } }catch(e){} }
+function loadSessionStore(){ try{ const s=JSON.parse(localStorage.getItem(SESSION_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; s.levelFilter=s.levelFilter||'ALL'; s.orderMode=s.orderMode||'shuffle'; return s; } }catch(e){} return null; }
 function clearSessionStore(){ try{ localStorage.removeItem(SESSION_LS); }catch(e){} }
 function sessionMissed(){ const s=practice.session; return s? s.ids.filter(id=>s.res[id] && !s.res[id].correct) : []; }
 function syncSessionQ(){
@@ -524,9 +544,9 @@ function renderPracticeSetup(){
   ${sourceNote()}</section>`;
   bindPracticeHead();
   const st=document.getElementById('pstart');
-  if(st) st.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; const l=practiceList(); if(!l.length) return; practice.session={ids:l.map(q=>q.id), idx:0, res:{}}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
+  if(st) st.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; const l=practiceList(); if(!l.length) return; practice.session={ids:l.map(q=>q.id), idx:0, res:{}, levelFilter:practice.levelFilter, orderMode:practice.orderMode}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
   const rs=document.getElementById('presume');
-  if(rs) rs.addEventListener('click',()=>{ practice.session=loadSessionStore(); if(!practice.session) return render(); practice.phase='run'; syncSessionQ(); render(); });
+  if(rs) rs.addEventListener('click',()=>{ practice.session=loadSessionStore(); if(!practice.session) return render(); practice.levelFilter=practice.session.levelFilter; practice.orderMode=practice.session.orderMode; practice.phase='run'; syncSessionQ(); render(); });
   const dc=document.getElementById('pdiscard');
   if(dc) dc.addEventListener('click',()=>{ clearSessionStore(); render(); });
 }
@@ -540,7 +560,7 @@ function renderSessionRun(){
   const bmed = bmList().includes(q.id);
   const doneN = Object.keys(s.res).length, okN = Object.values(s.res).filter(x=>x.correct).length;
   viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>
-  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span><span class="mut">${s.idx+1} / ${s.ids.length} 問</span><span class="mut">回答 ${doneN} ・ 正解 ${okN}</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
+  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span>${levelTag(q)}<span class="mut">${s.idx+1} / ${s.ids.length} 問</span><span class="mut">回答 ${doneN} ・ 正解 ${okN}</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
   <p style="font-size:16px"><b>${linkTermsHTML(q.question, practice.checked)}</b></p>
   <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
   <div class="btnrow">
@@ -597,7 +617,7 @@ function renderSessionResult(){
   <p>解いた問題：${res.length} / ${s.ids.length} 問 ・ 正解：${okN} 問 ・ 正答率：${rate}%${res.length<s.ids.length? ` ・ 未回答：${s.ids.length-res.length} 問`:''}</p>
   ${missed.length? '<div class="btnrow"><button type="button" class="btn" id="retry-missed">間違えた問題を解き直す</button></div>' : '<p>間違えた問題はありません。</p>'}
   <div class="chips" role="group" aria-label="結果の絞り込み">${[['ALL','すべて'],['OK','正解'],['NG','不正解'],['TODO','未回答'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-rf="${k}" aria-pressed="${f===k}">${label}（${counts[k]}）</button>`).join('')}</div>
-  ${rows.length? rows.map((id,i)=>{ const q=Qs().find(x=>x.id===id); if(!q) return ''; const r=s.res[id]; const st = r? (r.correct? '正解':'不正解') : '未回答'; return `<div class="listrow"><span><span class="tag">${st}</span><span class="tag">${q.section}</span>${bmList().includes(id)?'<span class="tag">★</span>':''} ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-mrev="${i}">見直す</button></div>`; }).join('') : '<p>該当する問題がありません。</p>'}
+  ${rows.length? rows.map((id,i)=>{ const q=Qs().find(x=>x.id===id); if(!q) return ''; const r=s.res[id]; const st = r? (r.correct? '正解':'不正解') : '未回答'; return `<div class="listrow"><span><span class="tag">${st}</span><span class="tag">${q.section}</span>${levelTag(q)}${bmList().includes(id)?'<span class="tag">★</span>':''} ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-mrev="${i}">見直す</button></div>`; }).join('') : '<p>該当する問題がありません。</p>'}
   <div class="btnrow"><button type="button" class="btn sec" id="back-setup">設定に戻る</button></div>
   ${sourceNote()}</section>`;
   viewEl.querySelectorAll('[data-rf]').forEach(b=>b.addEventListener('click',()=>{ practice.resultFilter=b.dataset.rf; render(); }));
@@ -643,7 +663,7 @@ function renderPracticeLegacy(){
   const inputType = q.multi? 'checkbox':'radio';
   const bmed = bmList().includes(q.id);
   viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>${practiceHead()}
-  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span><span class="mut">${practice.idx+1} / ${list.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}${rec?'<span class="tag">回答済み</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
+  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span>${levelTag(q)}<span class="mut">${practice.idx+1} / ${list.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}${rec?'<span class="tag">回答済み</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
   <p style="font-size:16px"><b>${linkTermsHTML(q.question, practice.checked)}</b></p>
   <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
   <div class="btnrow">
