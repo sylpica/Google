@@ -135,11 +135,6 @@
   "section": "S1"
  },
  {
-  "term": "過学習（Overfitting）",
-  "definition": "学習データに過度に適合し、未知のデータへの汎化性能が低下する現象。",
-  "section": "S1"
- },
- {
   "term": "データバイアス",
   "definition": "学習データに偏りがあり、モデルの出力に不公平や偏った傾向が現れる問題。",
   "section": "S1"
@@ -217,11 +212,6 @@
  {
   "term": "Veo",
   "definition": "Googleのテキストや画像から動画を生成するモデル。",
-  "section": "S2"
- },
- {
-  "term": "Lyria",
-  "definition": "Googleの音楽生成モデル。テキスト指示から楽曲を生成する。",
   "section": "S2"
  },
  {
@@ -437,11 +427,6 @@
  {
   "term": "ファインチューニング（Fine-tuning）",
   "definition": "事前学習済みモデルを特定タスクやドメインのデータで追加学習し、振る舞いを適応させる手法。",
-  "section": "S3"
- },
- {
-  "term": "蒸留（Distillation）",
-  "definition": "大規模モデル（教師）の知識を小規模モデル（生徒）に移し、軽量で高速なモデルを作る手法。",
   "section": "S3"
  },
  {
