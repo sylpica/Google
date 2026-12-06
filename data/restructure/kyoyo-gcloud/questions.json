@@ -1199,7 +1199,7 @@
   "section": "S7",
   "sources": [
    "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf",
-   "https://cloud.google.com/vertex-ai/docs/pipelines/intro"
+   "https://docs.cloud.google.com/vertex-ai/docs/pipelines/introduction"
   ]
  },
  {
@@ -1218,7 +1218,7 @@
   "question": "MLパイプラインを自動化する主な利点はどれか。",
   "section": "S7",
   "sources": [
-   "https://cloud.google.com/vertex-ai/docs/pipelines/intro",
+   "https://docs.cloud.google.com/vertex-ai/docs/pipelines/introduction",
    "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
   ]
  },
@@ -1279,7 +1279,7 @@
   "section": "S7",
   "sources": [
    "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf",
-   "https://cloud.google.com/vertex-ai/docs/pipelines/intro"
+   "https://docs.cloud.google.com/vertex-ai/docs/pipelines/introduction"
   ]
  },
  {
@@ -1299,7 +1299,7 @@
   "section": "S7",
   "sources": [
    "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf",
-   "https://cloud.google.com/vertex-ai/docs/pipelines/intro"
+   "https://docs.cloud.google.com/vertex-ai/docs/pipelines/introduction"
   ]
  },
  {
@@ -1441,7 +1441,7 @@
   "question": "生成AIの自動評価の役割として最も適切なものはどれか。",
   "section": "S7",
   "sources": [
-   "https://cloud.google.com/vertex-ai/docs/evaluate/overview",
+   "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
    "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
   ]
  },
@@ -1464,7 +1464,7 @@
   "question": "生成AIの人手評価が担う役割として適切なものはどれか。2つ選べ。",
   "section": "S7",
   "sources": [
-   "https://cloud.google.com/vertex-ai/docs/evaluate/overview",
+   "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
    "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
   ]
  },
@@ -1485,7 +1485,7 @@
   "section": "S7",
   "sources": [
    "https://developers.google.com/machine-learning/crash-course",
-   "https://cloud.google.com/vertex-ai/docs/evaluate/overview"
+   "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview"
   ]
  },
  {

@@ -167,7 +167,7 @@
   "section": "S7",
   "sources": [
    "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf",
-   "https://cloud.google.com/vertex-ai/docs/pipelines/intro",
+   "https://docs.cloud.google.com/vertex-ai/docs/pipelines/introduction",
    "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview"
   ],
   "title": "MLライフサイクルとMLOps：作って終わりにしない運用の全体像"
@@ -203,7 +203,7 @@
   "sources": [
    "https://developers.google.com/machine-learning/crash-course",
    "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview",
-   "https://cloud.google.com/vertex-ai/docs/evaluate/overview"
+   "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview"
   ],
   "title": "評価と監視：指標の読み方、ドリフト、生成AI評価の自動と人手の分担"
  },
