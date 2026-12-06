@@ -179,8 +179,8 @@ def cert_chapter(num, mode, label, meta):
     story.append(P(
         f"この章の教材は、学習パスの{len(courses)}コース（レッスン{len(lessons)}本、"
         f"コースクイズ{len(quizzes)}回分）、問題バンク{n_bank}問とコースクイズ専用{n_quiz_only}問、"
-        f"用語{len(terms)}語で構成される。レッスンはGoogle Skillsの学習パスのコース順に並び、"
-        f"問題と用語は公式試験ガイドのセクションで分類する。", "body"))
+        f"用語{len(terms)}語で構成されます。レッスンはGoogle Skillsの学習パスのコース順に並び、"
+        f"問題と用語は公式試験ガイドのセクションで分類します。", "body"))
 
     # 表X-1 コース構成
     quiz_by_course = {}
@@ -244,8 +244,8 @@ def plain_chapter(num, mode, label, meta):
     story.append(P(f"第{num}章 {label}", "h1"))
     story.append(P(
         f"この章の教材は、レッスン{len(lessons)}本、問題{len(questions)}問、"
-        f"用語{len(terms)}語で構成される。{len(sections)}つのセクションに分け、"
-        f"各セクションにレッスン2本を置く構成である。", "body"))
+        f"用語{len(terms)}語で構成されます。{len(sections)}つのセクションに分け、"
+        f"各セクションにレッスン2本を置く構成です。", "body"))
     rows = []
     for s, title in sections.items():
         rows.append([s, title,
@@ -305,17 +305,17 @@ def build(out_path):
                         "表1 全モードの教材構成（アプリの教材データから集計）", align_center_cols=(1, 2, 3, 4))
     story.append(P(
         "問題数の内訳として、CDLの308問にはコースクイズ専用4問、Generative AI Leaderの281問には"
-        "コースクイズ専用46問を含む。全部統合モードはコースクイズ専用問題を除いて収録するため、"
-        "合計は1,039問となる。", "body"))
+        "コースクイズ専用46問を含みます。全部統合モードはコースクイズ専用問題を除いて収録するため、"
+        "合計は1,039問となります。", "body"))
     story.append(P("本資料について", "h2"))
     story.append(P(
         "本資料は、学習アプリ「Google Cloud資格学習」の教材データ（レッスンの要点、用語集、問題バンク）から"
-        "要点を機械的に抽出・整形したものである。各レッスンの要点と「よくある誤解」、セクション別の重要用語を"
-        "モード別に収録する。資格2モードのレッスンは、Google Skillsの学習パス（CDLは6コース、Generative AI "
-        "Leaderは5コース）の構成と順序に沿って再構成した内容であり、問題と用語の分類は公式試験ガイド"
-        "（CDLは2026年8月12日改定の6セクション版、Generative AI Leaderは4分野版）に準拠する。"
+        "要点を機械的に抽出・整形したものです。各レッスンの要点と「よくある誤解」、セクション別の重要用語を"
+        "モード別に収録します。資格2モードのレッスンは、Google Skillsの学習パス（CDLは6コース、Generative AI "
+        "Leaderは5コース）の構成と順序に沿って再構成した内容で、問題と用語の分類は公式試験ガイド"
+        "（CDLは2026年8月12日改定の6セクション版、Generative AI Leaderは4分野版）に準拠します。"
         "NotebookLM・StudioとGoogle Cloud（教養）の2モードは、Skillsと上位のGoogle認定資格の範囲も含めて"
-        "拡充した教養モードであり、各8セクション構成である。", "body"))
+        "拡充した教養モードで、各8セクション構成です。", "body"))
     story.append(P("目次", "h2"))
     for line in ["第1章 Cloud Digital Leader（CDL）",
                  "第2章 Generative AI Leader",
@@ -372,7 +372,7 @@ def build(out_path):
                         "表A-2 資格試験の形式")
     story.append(P(
         "アプリの模試は、資格2モードでは本番形式に合わせた90分・55問で実施し、分野別の配分抽選、"
-        "見直しフラグ、中断と再開に対応しています。合格点は公式に公開されていないため、アプリの70%は"
+        "見直しフラグ、中断と再開に対応しています。合格点は公式に公開されていないため、アプリの90%は"
         "学習上の目安として示す値です。NotebookLM・StudioとGoogle Cloud（教養）の2モードは"
         "資格試験対策ではなく、アプリ内の総合テスト（30問、全部統合モードは55問）で正答率のみを"
         "確認する学習用モードです。", "body"))
