@@ -144,9 +144,9 @@ let glossary = {q:'', section:'ALL', filter:'ALL'};
 let currentLesson = null;
 
 function perMode(make){ const o={}; MODE_IDS.forEach(id=>{ o[id]=make(); }); return o; }
-function defaultState(){ return {schemaVersion:SCHEMA_VERSION, mode:'cdl', answers:perMode(()=>({})), known:perMode(()=>[]), mockHistory:[], lessonsRead:perMode(()=>[]), settings:{theme:'system', startMode:'last', shuffleChoices:false, cardStart:'front'}, bookmarks:perMode(()=>[]), mistakes:perMode(()=>[]), srs:perMode(()=>({})), first:perMode(()=>({})), attempts:perMode(()=>({})), cardLevel:perMode(()=>({})), termBookmarks:perMode(()=>[])}; }
+function defaultState(){ return {schemaVersion:SCHEMA_VERSION, mode:'cdl', answers:perMode(()=>({})), known:perMode(()=>[]), mockHistory:[], lessonsRead:perMode(()=>[]), settings:{theme:'system', startMode:'last', cardStart:'front'}, bookmarks:perMode(()=>[]), mistakes:perMode(()=>[]), srs:perMode(()=>({})), first:perMode(()=>({})), attempts:perMode(()=>({})), cardLevel:perMode(()=>({})), termBookmarks:perMode(()=>[])}; }
 function backupCorrupt(raw){ try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e){} }
-function loadState(){ const d = defaultState(); let raw=null; try{ raw = localStorage.getItem(LS_KEY); const s = raw? JSON.parse(raw): null; if(s && s.mode && s.answers){ const merged = Object.assign(d, s); merged.schemaVersion = SCHEMA_VERSION; merged.settings = Object.assign({theme:'system', startMode:'last', shuffleChoices:false, cardStart:'front'}, s.settings||{}); MODE_IDS.forEach(id=>{ merged.answers[id] = (s.answers && s.answers[id] && typeof s.answers[id]==='object')? s.answers[id]:{}; merged.known[id] = (s.known && Array.isArray(s.known[id]))? s.known[id]:[]; merged.lessonsRead[id] = (s.lessonsRead && Array.isArray(s.lessonsRead[id]))? s.lessonsRead[id]:[]; merged.bookmarks[id] = (s.bookmarks && Array.isArray(s.bookmarks[id]))? s.bookmarks[id]:[]; merged.mistakes[id] = (s.mistakes && Array.isArray(s.mistakes[id]))? s.mistakes[id]:[]; merged.srs[id] = (s.srs && s.srs[id] && typeof s.srs[id]==='object')? s.srs[id]:{}; merged.first[id] = (s.first && s.first[id] && typeof s.first[id]==='object')? s.first[id]:{}; merged.attempts[id] = (s.attempts && s.attempts[id] && typeof s.attempts[id]==='object')? s.attempts[id]:{}; merged.cardLevel[id] = (s.cardLevel && s.cardLevel[id] && typeof s.cardLevel[id]==='object')? s.cardLevel[id]:{}; merged.termBookmarks[id] = (s.termBookmarks && Array.isArray(s.termBookmarks[id]))? s.termBookmarks[id]:[]; }); if(!Array.isArray(merged.mockHistory)) merged.mockHistory=[]; return merged; } if(raw) backupCorrupt(raw); }catch(e){ backupCorrupt(raw); } return d; }
+function loadState(){ const d = defaultState(); let raw=null; try{ raw = localStorage.getItem(LS_KEY); const s = raw? JSON.parse(raw): null; if(s && s.mode && s.answers){ const merged = Object.assign(d, s); merged.schemaVersion = SCHEMA_VERSION; merged.settings = Object.assign({theme:'system', startMode:'last', cardStart:'front'}, s.settings||{}); MODE_IDS.forEach(id=>{ merged.answers[id] = (s.answers && s.answers[id] && typeof s.answers[id]==='object')? s.answers[id]:{}; merged.known[id] = (s.known && Array.isArray(s.known[id]))? s.known[id]:[]; merged.lessonsRead[id] = (s.lessonsRead && Array.isArray(s.lessonsRead[id]))? s.lessonsRead[id]:[]; merged.bookmarks[id] = (s.bookmarks && Array.isArray(s.bookmarks[id]))? s.bookmarks[id]:[]; merged.mistakes[id] = (s.mistakes && Array.isArray(s.mistakes[id]))? s.mistakes[id]:[]; merged.srs[id] = (s.srs && s.srs[id] && typeof s.srs[id]==='object')? s.srs[id]:{}; merged.first[id] = (s.first && s.first[id] && typeof s.first[id]==='object')? s.first[id]:{}; merged.attempts[id] = (s.attempts && s.attempts[id] && typeof s.attempts[id]==='object')? s.attempts[id]:{}; merged.cardLevel[id] = (s.cardLevel && s.cardLevel[id] && typeof s.cardLevel[id]==='object')? s.cardLevel[id]:{}; merged.termBookmarks[id] = (s.termBookmarks && Array.isArray(s.termBookmarks[id]))? s.termBookmarks[id]:[]; }); if(!Array.isArray(merged.mockHistory)) merged.mockHistory=[]; return merged; } if(raw) backupCorrupt(raw); }catch(e){ backupCorrupt(raw); } return d; }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 /* settings: theme + start mode */
 if(MODE_IDS.includes(state.settings.startMode)){ state.mode = state.settings.startMode; }
@@ -536,7 +536,7 @@ function syncSessionQ(){
   const qid = s.ids[s.idx]; practice.qid = qid;
   const r = s.res[qid];
   practice.checked = !!r; practice.selected = [];
-  if(practice.orderFor!==qid){ practice.orderFor = qid; const q=Qs().find(x=>x.id===qid); practice.order = q? (state.settings.shuffleChoices? shuffle(q.choices.map((_,i)=>i)) : q.choices.map((_,i)=>i)) : []; }
+  if(practice.orderFor!==qid){ practice.orderFor = qid; const q=Qs().find(x=>x.id===qid); practice.order = q? shuffle(q.choices.map((_,i)=>i)) : []; }
 }
 function renderPractice(){
   if(practice.listMode!=='section') return renderPracticeLegacy();
@@ -693,7 +693,7 @@ function renderPracticeLegacy(){
   practice.idx = Math.max(0, Math.min(practice.idx, list.length-1));
   const q = list[practice.idx];
   practice.qid = q.id;
-  if(practice.orderFor!==q.id){ practice.orderFor = q.id; practice.order = state.settings.shuffleChoices? shuffle(q.choices.map((_,i)=>i)) : q.choices.map((_,i)=>i); }
+  if(practice.orderFor!==q.id){ practice.orderFor = q.id; practice.order = shuffle(q.choices.map((_,i)=>i)); }
   const rec = state.answers[mode()][q.id];
   const selected = practice.checked && rec ? rec.selected : practice.selected;
   const inputType = q.multi? 'checkbox':'radio';
@@ -758,7 +758,7 @@ function buildMockIds(){
 function stopMockTimer(){ if(mock && mock.timerId){ clearInterval(mock.timerId); mock.timerId=null; } }
 const MOCK_LS = 'google-cloud-master:mock:v1';
 function saveMockSession(){ try{ if(mock && !mock.submitted){ const rest = Object.assign({}, mock); delete rest.timerId; delete rest.result; rest.mode = mode(); localStorage.setItem(MOCK_LS, JSON.stringify(rest)); } }catch(e){} }
-function loadMockSession(){ try{ const s = JSON.parse(localStorage.getItem(MOCK_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.flags=s.flags||{}; s.answers=s.answers||{}; s.idx=s.idx||0; s.submitted=false; return s; } }catch(e){} return null; }
+function loadMockSession(){ try{ const s = JSON.parse(localStorage.getItem(MOCK_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.flags=s.flags||{}; s.answers=s.answers||{}; s.orders=s.orders||{}; s.idx=s.idx||0; s.submitted=false; return s; } }catch(e){} return null; }
 function clearMockSession(){ try{ localStorage.removeItem(MOCK_LS); }catch(e){} }
 function startMockTimer(){ stopMockTimer(); if(!mock) return; mock.timerId = setInterval(()=>{ const el=document.getElementById('timer'); if(!el || !mock){ stopMockTimer(); return; } if(mock.endsAt){ const left = mock.endsAt - Date.now(); if(left<=0){ submitMock(true); return; } el.textContent = fmtTime(left); el.classList.toggle('low', left<5*60*1000); } else { el.textContent = fmtTime(Date.now()-(mock.startedAt||Date.now())); } }, 500); }
 function renderMock(){
@@ -773,7 +773,7 @@ function renderMock(){
     document.getElementById('start').addEventListener('click',()=>{
       if(!Qs().length){ alert('このモードの問題はまだありません。'); return; }
       clearMockSession();
-      mock = {ids: buildMockIds(), answers:{}, flags:{}, idx:0, startedAt: Date.now(), endsAt: exam? Date.now()+90*60*1000 : null, submitted:false, result:null, timerId:null};
+      mock = {ids: buildMockIds(), answers:{}, flags:{}, orders:{}, idx:0, startedAt: Date.now(), endsAt: exam? Date.now()+90*60*1000 : null, submitted:false, result:null, timerId:null};
       startMockTimer(); saveMockSession(); render();
     });
     const rs=document.getElementById('resume'); if(rs) rs.addEventListener('click',()=>{ mock = saved; mock.result=null; mock.submitted=false; mock.timerId=null; startMockTimer(); render(); });
@@ -782,11 +782,14 @@ function renderMock(){
   if(mock.submitted){ renderMockResult(); return; }
   const q = Qs().find(x=>x.id===mock.ids[mock.idx]);
   const sel = mock.answers[q.id]||[];
+  mock.orders = mock.orders||{};
+  if(!mock.orders[q.id]){ mock.orders[q.id] = shuffle(q.choices.map((_,i)=>i)); saveMockSession(); }
+  const ord = mock.orders[q.id];
   const inputType = q.multi? 'checkbox':'radio';
   viewEl.innerHTML = `<section class="card">
   <div class="qmeta"><span class="timer" id="timer">${fmtTime(mock.endsAt? mock.endsAt-Date.now() : Date.now()-(mock.startedAt||Date.now()))}</span><span class="mut">${mock.endsAt? '残り時間':'経過時間'}</span><span class="tag">${q.section}</span><span class="mut">${mock.idx+1} / ${mock.ids.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="mflag" aria-pressed="${!!(mock.flags && mock.flags[q.id])}">${mock.flags && mock.flags[q.id]? '⚑ 見直し':'⚐ 見直し'}</button></div>
   <p style="font-size:16px"><b>${linkTermsHTML(q.question, false)}</b></p>
-  ${q.choices.map((c,i)=>`<label class="choice"><input type="${inputType}" name="mchoice" value="${i}" ${sel.includes(i)?'checked':''}><span>${linkTermsHTML(c, false)}</span></label>`).join('')}
+  ${ord.map(oi=>`<label class="choice"><input type="${inputType}" name="mchoice" value="${oi}" ${sel.includes(oi)?'checked':''}><span>${linkTermsHTML(q.choices[oi], false)}</span></label>`).join('')}
   <div class="btnrow"><button class="btn sec" id="mprev" ${mock.idx===0?'disabled':''}>前へ</button><button class="btn sec" id="mnext" ${mock.idx>=mock.ids.length-1?'disabled':''}>次へ</button><button class="btn" id="msubmit">提出する</button><button class="btn sec" id="mpause">中断する</button></div>
   <h3>問題一覧</h3><div class="overview">${mock.ids.map((id,i)=>`<button type="button" data-midx="${i}" class="${mock.answers[id] && mock.answers[id].length?'done':''} ${mock.flags && mock.flags[id]?'flag':''} ${i===mock.idx?'cur':''}" aria-label="${i+1}問目へ${mock.flags && mock.flags[id]?'（見直しフラグ）':''}">${i+1}</button>`).join('')}</div>
   </section>`;
@@ -886,8 +889,6 @@ function renderSettings(){
   <div class="chips" role="group" aria-label="テーマ">${chip('theme','light','ライト',th)}${chip('theme','dark','ダーク',th)}${chip('theme','system','端末に合わせる',th)}</div>
   <h3>起動時に開くモード</h3>
   <div class="chips" role="group" aria-label="起動時に開くモード">${MODE_IDS.map(id=>chip('startMode',id,shortLabel(id),sm)).join('')}${chip('startMode','last','前回のモード',sm)}</div>
-  <h3>演習</h3>
-  <div class="chips" role="group" aria-label="演習の設定"><button type="button" id="set-shuffle" aria-pressed="${!!state.settings.shuffleChoices}">選択肢シャッフル：${state.settings.shuffleChoices?'ON':'OFF'}</button></div>
   <h3>単語帳</h3>
   <div class="chips" role="group" aria-label="カードの開始面">${chip('cardStart','front','表（用語）から',state.settings.cardStart||'front')}${chip('cardStart','back','裏（定義）から',state.settings.cardStart||'front')}</div>
   <p class="mut">カードは左右スワイプでも前後に送れます。スワイプでは自己評価は付きません。</p>
@@ -900,7 +901,6 @@ function renderSettings(){
   </div>
   </section>`;
   viewEl.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{ state.settings[b.dataset.set]=b.dataset.val; save(); applyTheme(); render(); }));
-  document.getElementById('set-shuffle').addEventListener('click',()=>{ state.settings.shuffleChoices=!state.settings.shuffleChoices; save(); render(); });
   document.getElementById('set-export').addEventListener('click',()=>{
     const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'google-cloud-master-state.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
