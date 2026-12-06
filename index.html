@@ -127,7 +127,7 @@ footer{max-width:960px;margin:0 auto;padding:6px 16px 18px;color:var(--mut);font
 <script>
 "use strict";
 const DATA = window.APP_DATA;
-if(!DATA){ document.getElementById('view').innerHTML = '<div class="card"><h2>データを読み込めなかった</h2><p>data.js が同じフォルダにあるか確認すること。</p></div>'; throw new Error('APP_DATA missing'); }
+if(!DATA){ document.getElementById('view').innerHTML = '<div class="card"><h2>データを読み込めなかった</h2><p>data.js が同じフォルダにあるか確認してください。</p></div>'; throw new Error('APP_DATA missing'); }
 const MODE_IDS = Object.keys(DATA.meta || {cdl:{}, genai:{}});
 const SHORTS = {cdl:'CDL', genai:'GenAI Leader', nlm:'NotebookLM', gcloud:'Google Cloud', all:'全部統合'};
 function shortLabel(id){ const m = DATA.meta[id]||{}; return m.short || SHORTS[id] || id; }
@@ -448,7 +448,7 @@ function renderLessons(){
       items += `<button type="button" class="lesson-item" data-lesson="${esc(l.id)}"><span><b>${l.order}. ${esc(l.title)}</b><br><span class="mut">${esc(l.moduleTitle||'')}</span></span>${state.lessonsRead[mode()].includes(l.id)?'<span class="tag">読了</span>':''}</button>`;
     }
     viewEl.innerHTML = `<section class="card"><h2>レッスン（${Ls().length}本）</h2>
-    <p class="mut">Skills学習パスのコース順に並んでいる。各レッスンを開くと、原典のSkillsレッスンへのリンクがある。</p>
+    <p class="mut">Skills学習パスのコース順に並んでいます。各レッスンを開くと、原典のSkillsレッスンへのリンクがあります。</p>
     ${items}${summaryLink()}${sourceNote()}</section>`;
   } else {
   viewEl.innerHTML = `<section class="card"><h2>レッスン（${Ls().length}本）</h2>
@@ -556,7 +556,7 @@ function quizCardHTML(){
   practice.quizCourse = sel;
   const inCourse = sets.filter(z=>z.course===sel);
   return `<section class="card"><h2>コースクイズ</h2>
-  <p class="mut">Skills学習パスのコースごとに、モジュール末クイズへ取り組める。レッスンの順序に沿った確認用で、上の演習・模試の出題範囲とは別枠だ。</p>
+  <p class="mut">Skills学習パスのコースごとに、モジュール末のクイズに取り組めます。レッスンの順序に沿った確認用で、上の演習・模試の出題範囲とは別枠です。</p>
   <div class="chips" role="group" aria-label="コース選択">${courses.map(z=>`<button type="button" data-qcourse="${esc(z.course)}" aria-pressed="${sel===z.course}">${esc(z.courseTitle)}</button>`).join('')}</div>
   ${inCourse.map(z=>`<div class="listrow"><span><b>クイズ：${esc(z.moduleTitle||'')}</b><br><span class="mut">${z.questionIds.length}問</span></span><button type="button" class="btn sec" data-quiz="${esc(z.id)}">開始する</button></div>`).join('')}
   </section>`;
@@ -573,7 +573,7 @@ function renderPracticeSetup(){
   const list = practiceList();
   const saved = loadSessionStore();
   viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>${practiceHead()}
-  <p class="mut">条件を決めてスタートを押すと、その回の問題が始まる。過去に解いた問題も含め、全て解き直せる。</p>
+  <p class="mut">条件を決めてスタートを押すと、その回の問題が始まります。過去に解いた問題も含め、すべて解き直せます。</p>
   <div class="btnrow"><button type="button" class="btn" id="pstart" ${list.length?'':'disabled'}>スタート（${list.length}問）</button></div>
   ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="presume">再開する（${Math.min(saved.idx+1, saved.ids.length)}問目から／全${saved.ids.length}問・解いた${Object.keys(saved.res).length}問${saved.quizTitle? '・'+esc(saved.quizTitle):''}）</button><button type="button" class="bmbtn" id="pdiscard">中断した回を破棄</button></div>`:''}
   ${sourceNote()}</section>${quizCardHTML()}`;
@@ -601,7 +601,7 @@ function renderSessionRun(){
   <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
   <div class="btnrow">
     <button type="button" class="btn sec" id="prev" ${s.idx===0?'disabled':''}>前へ</button>
-    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定する`:'選択するとその場で判定する'}</span>`}
+    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定します`:'選択するとその場で判定します'}</span>`}
     <button type="button" class="btn sec" id="next" ${s.idx>=s.ids.length-1?'disabled':''}>次へ</button>
   </div>
   ${practice.checked? `<div class="feedback ${r && r.correct?'ok':'ng'}" role="status"><b>${r && r.correct?'正解':'不正解'}</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`:''}
@@ -629,7 +629,7 @@ function renderSessionRun(){
   if(prev) prev.addEventListener('click',()=>{ s.idx--; syncSessionQ(); saveSessionStore(); render(); });
   if(next) next.addEventListener('click',()=>{ s.idx++; syncSessionQ(); saveSessionStore(); render(); });
   if(retry) retry.addEventListener('click',()=>{ delete s.res[q.id]; practice.checked=false; practice.selected=[]; practice.orderFor=null; syncSessionQ(); saveSessionStore(); render(); });
-  document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断するか？「再開する」から続きができる。')){ saveSessionStore(); practice.session=null; practice.phase='setup'; render(); } });
+  document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveSessionStore(); practice.session=null; practice.phase='setup'; render(); } });
   document.getElementById('finish').addEventListener('click',()=>{ clearSessionStore(); practice.resultFilter='ALL'; practice.phase='result'; render(); });
 }
 function resultIds(f){
@@ -704,7 +704,7 @@ function renderPracticeLegacy(){
   <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
   <div class="btnrow">
     <button type="button" class="btn sec" id="prev" ${practice.idx===0?'disabled':''}>前へ</button>
-    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定する`:'選択するとその場で判定する'}</span>`}
+    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定します`:'選択するとその場で判定します'}</span>`}
     <button type="button" class="btn sec" id="next" ${practice.idx>=list.length-1?'disabled':''}>次へ</button>
   </div>
   ${practice.checked? `<div class="feedback ${isCorrect(q,selected)?'ok':'ng'}" role="status"><b>${isCorrect(q,selected)?'正解':'不正解'}</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`:''}
@@ -766,7 +766,7 @@ function renderMock(){
     const exam = isExam(); const saved = loadMockSession();
     viewEl.innerHTML = `<section class="card"><h2>${exam? '模試':'総合テスト'}（${esc(M().short)}）</h2>
     ${exam? `<p>55問 ・ 90分 ・ 配分：${Object.entries(M().mockDistribution).map(([s,n])=>`${s} ${n}問`).join(' / ')}</p><p class="mut">複数選択問題を含む。</p>`
-    : `<p>${Math.min(M().mockTotal || 30, Qs().length)}問 ・ 時間制限なし（目安60分） ・ 全セクションから配分抽選</p><p class="mut">合否ではなく正答率で結果を表示する。</p>`}
+    : `<p>${Math.min(M().mockTotal || 30, Qs().length)}問 ・ 時間制限なし（目安60分） ・ 全セクションから配分抽選</p><p class="mut">合否ではなく正答率で結果を表示します。</p>`}
     <div class="btnrow"><button class="btn" id="start">${exam? '模試':'総合テスト'}を開始する</button>${saved? '<button class="btn sec" id="resume">中断した回を再開する</button>':''}</div>
     ${state.mockHistory.filter(h=>h.mode===mode()).length? `<h3>履歴</h3><ul>${state.mockHistory.filter(h=>h.mode===mode()).slice(-5).reverse().map(h=>`<li>${esc(h.date)}：${h.correct}/${h.total}問（${h.score}%）</li>`).join('')}</ul>`:''}
     </section>`;
@@ -799,7 +799,7 @@ function renderMock(){
   document.getElementById('mprev').addEventListener('click',()=>{mock.idx--; saveMockSession(); render();});
   document.getElementById('mnext').addEventListener('click',()=>{mock.idx++; saveMockSession(); render();});
   document.getElementById('mpause').addEventListener('click',()=>{ saveMockSession(); stopMockTimer(); mock=null; render(); });
-  document.getElementById('msubmit').addEventListener('click',()=>{ if(confirm('提出するか？')) submitMock(false); });
+  document.getElementById('msubmit').addEventListener('click',()=>{ if(confirm('提出しますか？')) submitMock(false); });
 }
 function fmtTime(ms){ ms=Math.max(0,ms); const s=Math.ceil(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
 function submitMock(timeout){
@@ -834,9 +834,9 @@ function renderReview(){
   const qs = ids.map(id=>Qs().find(q=>q.id===id)).filter(Boolean);
   const dueN = srsDueCount();
   viewEl.innerHTML = `<section class="card"><h2>復習リスト（${qs.length}問）</h2>
-  ${qs.length? `<div class="qmeta"><span class="tag">期限到来 ${dueN}問</span><span class="mut">間隔反復：復習で期限到来後に正解すると 1→3→7→14→30日 と間隔が伸び、最終段の正解で卒業する。通常演習の解き直しでは間隔は動かない</span></div><div class="btnrow" style="margin:0 0 6px"><button class="btn" id="review-start">復習を開始する</button></div>
+  ${qs.length? `<div class="qmeta"><span class="tag">期限到来 ${dueN}問</span><span class="mut">間隔反復：復習で期限到来後に正解すると 1→3→7→14→30日 と間隔が伸び、最終段の正解で卒業します。通常演習の解き直しでは間隔は動きません</span></div><div class="btnrow" style="margin:0 0 6px"><button class="btn" id="review-start">復習を開始する</button></div>
   ${qs.map(q=>{ const s=srsMap()[q.id]; const dueTxt = s? (s.due<=t? '期限到来':'次回 '+s.due)+' ・ 間隔'+s.interval+'日' : '期限到来'; return `<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}<br><span class="mut">${dueTxt}</span></span><button type="button" class="btn sec" data-jump="${esc(q.id)}">この問題</button><button type="button" class="bmbtn" data-drop="${esc(q.id)}">外す</button></div>`; }).join('')}`
-  : '<p class="mut">復習リストは空だ。演習・模試で間違えた問題がここにたまる。</p>'}
+  : '<p class="mut">復習リストは空です。演習・模試で間違えた問題がここにたまります。</p>'}
   </section>`;
   const st=document.getElementById('review-start'); if(st) st.addEventListener('click',()=>startPractice('review'));
   viewEl.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>startPractice('review', b.dataset.jump)));
@@ -849,7 +849,7 @@ function renderSaved(){
   viewEl.innerHTML = `<section class="card"><h2>保存した問題（${qs.length}問）</h2>
   ${qs.length? `<div class="btnrow" style="margin:0 0 6px"><button class="btn" id="saved-start">保存した問題だけ演習する</button></div>
   ${qs.map(q=>`<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-jump="${esc(q.id)}">演習する</button><button type="button" class="bmbtn" data-unbm="${esc(q.id)}" aria-label="ブックマークを外す">★ 外す</button></div>`).join('')}`
-  : '<p class="mut">保存した問題はまだない。演習や模試レビューの「☆ 保存」で追加できる。</p>'}
+  : '<p class="mut">保存した問題はまだありません。演習や模試レビューの「☆ 保存」で追加できます。</p>'}
   </section>`;
   const st=document.getElementById('saved-start'); if(st) st.addEventListener('click',()=>startPractice('bookmarks'));
   viewEl.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>startPractice('bookmarks', b.dataset.jump)));
@@ -871,7 +871,7 @@ function renderStats(){
     <div class="stat"><span class="mut">通算正答率</span><b>${tN? pct(tOk,tN)+'%':'—'}</b><span class="mut">全 ${tN} 回の回答</span></div>
     <div class="stat"><span class="mut">復習の卒業</span><b>${Object.keys(state.srs[mode()]).length? srsDueCount()+'問が期限到来':'—'}</b><span class="mut">復習リスト ${mkList().length}問</span></div>
   </div>
-  <p class="mut">初見正答率は各問題の最初の回答だけで集計し、再解答では上書きされない。再挑戦正答率は2回目以降の回答、通算正答率は全回答の集計だ。ダッシュボードや下記の「最新正答率」は各問題の最新の回答で集計した別の指標だ。</p></section>
+  <p class="mut">初見正答率は各問題の最初の回答だけで集計し、再解答では上書きされません。再挑戦正答率は2回目以降の回答、通算正答率は全回答の集計です。ダッシュボードや下記の「最新正答率」は各問題の最新の回答で集計した別の指標です。</p></section>
   <section class="card"><h3>セクション別 到達度</h3>
   ${st.map(x=>`<div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between"><span>${x.s} ${esc(M().sections[x.s])}</span><span class="mut">到達 ${x.cover}%（${x.done}/${x.total}問）・ 最新正答率 ${x.rate}%</span></div><div class="bar" role="progressbar" aria-valuenow="${x.cover}" aria-valuemin="0" aria-valuemax="100" aria-label="${x.s} 到達度"><i style="width:${x.cover}%"></i></div></div>`).join('')}
   </section>`;
@@ -890,7 +890,7 @@ function renderSettings(){
   <div class="chips" role="group" aria-label="演習の設定"><button type="button" id="set-shuffle" aria-pressed="${!!state.settings.shuffleChoices}">選択肢シャッフル：${state.settings.shuffleChoices?'ON':'OFF'}</button></div>
   <h3>単語帳</h3>
   <div class="chips" role="group" aria-label="カードの開始面">${chip('cardStart','front','表（用語）から',state.settings.cardStart||'front')}${chip('cardStart','back','裏（定義）から',state.settings.cardStart||'front')}</div>
-  <p class="mut">カードは左右スワイプでも前後に送れる。スワイプでは自己評価は付かない。</p>
+  <p class="mut">カードは左右スワイプでも前後に送れます。スワイプでは自己評価は付きません。</p>
   <h3>記録の管理</h3>
   <div class="btnrow" style="margin-top:4px">
     <button class="btn sec" id="set-export">エクスポート（JSON）</button>
@@ -908,10 +908,10 @@ function renderSettings(){
   document.getElementById('set-import-file').addEventListener('change',e=>{
     const file = e.target.files && e.target.files[0]; if(!file) return;
     const reader = new FileReader();
-    reader.onload = ()=>{ try{ const s = JSON.parse(String(reader.result)); if(!s || !s.mode || !s.answers) throw new Error('invalid'); try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); }catch(_){} localStorage.setItem(LS_KEY, JSON.stringify(s)); state = loadState(); save(); applyTheme(); stopMockTimer(); mock=null; view='settings'; render(); alert('インポートした。'); }catch(_){ alert('読み込めなかった。現在の記録はそのままだ。'); } };
+    reader.onload = ()=>{ try{ const s = JSON.parse(String(reader.result)); if(!s || !s.mode || !s.answers) throw new Error('invalid'); try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); }catch(_){} localStorage.setItem(LS_KEY, JSON.stringify(s)); state = loadState(); save(); applyTheme(); stopMockTimer(); mock=null; view='settings'; render(); alert('インポートしました。'); }catch(_){ alert('読み込めませんでした。現在の記録はそのままです。'); } };
     reader.readAsText(file);
   });
-  document.getElementById('set-reset').addEventListener('click',()=>{ if(!confirm('学習記録をすべて初期化するか？')) return; try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); localStorage.removeItem(LS_KEY); localStorage.removeItem(MOCK_LS); }catch(_){} state = defaultState(); stopMockTimer(); mock=null; view='settings'; save(); applyTheme(); render(); });
+  document.getElementById('set-reset').addEventListener('click',()=>{ if(!confirm('学習記録をすべて初期化しますか？')) return; try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); localStorage.removeItem(LS_KEY); localStorage.removeItem(MOCK_LS); }catch(_){} state = defaultState(); stopMockTimer(); mock=null; view='settings'; save(); applyTheme(); render(); });
 }
 
 /* ---------- glossary ---------- */
@@ -929,7 +929,7 @@ function renderGlossary(){
   <label class="mut" for="gq">検索</label><input type="search" id="gq" value="${esc(glossary.q)}" placeholder="用語・読み・説明で検索" autocomplete="off">
   ${sectionChips(glossary.section)}
   <div class="chips" role="group" aria-label="状態の絞り込み">${[['ALL','すべて'],['BM','ブックマーク'],['KNOWN','知ってる'],['FUZZY','あいまい'],['UNKNOWN','知らない'],['TODO','未評価']].map(([k,label])=>`<button type="button" data-gf="${k}" aria-pressed="${gf===k}">${label}（${gcounts[k]}）</button>`).join('')}</div>
-  <p class="mut">${list.length} 件 ・ 単語帳と連携（☆と自己評価は共通だ）</p>
+  <p class="mut">${list.length} 件 ・ 単語帳と連携（☆と自己評価は共通です）</p>
   ${list.map(t=>{ const v=lvOf(t); const bmed=tbList().includes(t.term); return `<div class="term"><b>${esc(t.term)}</b>${t.reading?` <span class="mut">（${esc(t.reading)}）</span>`:''} <span class="tag">${t.section}</span> <span class="tag">${lvLabel(v)}</span> <button type="button" class="bmbtn" data-gbm="${esc(t.term)}" aria-pressed="${bmed}" aria-label="${esc(t.term)}をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button><br>${esc(t.definition)}</div>`; }).join('') || '<p>該当する用語がありません。</p>'}
   </section>`;
   const input=document.getElementById('gq');
@@ -960,7 +960,7 @@ function renderCardSetup(){
   const saved = loadCardStore();
   viewEl.innerHTML = `<section class="card"><h2>単語帳</h2>${sectionChips(cardState.section)}
   <div class="chips" role="group" aria-label="出題順"><button type="button" data-cshuffle="1" aria-pressed="${!!cardState.shuffle}">単語シャッフル：${cardState.shuffle?'ON':'OFF'}</button></div>
-  <p class="mut">条件を決めてスタートを押すと、その回の単語が始まる。「知らない／あいまい／知ってる」を押すと記録して次のカードに進む。</p>
+  <p class="mut">条件を決めてスタートを押すと、その回の単語が始まります。「知らない／あいまい／知ってる」を押すと記録して次のカードに進みます。</p>
   <div class="btnrow"><button type="button" class="btn" id="cstart" ${list.length?'':'disabled'}>スタート（${list.length}語）</button></div>
   ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="cresume">再開する（${Math.min(saved.idx+1, saved.ids.length)}枚目から／全${saved.ids.length}語・評価した${Object.keys(saved.res).length}語）</button><button type="button" class="bmbtn" id="cdiscard">中断した回を破棄</button></div>`:''}
   ${sourceNote()}</section>`;
@@ -1030,7 +1030,7 @@ function renderCardRun(){
     if(s.idx < s.ids.length-1){ s.idx++; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); }
     else { clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); }
   }));
-  document.getElementById('csuspend').addEventListener('click',()=>{ if(confirm('中断するか？「再開する」から続きができる。')){ saveCardStore(); cardState.session=null; cardState.phase='setup'; cardState.fromResult=false; render(); } });
+  document.getElementById('csuspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveCardStore(); cardState.session=null; cardState.phase='setup'; cardState.fromResult=false; render(); } });
   document.getElementById('cfinish').addEventListener('click',()=>{ clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); });
   const cb=document.getElementById('cback-result');
   if(cb) cb.addEventListener('click',()=>{ cardState.fromResult=false; cardState.phase='result'; render(); });
