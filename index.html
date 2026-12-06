@@ -112,7 +112,7 @@ footer{max-width:960px;margin:0 auto;padding:6px 16px 18px;color:var(--mut);font
 </header>
 <main id="view" tabindex="-1"></main>
 <footer>
-  <p>本アプリの問題・解説は公式試験ガイドの範囲に基づくオリジナル作成です。Google Cloud の公式合格点は公開されていないため、模試の70%は学習上の目安です。製品名・資格名は各権利者の商標です。本アプリは Google とは関係のない学習支援ツールです。</p>
+  <p>本アプリの問題・解説は公式試験ガイドの範囲に基づくオリジナル作成です。Google Cloud の公式合格点は公開されていないため、模試の90%は学習上の目安です。製品名・資格名は各権利者の商標です。本アプリは Google とは関係のない学習支援ツールです。</p>
 </footer>
 <div id="term-modal" class="modal-back" hidden>
   <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="tm-title">
@@ -505,7 +505,7 @@ function startPractice(listMode, qid){
 }
 function practiceHead(){
   if(practice.listMode==='bookmarks') return `<div class="qmeta"><span class="tag">保存した問題だけ</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
-  if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進む）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
+  if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進みます）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
   const lc = levelCounts();
   return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">弱点のみ</button></div>
   <div class="chips" role="group" aria-label="出題数"><span class="mut" style="align-self:center">出題数</span>${[0,10,20,50].map(n=>`<button type="button" data-lim="${n}" aria-pressed="${practice.limit===n}">${n===0?'全て':n+'問'}</button>`).join('')}</div>
@@ -765,7 +765,7 @@ function renderMock(){
   if(!mock){
     const exam = isExam(); const saved = loadMockSession();
     viewEl.innerHTML = `<section class="card"><h2>${exam? '模試':'総合テスト'}（${esc(M().short)}）</h2>
-    ${exam? `<p>55問 ・ 90分 ・ 配分：${Object.entries(M().mockDistribution).map(([s,n])=>`${s} ${n}問`).join(' / ')}</p><p class="mut">複数選択問題を含む。</p>`
+    ${exam? `<p>55問 ・ 90分 ・ 配分：${Object.entries(M().mockDistribution).map(([s,n])=>`${s} ${n}問`).join(' / ')}</p><p class="mut">複数選択問題を含みます。</p>`
     : `<p>${Math.min(M().mockTotal || 30, Qs().length)}問 ・ 時間制限なし（目安60分） ・ 全セクションから配分抽選</p><p class="mut">合否ではなく正答率で結果を表示します。</p>`}
     <div class="btnrow"><button class="btn" id="start">${exam? '模試':'総合テスト'}を開始する</button>${saved? '<button class="btn sec" id="resume">中断した回を再開する</button>':''}</div>
     ${state.mockHistory.filter(h=>h.mode===mode()).length? `<h3>履歴</h3><ul>${state.mockHistory.filter(h=>h.mode===mode()).slice(-5).reverse().map(h=>`<li>${esc(h.date)}：${h.correct}/${h.total}問（${h.score}%）</li>`).join('')}</ul>`:''}
@@ -814,7 +814,7 @@ function submitMock(timeout){
 function renderMockResult(){
   const r = mock.result; const exam = isExam();
   viewEl.innerHTML = `<section class="card"><h2>${exam? '模試結果':'総合テスト結果'}${r.timeout?'（時間切れ）':''}</h2>
-  ${exam? `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ ${r.score}%</b>　${r.score>=70? '合格目安（70%）以上です' : '合格目安（70%）まであと少しです'}</p>`
+  ${exam? `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ ${r.score}%</b>　${r.score>=90? '合格目安（90%）以上です' : '合格目安（90%）まであと少しです'}</p>`
   : `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ 正答率 ${r.score}%</b></p>`}
   <table><thead><tr><th>セクション</th><th>正解 / 出題</th><th>正答率</th></tr></thead><tbody>
   ${Object.keys(M().sections).filter(s=>r.per[s]).map(s=>`<tr><td>${s} ${esc(M().sections[s])}</td><td>${r.per[s].ok} / ${r.per[s].n}</td><td>${Math.round(r.per[s].ok/r.per[s].n*100)}%</td></tr>`).join('')}
