@@ -526,9 +526,11 @@ function bindPracticeHead(){
 }
 /* ---------- practice session flow (section mode) ---------- */
 const SESSION_LS = 'google-cloud-master:session:v1';
-function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(SESSION_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res, levelFilter:s.levelFilter||'ALL', orderMode:s.orderMode||'shuffle', quizId:s.quizId||null, quizTitle:s.quizTitle||null})); } }catch(e){} }
-function loadSessionStore(){ try{ const s=JSON.parse(localStorage.getItem(SESSION_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; s.levelFilter=s.levelFilter||'ALL'; s.orderMode=s.orderMode||'shuffle'; s.quizId=s.quizId||null; s.quizTitle=s.quizTitle||null; return s; } }catch(e){} return null; }
-function clearSessionStore(){ try{ localStorage.removeItem(SESSION_LS); }catch(e){} }
+const sessionKey = () => SESSION_LS + ':' + mode();
+function adoptLegacyStore(base, keyFn){ try{ const leg = JSON.parse(localStorage.getItem(base)||'null'); if(leg && leg.mode===mode()){ localStorage.setItem(keyFn(), JSON.stringify(leg)); localStorage.removeItem(base); return true; } }catch(e){} return false; }
+function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(sessionKey(), JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res, levelFilter:s.levelFilter||'ALL', orderMode:s.orderMode||'shuffle', quizId:s.quizId||null, quizTitle:s.quizTitle||null})); } }catch(e){} }
+function loadSessionStore(){ try{ if(!localStorage.getItem(sessionKey())) adoptLegacyStore(SESSION_LS, sessionKey); const s=JSON.parse(localStorage.getItem(sessionKey())); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; s.levelFilter=s.levelFilter||'ALL'; s.orderMode=s.orderMode||'shuffle'; s.quizId=s.quizId||null; s.quizTitle=s.quizTitle||null; return s; } }catch(e){} return null; }
+function clearSessionStore(){ try{ localStorage.removeItem(sessionKey()); const leg=JSON.parse(localStorage.getItem(SESSION_LS)||'null'); if(leg && leg.mode===mode()) localStorage.removeItem(SESSION_LS); }catch(e){} }
 function sessionMissed(){ const s=practice.session; return s? s.ids.filter(id=>s.res[id] && !s.res[id].correct) : []; }
 function syncSessionQ(){
   const s=practice.session; if(!s) return;
@@ -757,9 +759,10 @@ function buildMockIds(){
 }
 function stopMockTimer(){ if(mock && mock.timerId){ clearInterval(mock.timerId); mock.timerId=null; } }
 const MOCK_LS = 'google-cloud-master:mock:v1';
-function saveMockSession(){ try{ if(mock && !mock.submitted){ const rest = Object.assign({}, mock); delete rest.timerId; delete rest.result; rest.mode = mode(); localStorage.setItem(MOCK_LS, JSON.stringify(rest)); } }catch(e){} }
-function loadMockSession(){ try{ const s = JSON.parse(localStorage.getItem(MOCK_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.flags=s.flags||{}; s.answers=s.answers||{}; s.orders=s.orders||{}; s.idx=s.idx||0; s.submitted=false; return s; } }catch(e){} return null; }
-function clearMockSession(){ try{ localStorage.removeItem(MOCK_LS); }catch(e){} }
+const mockKey = () => MOCK_LS + ':' + mode();
+function saveMockSession(){ try{ if(mock && !mock.submitted){ const rest = Object.assign({}, mock); delete rest.timerId; delete rest.result; rest.mode = mode(); localStorage.setItem(mockKey(), JSON.stringify(rest)); } }catch(e){} }
+function loadMockSession(){ try{ if(!localStorage.getItem(mockKey())) adoptLegacyStore(MOCK_LS, mockKey); const s = JSON.parse(localStorage.getItem(mockKey())); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.flags=s.flags||{}; s.answers=s.answers||{}; s.orders=s.orders||{}; s.idx=s.idx||0; s.submitted=false; return s; } }catch(e){} return null; }
+function clearMockSession(){ try{ localStorage.removeItem(mockKey()); const leg=JSON.parse(localStorage.getItem(MOCK_LS)||'null'); if(leg && leg.mode===mode()) localStorage.removeItem(MOCK_LS); }catch(e){} }
 function startMockTimer(){ stopMockTimer(); if(!mock) return; mock.timerId = setInterval(()=>{ const el=document.getElementById('timer'); if(!el || !mock){ stopMockTimer(); return; } if(mock.endsAt){ const left = mock.endsAt - Date.now(); if(left<=0){ submitMock(true); return; } el.textContent = fmtTime(left); el.classList.toggle('low', left<5*60*1000); } else { el.textContent = fmtTime(Date.now()-(mock.startedAt||Date.now())); } }, 500); }
 function renderMock(){
   if(!mock){
@@ -911,7 +914,7 @@ function renderSettings(){
     reader.onload = ()=>{ try{ const s = JSON.parse(String(reader.result)); if(!s || !s.mode || !s.answers) throw new Error('invalid'); try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); }catch(_){} localStorage.setItem(LS_KEY, JSON.stringify(s)); state = loadState(); save(); applyTheme(); stopMockTimer(); mock=null; view='settings'; render(); alert('インポートしました。'); }catch(_){ alert('読み込めませんでした。現在の記録はそのままです。'); } };
     reader.readAsText(file);
   });
-  document.getElementById('set-reset').addEventListener('click',()=>{ if(!confirm('学習記録をすべて初期化しますか？')) return; try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); localStorage.removeItem(LS_KEY); localStorage.removeItem(MOCK_LS); }catch(_){} state = defaultState(); stopMockTimer(); mock=null; view='settings'; save(); applyTheme(); render(); });
+  document.getElementById('set-reset').addEventListener('click',()=>{ if(!confirm('学習記録をすべて初期化しますか？')) return; try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); localStorage.removeItem(LS_KEY); [SESSION_LS, CARD_LS, MOCK_LS].forEach(b=>{ localStorage.removeItem(b); MODE_IDS.forEach(id=>localStorage.removeItem(b+':'+id)); }); }catch(_){} state = defaultState(); stopMockTimer(); mock=null; view='settings'; save(); applyTheme(); render(); });
 }
 
 /* ---------- glossary ---------- */
@@ -944,9 +947,10 @@ function cardList(){ return cardState.section==='ALL'? Ts() : Ts().filter(t=>t.s
 const tbList = () => { if(!state.termBookmarks) state.termBookmarks = perMode(()=>[]); if(!Array.isArray(state.termBookmarks[mode()])) state.termBookmarks[mode()] = []; return state.termBookmarks[mode()]; };
 function toggleTermBookmark(term){ const a=tbList(); const i=a.indexOf(term); if(i>=0) a.splice(i,1); else a.push(term); save(); }
 const CARD_LS = 'google-cloud-master:cardsession:v1';
-function saveCardStore(){ try{ const s=cardState.session; if(s && cardState.phase==='run'){ localStorage.setItem(CARD_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
-function loadCardStore(){ try{ const s=JSON.parse(localStorage.getItem(CARD_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(tm=>Ts().some(t=>t.term===tm))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
-function clearCardStore(){ try{ localStorage.removeItem(CARD_LS); }catch(e){} }
+const cardKey = () => CARD_LS + ':' + mode();
+function saveCardStore(){ try{ const s=cardState.session; if(s && cardState.phase==='run'){ localStorage.setItem(cardKey(), JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
+function loadCardStore(){ try{ if(!localStorage.getItem(cardKey())) adoptLegacyStore(CARD_LS, cardKey); const s=JSON.parse(localStorage.getItem(cardKey())); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(tm=>Ts().some(t=>t.term===tm))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
+function clearCardStore(){ try{ localStorage.removeItem(cardKey()); const leg=JSON.parse(localStorage.getItem(CARD_LS)||'null'); if(leg && leg.mode===mode()) localStorage.removeItem(CARD_LS); }catch(e){} }
 let lastSwipeAt = 0;
 function renderCards(){
   const s = cardState.session;
