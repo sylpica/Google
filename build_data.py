@@ -49,8 +49,8 @@ MODES = {
         "mockDistribution": {"S1": 17, "S2": 19, "S3": 11, "S4": 8},
     },
     "nlm": {
-        "label": "NotebookLM・Studio",
-        "short": "NotebookLM",
+        "label": "Gemini Notebook（NotebookLM）・Studio",
+        "short": "Gemini Notebook",
         "notebookUrl": "https://notebook.google.com/notebook/06c14d27-da20-4e01-9f8f-f00a23f3398a",
         "sections": {},
         # mockDistribution なし → アプリ側で「総合テスト（30問・時間制限なし）」として扱う
@@ -128,7 +128,9 @@ for src in SOURCE_ORDER:
                 all_sections[new_sec] = f"{src_short}：{nm}"
             it["section"] = new_sec
         if is_term and term_name_counts.get(it.get("term"), 0) > 1:
-            it["term"] = f"{it['term']}（{src_short}）"
+            # 出典付記の短縮名（nlm の short は製品名そのものなので NLM と略す）
+            tag = "NLM" if src == "nlm" else src_short
+            it["term"] = f"{it['term']}（{tag}）"
         return it
     # quizOnly（コースクイズ専用問題）は全部統合の演習・総合テスト抽選へ混ぜない
     all_questions += [remap(q) for q in payload[src]["questions"] if not q.get("quizOnly")]

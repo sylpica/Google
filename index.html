@@ -129,24 +129,29 @@ footer{max-width:960px;margin:0 auto;padding:6px 16px 18px;color:var(--mut);font
 const DATA = window.APP_DATA;
 if(!DATA){ document.getElementById('view').innerHTML = '<div class="card"><h2>データを読み込めなかった</h2><p>data.js が同じフォルダにあるか確認してください。</p></div>'; throw new Error('APP_DATA missing'); }
 const MODE_IDS = Object.keys(DATA.meta || {cdl:{}, genai:{}});
-const SHORTS = {cdl:'CDL', genai:'GenAI Leader', nlm:'NotebookLM', gcloud:'Google Cloud', all:'全部統合'};
+const SHORTS = {cdl:'CDL', genai:'GenAI Leader', nlm:'Gemini Notebook', gcloud:'Google Cloud', all:'全部統合'};
 function shortLabel(id){ const m = DATA.meta[id]||{}; return m.short || SHORTS[id] || id; }
 const LS_KEY = 'google-cloud-master:state:v1';
 const SCHEMA_VERSION = 2;
 const BACKUP_KEY = LS_KEY + ':backup';
 const VIEWS = [['dashboard','ダッシュボード'],['lessons','レッスン'],['practice','問題演習'],['review','復習'],['saved','保存'],['mock','模試'],['glossary','用語集'],['cards','単語帳'],['stats','分析'],['settings','設定']];
+/* 用語名の改称（2026-12-09 新旧名称併記）に伴う保存データの移行 */
+const TERM_RENAMES = {'Vertex AI':'Gemini Enterprise Agent Platform','Dataproc':'Managed Service for Apache Spark','NotebookLM':'Gemini Notebook','NotebookLM（GenAI Leader）':'Gemini Notebook（GenAI Leader）','NotebookLM（NotebookLM）':'Gemini Notebook（NLM）'};
+function migrateTermNames(s){ try{ MODE_IDS.forEach(id=>{ const cl = s.cardLevel && s.cardLevel[id]; if(cl && typeof cl==='object'){ Object.keys(TERM_RENAMES).forEach(k=>{ if(k in cl){ if(!(TERM_RENAMES[k] in cl)) cl[TERM_RENAMES[k]] = cl[k]; delete cl[k]; } }); } const tb = s.termBookmarks && s.termBookmarks[id]; if(Array.isArray(tb)) s.termBookmarks[id] = tb.map(t=>TERM_RENAMES[t]||t); }); }catch(e){} }
+function migrateCardStores(){ try{ const keys = ['google-cloud-master:cardsession:v1'].concat(MODE_IDS.map(id=>'google-cloud-master:cardsession:v1:'+id)); keys.forEach(k=>{ const raw = localStorage.getItem(k); if(!raw) return; const s = JSON.parse(raw); if(s && Array.isArray(s.ids)){ s.ids = s.ids.map(t=>TERM_RENAMES[t]||t); if(s.res && typeof s.res==='object'){ const nr={}; Object.keys(s.res).forEach(t=>{ nr[TERM_RENAMES[t]||t] = s.res[t]; }); s.res = nr; } localStorage.setItem(k, JSON.stringify(s)); } }); }catch(e){} }
 let state = loadState();
+migrateCardStores();
 let view = 'dashboard';
 let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourse:null};
 let mock = null; // {ids, answers:{}, idx, endsAt, timerId, submitted, result}
-let cardState = {section:'ALL', idx:0, flipped:false, phase:'setup', session:null, shuffle:true, resultFilter:'ALL'};
+let cardState = {section:'ALL', idx:0, flipped:false, phase:'setup', session:null, shuffle:true, resultFilter:'ALL', filters:{KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true}};
 let glossary = {q:'', section:'ALL', filter:'ALL'};
 let currentLesson = null;
 
 function perMode(make){ const o={}; MODE_IDS.forEach(id=>{ o[id]=make(); }); return o; }
 function defaultState(){ return {schemaVersion:SCHEMA_VERSION, mode:'cdl', answers:perMode(()=>({})), known:perMode(()=>[]), mockHistory:[], lessonsRead:perMode(()=>[]), settings:{theme:'system', startMode:'last', cardStart:'front'}, bookmarks:perMode(()=>[]), mistakes:perMode(()=>[]), srs:perMode(()=>({})), first:perMode(()=>({})), attempts:perMode(()=>({})), cardLevel:perMode(()=>({})), termBookmarks:perMode(()=>[])}; }
 function backupCorrupt(raw){ try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e){} }
-function loadState(){ const d = defaultState(); let raw=null; try{ raw = localStorage.getItem(LS_KEY); const s = raw? JSON.parse(raw): null; if(s && s.mode && s.answers){ const merged = Object.assign(d, s); merged.schemaVersion = SCHEMA_VERSION; merged.settings = Object.assign({theme:'system', startMode:'last', cardStart:'front'}, s.settings||{}); MODE_IDS.forEach(id=>{ merged.answers[id] = (s.answers && s.answers[id] && typeof s.answers[id]==='object')? s.answers[id]:{}; merged.known[id] = (s.known && Array.isArray(s.known[id]))? s.known[id]:[]; merged.lessonsRead[id] = (s.lessonsRead && Array.isArray(s.lessonsRead[id]))? s.lessonsRead[id]:[]; merged.bookmarks[id] = (s.bookmarks && Array.isArray(s.bookmarks[id]))? s.bookmarks[id]:[]; merged.mistakes[id] = (s.mistakes && Array.isArray(s.mistakes[id]))? s.mistakes[id]:[]; merged.srs[id] = (s.srs && s.srs[id] && typeof s.srs[id]==='object')? s.srs[id]:{}; merged.first[id] = (s.first && s.first[id] && typeof s.first[id]==='object')? s.first[id]:{}; merged.attempts[id] = (s.attempts && s.attempts[id] && typeof s.attempts[id]==='object')? s.attempts[id]:{}; merged.cardLevel[id] = (s.cardLevel && s.cardLevel[id] && typeof s.cardLevel[id]==='object')? s.cardLevel[id]:{}; merged.termBookmarks[id] = (s.termBookmarks && Array.isArray(s.termBookmarks[id]))? s.termBookmarks[id]:[]; }); if(!Array.isArray(merged.mockHistory)) merged.mockHistory=[]; return merged; } if(raw) backupCorrupt(raw); }catch(e){ backupCorrupt(raw); } return d; }
+function loadState(){ const d = defaultState(); let raw=null; try{ raw = localStorage.getItem(LS_KEY); const s = raw? JSON.parse(raw): null; if(s && s.mode && s.answers){ const merged = Object.assign(d, s); merged.schemaVersion = SCHEMA_VERSION; merged.settings = Object.assign({theme:'system', startMode:'last', cardStart:'front'}, s.settings||{}); MODE_IDS.forEach(id=>{ merged.answers[id] = (s.answers && s.answers[id] && typeof s.answers[id]==='object')? s.answers[id]:{}; merged.known[id] = (s.known && Array.isArray(s.known[id]))? s.known[id]:[]; merged.lessonsRead[id] = (s.lessonsRead && Array.isArray(s.lessonsRead[id]))? s.lessonsRead[id]:[]; merged.bookmarks[id] = (s.bookmarks && Array.isArray(s.bookmarks[id]))? s.bookmarks[id]:[]; merged.mistakes[id] = (s.mistakes && Array.isArray(s.mistakes[id]))? s.mistakes[id]:[]; merged.srs[id] = (s.srs && s.srs[id] && typeof s.srs[id]==='object')? s.srs[id]:{}; merged.first[id] = (s.first && s.first[id] && typeof s.first[id]==='object')? s.first[id]:{}; merged.attempts[id] = (s.attempts && s.attempts[id] && typeof s.attempts[id]==='object')? s.attempts[id]:{}; merged.cardLevel[id] = (s.cardLevel && s.cardLevel[id] && typeof s.cardLevel[id]==='object')? s.cardLevel[id]:{}; merged.termBookmarks[id] = (s.termBookmarks && Array.isArray(s.termBookmarks[id]))? s.termBookmarks[id]:[]; }); migrateTermNames(merged); if(!Array.isArray(merged.mockHistory)) merged.mockHistory=[]; return merged; } if(raw) backupCorrupt(raw); }catch(e){ backupCorrupt(raw); } return d; }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 /* settings: theme + start mode */
 if(MODE_IDS.includes(state.settings.startMode)){ state.mode = state.settings.startMode; }
@@ -267,9 +272,9 @@ function closeTerm(){ document.getElementById('term-modal').hidden = true; }
 const MODE_SOURCES = {
   cdl: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader、2026-08-12改定版）・Google Cloud 公式ドキュメント／確認日：2026-11-26',
   genai: '出典：Google Cloud 公式試験ガイド（Generative AI Leader）・Google Cloud 公式ドキュメント／確認日：2026-11-26',
-  nlm: '出典：NotebookLM 公式ヘルプ（Google 公式ヘルプ）／確認日：2026-11-26',
+  nlm: '出典：Gemini Notebook（NotebookLM）公式ヘルプ（Google 公式ヘルプ）／確認日：2026-11-26',
   gcloud: '出典：Google Cloud 公式ドキュメント／確認日：2026-11-26',
-  all: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader 2026-08-12改定版／Generative AI Leader）・Google Cloud 公式ドキュメント・NotebookLM 公式ヘルプ／確認日：2026-11-26'
+  all: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader 2026-08-12改定版／Generative AI Leader）・Google Cloud 公式ドキュメント・Gemini Notebook（NotebookLM）公式ヘルプ／確認日：2026-11-26'
 };
 function sourceNote(){ const s = MODE_SOURCES[mode()]; return s? `<p class="mut srcnote">${esc(s)}</p>` : ''; }
 function summaryLink(){ return `<div class="btnrow"><a class="btn sec" href="summary.pdf" target="_blank" rel="noopener">要点まとめPDFを開く</a></div>`; }
@@ -419,7 +424,7 @@ function renderDashboard(){
   <section class="card"><h3>セクション別 演習進捗</h3>
   ${st.map(x=>`<div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between"><span>${x.s} ${esc(M().sections[x.s])}</span><span class="mut">${x.done}/${x.total}問 ・ 最新正答率 ${x.rate}%</span></div><div class="bar" role="progressbar" aria-valuenow="${x.cover}" aria-valuemin="0" aria-valuemax="100" aria-label="${x.s} 進捗"><i style="width:${x.cover}%"></i></div></div>`).join('')}
   ${weak && weak.rate<100? `<p class="mut">弱点：${weak.s} ${esc(M().sections[weak.s])}（最新正答率 ${weak.rate}% ・ ${weak.done}問回答）</p>`:''}
-  <div class="btnrow"><button class="btn" id="go-practice">問題演習へ</button>${mkList().length? '<button class="btn sec" id="go-review">復習する</button>':''}<button class="btn sec" id="go-mock">${M().mockDistribution? '模試を受ける':'総合テストを受ける'}</button>${M().notebookUrl? `<a class="btn sec" href="${esc(M().notebookUrl)}" target="_blank" rel="noopener">NotebookLMで開く</a>`:''}</div></section>`;
+  <div class="btnrow"><button class="btn" id="go-practice">問題演習へ</button>${mkList().length? '<button class="btn sec" id="go-review">復習する</button>':''}<button class="btn sec" id="go-mock">${M().mockDistribution? '模試を受ける':'総合テストを受ける'}</button>${M().notebookUrl? `<a class="btn sec" href="${esc(M().notebookUrl)}" target="_blank" rel="noopener">Gemini Notebook（NotebookLM）で開く</a>`:''}</div></section>`;
   document.getElementById('go-practice').addEventListener('click',()=>{view='practice';render();});
   const gr=document.getElementById('go-review'); if(gr) gr.addEventListener('click',()=>{view='review';render();});
   document.getElementById('go-mock').addEventListener('click',()=>{view='mock';render();});
@@ -943,7 +948,8 @@ function renderGlossary(){
 }
 
 /* ---------- 単語帳 (wordbook) ---------- */
-function cardList(){ return cardState.section==='ALL'? Ts() : Ts().filter(t=>t.section===cardState.section); }
+function cardSectionList(){ return cardState.section==='ALL'? Ts() : Ts().filter(t=>t.section===cardState.section); }
+function cardList(){ const f = cardState.filters || {KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true}; const lv = t => (state.cardLevel[mode()]||{})[t.term]; return cardSectionList().filter(t=>{ const v = lv(t); if(f.BM && tbList().includes(t.term)) return true; if(v===2) return !!f.KNOWN; if(v===1) return !!f.FUZZY; if(v===0) return !!f.UNKNOWN; return !!f.TODO; }); }
 const tbList = () => { if(!state.termBookmarks) state.termBookmarks = perMode(()=>[]); if(!Array.isArray(state.termBookmarks[mode()])) state.termBookmarks[mode()] = []; return state.termBookmarks[mode()]; };
 function toggleTermBookmark(term){ const a=tbList(); const i=a.indexOf(term); if(i>=0) a.splice(i,1); else a.push(term); save(); }
 const CARD_LS = 'google-cloud-master:cardsession:v1';
@@ -962,13 +968,19 @@ function renderCards(){
 function renderCardSetup(){
   const list = cardList();
   const saved = loadCardStore();
+  const f = cardState.filters || {KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true};
+  const base = cardSectionList();
+  const lvB = t => (state.cardLevel[mode()]||{})[t.term];
+  const fcounts = {KNOWN: base.filter(t=>lvB(t)===2).length, FUZZY: base.filter(t=>lvB(t)===1).length, UNKNOWN: base.filter(t=>lvB(t)===0).length, TODO: base.filter(t=>lvB(t)===undefined).length, BM: base.filter(t=>tbList().includes(t.term)).length};
   viewEl.innerHTML = `<section class="card"><h2>単語帳</h2>${sectionChips(cardState.section)}
+  <div class="chips" role="group" aria-label="状態の絞り込み（複数選択）">${[['KNOWN','知ってる'],['FUZZY','あいまい'],['UNKNOWN','知らない'],['TODO','未評価'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-cf="${k}" aria-pressed="${!!f[k]}">${label}（${fcounts[k]}）</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="出題順"><button type="button" data-cshuffle="1" aria-pressed="${!!cardState.shuffle}">単語シャッフル：${cardState.shuffle?'ON':'OFF'}</button></div>
   <p class="mut">条件を決めてスタートを押すと、その回の単語が始まります。「知らない／あいまい／知ってる」を押すと記録して次のカードに進みます。</p>
   <div class="btnrow"><button type="button" class="btn" id="cstart" ${list.length?'':'disabled'}>スタート（${list.length}語）</button></div>
   ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="cresume">再開する（${Math.min(saved.idx+1, saved.ids.length)}枚目から／全${saved.ids.length}語・評価した${Object.keys(saved.res).length}語）</button><button type="button" class="bmbtn" id="cdiscard">中断した回を破棄</button></div>`:''}
   ${sourceNote()}</section>`;
   bindChips(s2=>{ cardState.section=s2; render(); });
+  viewEl.querySelectorAll('[data-cf]').forEach(b=>b.addEventListener('click',()=>{ if(!cardState.filters) cardState.filters={KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true}; cardState.filters[b.dataset.cf]=!cardState.filters[b.dataset.cf]; render(); }));
   viewEl.querySelectorAll('[data-cshuffle]').forEach(b=>b.addEventListener('click',()=>{ cardState.shuffle=!cardState.shuffle; render(); }));
   const st=document.getElementById('cstart');
   if(st) st.addEventListener('click',()=>{ let terms=cardList().map(t=>t.term); if(cardState.shuffle) terms=shuffle(terms); if(!terms.length) return; cardState.session={ids:terms, idx:0, res:{}}; cardState.phase='run'; cardState.fromResult=false; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); });
