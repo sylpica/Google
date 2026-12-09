@@ -68,6 +68,7 @@ figure.diagram svg{width:100%;height:auto;display:block}
 figure.diagram figcaption{font-size:13.5px;color:var(--ink);margin-top:5px}
 .lesson-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0}
 .lesson-item span{flex:1 1 220px;min-width:200px}
+.course-head{margin:18px 0 4px;font-size:15px;border-bottom:2px solid var(--line);padding-bottom:4px;overflow-wrap:anywhere}
 .timer{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
 .timer.low{color:var(--ng)}
 .overview{display:flex;flex-wrap:wrap;gap:5px}
@@ -111,7 +112,7 @@ footer{max-width:960px;margin:0 auto;padding:6px 16px 18px;color:var(--mut);font
 </header>
 <main id="view" tabindex="-1"></main>
 <footer>
-  <p>本アプリの問題・解説は公式試験ガイドの範囲に基づくオリジナル作成だ。Google Cloud の公式合格点は公開されていないため、模試の70%は学習上の目安だ。製品名・資格名は各権利者の商標だ。本アプリは Google とは関係のない学習支援ツールだ。</p>
+  <p>本アプリの問題・解説は公式試験ガイドの範囲に基づくオリジナル作成です。Google Cloud の公式合格点は公開されていないため、模試の90%は学習上の目安です。製品名・資格名は各権利者の商標です。本アプリは Google とは関係のない学習支援ツールです。</p>
 </footer>
 <div id="term-modal" class="modal-back" hidden>
   <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="tm-title">
@@ -126,26 +127,31 @@ footer{max-width:960px;margin:0 auto;padding:6px 16px 18px;color:var(--mut);font
 <script>
 "use strict";
 const DATA = window.APP_DATA;
-if(!DATA){ document.getElementById('view').innerHTML = '<div class="card"><h2>データを読み込めなかった</h2><p>data.js が同じフォルダにあるか確認すること。</p></div>'; throw new Error('APP_DATA missing'); }
+if(!DATA){ document.getElementById('view').innerHTML = '<div class="card"><h2>データを読み込めなかった</h2><p>data.js が同じフォルダにあるか確認してください。</p></div>'; throw new Error('APP_DATA missing'); }
 const MODE_IDS = Object.keys(DATA.meta || {cdl:{}, genai:{}});
-const SHORTS = {cdl:'CDL', genai:'GenAI Leader', nlm:'NotebookLM', gcloud:'Google Cloud', all:'全部統合'};
+const SHORTS = {cdl:'CDL', genai:'GenAI Leader', nlm:'Gemini Notebook', gcloud:'Google Cloud', all:'全部統合'};
 function shortLabel(id){ const m = DATA.meta[id]||{}; return m.short || SHORTS[id] || id; }
 const LS_KEY = 'google-cloud-master:state:v1';
 const SCHEMA_VERSION = 2;
 const BACKUP_KEY = LS_KEY + ':backup';
 const VIEWS = [['dashboard','ダッシュボード'],['lessons','レッスン'],['practice','問題演習'],['review','復習'],['saved','保存'],['mock','模試'],['glossary','用語集'],['cards','単語帳'],['stats','分析'],['settings','設定']];
+/* 用語名の改称（2026-12-09 新旧名称併記）に伴う保存データの移行 */
+const TERM_RENAMES = {'Vertex AI':'Gemini Enterprise Agent Platform','Dataproc':'Managed Service for Apache Spark','NotebookLM':'Gemini Notebook','NotebookLM（GenAI Leader）':'Gemini Notebook（GenAI Leader）','NotebookLM（NotebookLM）':'Gemini Notebook（NLM）'};
+function migrateTermNames(s){ try{ MODE_IDS.forEach(id=>{ const cl = s.cardLevel && s.cardLevel[id]; if(cl && typeof cl==='object'){ Object.keys(TERM_RENAMES).forEach(k=>{ if(k in cl){ if(!(TERM_RENAMES[k] in cl)) cl[TERM_RENAMES[k]] = cl[k]; delete cl[k]; } }); } const tb = s.termBookmarks && s.termBookmarks[id]; if(Array.isArray(tb)) s.termBookmarks[id] = tb.map(t=>TERM_RENAMES[t]||t); }); }catch(e){} }
+function migrateCardStores(){ try{ const keys = ['google-cloud-master:cardsession:v1'].concat(MODE_IDS.map(id=>'google-cloud-master:cardsession:v1:'+id)); keys.forEach(k=>{ const raw = localStorage.getItem(k); if(!raw) return; const s = JSON.parse(raw); if(s && Array.isArray(s.ids)){ s.ids = s.ids.map(t=>TERM_RENAMES[t]||t); if(s.res && typeof s.res==='object'){ const nr={}; Object.keys(s.res).forEach(t=>{ nr[TERM_RENAMES[t]||t] = s.res[t]; }); s.res = nr; } localStorage.setItem(k, JSON.stringify(s)); } }); }catch(e){} }
 let state = loadState();
+migrateCardStores();
 let view = 'dashboard';
-let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0};
+let practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:'section', pfilter:'ALL', qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourse:null};
 let mock = null; // {ids, answers:{}, idx, endsAt, timerId, submitted, result}
-let cardState = {section:'ALL', idx:0, flipped:false, phase:'setup', session:null, shuffle:true, resultFilter:'ALL'};
+let cardState = {section:'ALL', idx:0, flipped:false, phase:'setup', session:null, shuffle:true, resultFilter:'ALL', filters:{KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true}};
 let glossary = {q:'', section:'ALL', filter:'ALL'};
 let currentLesson = null;
 
 function perMode(make){ const o={}; MODE_IDS.forEach(id=>{ o[id]=make(); }); return o; }
-function defaultState(){ return {schemaVersion:SCHEMA_VERSION, mode:'cdl', answers:perMode(()=>({})), known:perMode(()=>[]), mockHistory:[], lessonsRead:perMode(()=>[]), settings:{theme:'system', startMode:'last', shuffleChoices:false, cardStart:'front'}, bookmarks:perMode(()=>[]), mistakes:perMode(()=>[]), srs:perMode(()=>({})), first:perMode(()=>({})), attempts:perMode(()=>({})), cardLevel:perMode(()=>({})), termBookmarks:perMode(()=>[])}; }
+function defaultState(){ return {schemaVersion:SCHEMA_VERSION, mode:'cdl', answers:perMode(()=>({})), known:perMode(()=>[]), mockHistory:[], lessonsRead:perMode(()=>[]), settings:{theme:'system', startMode:'last', cardStart:'front'}, bookmarks:perMode(()=>[]), mistakes:perMode(()=>[]), srs:perMode(()=>({})), first:perMode(()=>({})), attempts:perMode(()=>({})), cardLevel:perMode(()=>({})), termBookmarks:perMode(()=>[])}; }
 function backupCorrupt(raw){ try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e){} }
-function loadState(){ const d = defaultState(); let raw=null; try{ raw = localStorage.getItem(LS_KEY); const s = raw? JSON.parse(raw): null; if(s && s.mode && s.answers){ const merged = Object.assign(d, s); merged.schemaVersion = SCHEMA_VERSION; merged.settings = Object.assign({theme:'system', startMode:'last', shuffleChoices:false, cardStart:'front'}, s.settings||{}); MODE_IDS.forEach(id=>{ merged.answers[id] = (s.answers && s.answers[id] && typeof s.answers[id]==='object')? s.answers[id]:{}; merged.known[id] = (s.known && Array.isArray(s.known[id]))? s.known[id]:[]; merged.lessonsRead[id] = (s.lessonsRead && Array.isArray(s.lessonsRead[id]))? s.lessonsRead[id]:[]; merged.bookmarks[id] = (s.bookmarks && Array.isArray(s.bookmarks[id]))? s.bookmarks[id]:[]; merged.mistakes[id] = (s.mistakes && Array.isArray(s.mistakes[id]))? s.mistakes[id]:[]; merged.srs[id] = (s.srs && s.srs[id] && typeof s.srs[id]==='object')? s.srs[id]:{}; merged.first[id] = (s.first && s.first[id] && typeof s.first[id]==='object')? s.first[id]:{}; merged.attempts[id] = (s.attempts && s.attempts[id] && typeof s.attempts[id]==='object')? s.attempts[id]:{}; merged.cardLevel[id] = (s.cardLevel && s.cardLevel[id] && typeof s.cardLevel[id]==='object')? s.cardLevel[id]:{}; merged.termBookmarks[id] = (s.termBookmarks && Array.isArray(s.termBookmarks[id]))? s.termBookmarks[id]:[]; }); if(!Array.isArray(merged.mockHistory)) merged.mockHistory=[]; return merged; } if(raw) backupCorrupt(raw); }catch(e){ backupCorrupt(raw); } return d; }
+function loadState(){ const d = defaultState(); let raw=null; try{ raw = localStorage.getItem(LS_KEY); const s = raw? JSON.parse(raw): null; if(s && s.mode && s.answers){ const merged = Object.assign(d, s); merged.schemaVersion = SCHEMA_VERSION; merged.settings = Object.assign({theme:'system', startMode:'last', cardStart:'front'}, s.settings||{}); MODE_IDS.forEach(id=>{ merged.answers[id] = (s.answers && s.answers[id] && typeof s.answers[id]==='object')? s.answers[id]:{}; merged.known[id] = (s.known && Array.isArray(s.known[id]))? s.known[id]:[]; merged.lessonsRead[id] = (s.lessonsRead && Array.isArray(s.lessonsRead[id]))? s.lessonsRead[id]:[]; merged.bookmarks[id] = (s.bookmarks && Array.isArray(s.bookmarks[id]))? s.bookmarks[id]:[]; merged.mistakes[id] = (s.mistakes && Array.isArray(s.mistakes[id]))? s.mistakes[id]:[]; merged.srs[id] = (s.srs && s.srs[id] && typeof s.srs[id]==='object')? s.srs[id]:{}; merged.first[id] = (s.first && s.first[id] && typeof s.first[id]==='object')? s.first[id]:{}; merged.attempts[id] = (s.attempts && s.attempts[id] && typeof s.attempts[id]==='object')? s.attempts[id]:{}; merged.cardLevel[id] = (s.cardLevel && s.cardLevel[id] && typeof s.cardLevel[id]==='object')? s.cardLevel[id]:{}; merged.termBookmarks[id] = (s.termBookmarks && Array.isArray(s.termBookmarks[id]))? s.termBookmarks[id]:[]; }); migrateTermNames(merged); if(!Array.isArray(merged.mockHistory)) merged.mockHistory=[]; return merged; } if(raw) backupCorrupt(raw); }catch(e){ backupCorrupt(raw); } return d; }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 /* settings: theme + start mode */
 if(MODE_IDS.includes(state.settings.startMode)){ state.mode = state.settings.startMode; }
@@ -266,9 +272,9 @@ function closeTerm(){ document.getElementById('term-modal').hidden = true; }
 const MODE_SOURCES = {
   cdl: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader、2026-08-12改定版）・Google Cloud 公式ドキュメント／確認日：2026-11-26',
   genai: '出典：Google Cloud 公式試験ガイド（Generative AI Leader）・Google Cloud 公式ドキュメント／確認日：2026-11-26',
-  nlm: '出典：NotebookLM 公式ヘルプ（Google 公式ヘルプ）／確認日：2026-11-26',
+  nlm: '出典：Gemini Notebook（NotebookLM）公式ヘルプ（Google 公式ヘルプ）／確認日：2026-11-26',
   gcloud: '出典：Google Cloud 公式ドキュメント／確認日：2026-11-26',
-  all: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader 2026-08-12改定版／Generative AI Leader）・Google Cloud 公式ドキュメント・NotebookLM 公式ヘルプ／確認日：2026-11-26'
+  all: '出典：Google Cloud 公式試験ガイド（Cloud Digital Leader 2026-08-12改定版／Generative AI Leader）・Google Cloud 公式ドキュメント・Gemini Notebook（NotebookLM）公式ヘルプ／確認日：2026-11-26'
 };
 function sourceNote(){ const s = MODE_SOURCES[mode()]; return s? `<p class="mut srcnote">${esc(s)}</p>` : ''; }
 function summaryLink(){ return `<div class="btnrow"><a class="btn sec" href="summary.pdf" target="_blank" rel="noopener">要点まとめPDFを開く</a></div>`; }
@@ -362,7 +368,7 @@ function renderTabs(){
   tabsEl.innerHTML = VIEWS.map(([k,label])=>{ const lb = k==='mock'? (M().mockDistribution? '模試':'総合テスト') : label; return `<button type="button" data-view="${k}" ${view===k?'aria-current="page"':''}>${lb}</button>`; }).join('');
   tabsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ view=b.dataset.view; currentLesson=null; if(view==='cards') cardState.flipped=cardStartFlipped(); render(); }));
 }
-function setMode(m){ if(state.mode===m) return; state.mode=m; save(); practice={section:'ALL',idx:0,checked:false,selected:[],listMode:'section',pfilter:'ALL',qid:null,q:'',limit:0,order:null,orderFor:null,shuffle:true,shuffledIds:null,shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup',session:null,reviewIdx:0}; cardState={section:'ALL',idx:0,flipped:cardStartFlipped(),phase:'setup',session:null,shuffle:true,resultFilter:'ALL'}; glossary={q:'',section:'ALL',filter:'ALL'}; currentLesson=null; stopMockTimer(); mock=null; render(); }
+function setMode(m){ if(state.mode===m) return; state.mode=m; save(); practice={section:'ALL',idx:0,checked:false,selected:[],listMode:'section',pfilter:'ALL',qid:null,q:'',limit:0,order:null,orderFor:null,shuffle:true,shuffledIds:null,shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup',session:null,reviewIdx:0, quizCourse:null}; cardState={section:'ALL',idx:0,flipped:cardStartFlipped(),phase:'setup',session:null,shuffle:true,resultFilter:'ALL'}; glossary={q:'',section:'ALL',filter:'ALL'}; currentLesson=null; stopMockTimer(); mock=null; render(); }
 function sectionChips(current, onAll){
   const secs = Object.keys(M().sections);
   return `<div class="chips" role="group" aria-label="セクション絞り込み"><button type="button" data-sec="ALL" aria-pressed="${current==='ALL'}">すべて</button>${secs.map(s=>`<button type="button" data-sec="${s}" aria-pressed="${current===s}">${s} ${esc(M().sections[s])}</button>`).join('')}</div>`;
@@ -418,7 +424,7 @@ function renderDashboard(){
   <section class="card"><h3>セクション別 演習進捗</h3>
   ${st.map(x=>`<div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between"><span>${x.s} ${esc(M().sections[x.s])}</span><span class="mut">${x.done}/${x.total}問 ・ 最新正答率 ${x.rate}%</span></div><div class="bar" role="progressbar" aria-valuenow="${x.cover}" aria-valuemin="0" aria-valuemax="100" aria-label="${x.s} 進捗"><i style="width:${x.cover}%"></i></div></div>`).join('')}
   ${weak && weak.rate<100? `<p class="mut">弱点：${weak.s} ${esc(M().sections[weak.s])}（最新正答率 ${weak.rate}% ・ ${weak.done}問回答）</p>`:''}
-  <div class="btnrow"><button class="btn" id="go-practice">問題演習へ</button>${mkList().length? '<button class="btn sec" id="go-review">復習する</button>':''}<button class="btn sec" id="go-mock">${M().mockDistribution? '模試を受ける':'総合テストを受ける'}</button>${M().notebookUrl? `<a class="btn sec" href="${esc(M().notebookUrl)}" target="_blank" rel="noopener">NotebookLMで開く</a>`:''}</div></section>`;
+  <div class="btnrow"><button class="btn" id="go-practice">問題演習へ</button>${mkList().length? '<button class="btn sec" id="go-review">復習する</button>':''}<button class="btn sec" id="go-mock">${M().mockDistribution? '模試を受ける':'総合テストを受ける'}</button>${M().notebookUrl? `<a class="btn sec" href="${esc(M().notebookUrl)}" target="_blank" rel="noopener">Gemini Notebook（NotebookLM）で開く</a>`:''}</div></section>`;
   document.getElementById('go-practice').addEventListener('click',()=>{view='practice';render();});
   const gr=document.getElementById('go-review'); if(gr) gr.addEventListener('click',()=>{view='review';render();});
   document.getElementById('go-mock').addEventListener('click',()=>{view='mock';render();});
@@ -430,17 +436,29 @@ function renderLessons(){
     const l = currentLesson;
     const meta = lessonMetaHTML(l);
     viewEl.innerHTML = `<section class="card"><button class="btn sec" id="back">← レッスン一覧</button>
-    <div class="qmeta" style="margin-top:12px"><span class="tag">${l.section} ${esc(M().sections[l.section]||'')}</span></div>
+    <div class="qmeta" style="margin-top:12px">${l.course? `<span class="tag">${esc(l.courseTitle||'')}</span><span class="tag">${esc(l.moduleTitle||'')}</span>` : `<span class="tag">${l.section} ${esc(M().sections[l.section]||'')}</span>`}</div>
     <h2>${esc(l.title)}</h2>${meta.pre}${l.image? `<figure class="lesson-img"><img src="${esc(l.image)}" alt="${esc(l.imageCaption||'')}" loading="lazy"><figcaption>${esc(l.imageCaption||'')}</figcaption></figure>`:''}${renderBody(l.body)}
     ${l.keyPoints && l.keyPoints.length? `<h3>要点</h3><ul>${l.keyPoints.map(k=>`<li>${linkTermsHTML(k, true)}</li>`).join('')}</ul>`:''}
     ${meta.post}
-    <div class="btnrow"><button class="btn" id="read-btn">${state.lessonsRead[mode()].includes(l.id)?'読了済み ✓':'読了にする'}</button></div>${summaryLink()}${sourceNote()}</section>`;
+    <div class="btnrow"><button class="btn" id="read-btn">${state.lessonsRead[mode()].includes(l.id)?'読了済み ✓':'読了にする'}</button>${l.sourceUrl? `<a class="btn sec" href="${esc(l.sourceUrl)}" target="_blank" rel="noopener">Skillsで開く</a>`:''}</div>${summaryLink()}${sourceNote()}</section>`;
     document.getElementById('back').addEventListener('click',()=>{currentLesson=null;render();});
     document.getElementById('read-btn').addEventListener('click',()=>{ const arr=state.lessonsRead[mode()]; if(!arr.includes(l.id)){arr.push(l.id); save();} render(); });
     return;
   }
+  const pathMode = Ls().length>0 && Ls().every(l=>l.course);
+  if(pathMode){
+    let items = ''; let curCourse = null;
+    for(const l of Ls()){
+      if(l.course!==curCourse){ curCourse = l.course; items += `<h3 class="course-head">${esc(l.courseTitle||l.course)}</h3>`; }
+      items += `<button type="button" class="lesson-item" data-lesson="${esc(l.id)}"><span><b>${l.order}. ${esc(l.title)}</b><br><span class="mut">${esc(l.moduleTitle||'')}</span></span>${state.lessonsRead[mode()].includes(l.id)?'<span class="tag">読了</span>':''}</button>`;
+    }
+    viewEl.innerHTML = `<section class="card"><h2>レッスン（${Ls().length}本）</h2>
+    <p class="mut">Skills学習パスのコース順に並んでいます。各レッスンを開くと、原典のSkillsレッスンへのリンクがあります。</p>
+    ${items}${summaryLink()}${sourceNote()}</section>`;
+  } else {
   viewEl.innerHTML = `<section class="card"><h2>レッスン（${Ls().length}本）</h2>
   ${Ls().map(l=>`<button type="button" class="lesson-item" data-lesson="${esc(l.id)}"><span><b>${esc(l.title)}</b><br><span class="mut">${l.section} ${esc(M().sections[l.section]||'')}</span></span>${state.lessonsRead[mode()].includes(l.id)?'<span class="tag">読了</span>':''}</button>`).join('')}${summaryLink()}${sourceNote()}</section>`;
+  }
   viewEl.querySelectorAll('[data-lesson]').forEach(b=>b.addEventListener('click',()=>{ currentLesson = Ls().find(x=>x.id===b.dataset.lesson); render(); viewEl.focus(); }));
 }
 
@@ -449,7 +467,7 @@ function practiceList(){
   let list;
   if(practice.listMode==='bookmarks') list = Qs().filter(q=>bmList().includes(q.id));
   else if(practice.listMode==='review'){ list = Qs().filter(q=>mkList().includes(q.id)); list.sort((a,b)=>{ const da=(srsMap()[a.id]||{}).due||'9999'; const db=(srsMap()[b.id]||{}).due||'9999'; return da<db? -1: da>db? 1:0; }); }
-  else list = practice.section==='ALL'? Qs() : Qs().filter(q=>q.section===practice.section);
+  else list = (practice.section==='ALL'? Qs() : Qs().filter(q=>q.section===practice.section)).filter(q=>!q.quizOnly);
   if(practice.listMode==='section' && practice.pfilter!=='ALL'){
     const rec = state.answers[mode()]; const at = state.attempts[mode()];
     if(practice.pfilter==='DONE') list = list.filter(q=>!!rec[q.id]);
@@ -479,20 +497,20 @@ function practiceList(){
   return list;
 }
 function levelCounts(){
-  const base = practice.section==='ALL'? Qs() : Qs().filter(q=>q.section===practice.section);
+  const base = (practice.section==='ALL'? Qs() : Qs().filter(q=>q.section===practice.section)).filter(q=>!q.quizOnly);
   const c = {ALL: base.length, 1:0, 2:0, 3:0};
   base.forEach(q=>{ if([1,2,3].includes(q.level)) c[q.level]++; });
   return c;
 }
 function levelTag(q){ return (q && [1,2,3].includes(q.level))? `<span class="tag lvtag">Lv${q.level}</span>` : ''; }
 function startPractice(listMode, qid){
-  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0};
+  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourse:null};
   if(qid){ const list = practiceList(); const i = list.findIndex(q=>q.id===qid); if(i>=0) practice.idx=i; }
   view='practice'; render();
 }
 function practiceHead(){
   if(practice.listMode==='bookmarks') return `<div class="qmeta"><span class="tag">保存した問題だけ</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
-  if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進む）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
+  if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進みます）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
   const lc = levelCounts();
   return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">弱点のみ</button></div>
   <div class="chips" role="group" aria-label="出題数"><span class="mut" style="align-self:center">出題数</span>${[0,10,20,50].map(n=>`<button type="button" data-lim="${n}" aria-pressed="${practice.limit===n}">${n===0?'全て':n+'問'}</button>`).join('')}</div>
@@ -513,9 +531,11 @@ function bindPracticeHead(){
 }
 /* ---------- practice session flow (section mode) ---------- */
 const SESSION_LS = 'google-cloud-master:session:v1';
-function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(SESSION_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res, levelFilter:s.levelFilter||'ALL', orderMode:s.orderMode||'shuffle'})); } }catch(e){} }
-function loadSessionStore(){ try{ const s=JSON.parse(localStorage.getItem(SESSION_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; s.levelFilter=s.levelFilter||'ALL'; s.orderMode=s.orderMode||'shuffle'; return s; } }catch(e){} return null; }
-function clearSessionStore(){ try{ localStorage.removeItem(SESSION_LS); }catch(e){} }
+const sessionKey = () => SESSION_LS + ':' + mode();
+function adoptLegacyStore(base, keyFn){ try{ const leg = JSON.parse(localStorage.getItem(base)||'null'); if(leg && leg.mode===mode()){ localStorage.setItem(keyFn(), JSON.stringify(leg)); localStorage.removeItem(base); return true; } }catch(e){} return false; }
+function saveSessionStore(){ try{ const s=practice.session; if(s && practice.phase==='run'){ localStorage.setItem(sessionKey(), JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res, levelFilter:s.levelFilter||'ALL', orderMode:s.orderMode||'shuffle', quizId:s.quizId||null, quizTitle:s.quizTitle||null})); } }catch(e){} }
+function loadSessionStore(){ try{ if(!localStorage.getItem(sessionKey())) adoptLegacyStore(SESSION_LS, sessionKey); const s=JSON.parse(localStorage.getItem(sessionKey())); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.res=s.res||{}; s.idx=s.idx||0; s.levelFilter=s.levelFilter||'ALL'; s.orderMode=s.orderMode||'shuffle'; s.quizId=s.quizId||null; s.quizTitle=s.quizTitle||null; return s; } }catch(e){} return null; }
+function clearSessionStore(){ try{ localStorage.removeItem(sessionKey()); const leg=JSON.parse(localStorage.getItem(SESSION_LS)||'null'); if(leg && leg.mode===mode()) localStorage.removeItem(SESSION_LS); }catch(e){} }
 function sessionMissed(){ const s=practice.session; return s? s.ids.filter(id=>s.res[id] && !s.res[id].correct) : []; }
 function syncSessionQ(){
   const s=practice.session; if(!s) return;
@@ -523,7 +543,7 @@ function syncSessionQ(){
   const qid = s.ids[s.idx]; practice.qid = qid;
   const r = s.res[qid];
   practice.checked = !!r; practice.selected = [];
-  if(practice.orderFor!==qid){ practice.orderFor = qid; const q=Qs().find(x=>x.id===qid); practice.order = q? (state.settings.shuffleChoices? shuffle(q.choices.map((_,i)=>i)) : q.choices.map((_,i)=>i)) : []; }
+  if(practice.orderFor!==qid){ practice.orderFor = qid; const q=Qs().find(x=>x.id===qid); practice.order = q? shuffle(q.choices.map((_,i)=>i)) : []; }
 }
 function renderPractice(){
   if(practice.listMode!=='section') return renderPracticeLegacy();
@@ -534,15 +554,38 @@ function renderPractice(){
   if(practice.phase==='review' && practice.session) return renderSessionReview();
   return renderPracticeSetup();
 }
+function quizSets(){ return (DATA[mode()] && DATA[mode()].quizzes) || []; }
+function quizCardHTML(){
+  const sets = quizSets(); if(!sets.length) return '';
+  const courses = []; const seen = new Set();
+  sets.forEach(z=>{ if(!seen.has(z.course)){ seen.add(z.course); courses.push(z); } });
+  const sel = practice.quizCourse && seen.has(practice.quizCourse)? practice.quizCourse : courses[0].course;
+  practice.quizCourse = sel;
+  const inCourse = sets.filter(z=>z.course===sel);
+  return `<section class="card"><h2>コースクイズ</h2>
+  <p class="mut">Skills学習パスのコースごとに、モジュール末のクイズに取り組めます。レッスンの順序に沿った確認用で、上の演習・模試の出題範囲とは別枠です。</p>
+  <div class="chips" role="group" aria-label="コース選択">${courses.map(z=>`<button type="button" data-qcourse="${esc(z.course)}" aria-pressed="${sel===z.course}">${esc(z.courseTitle)}</button>`).join('')}</div>
+  ${inCourse.map(z=>`<div class="listrow"><span><b>クイズ：${esc(z.moduleTitle||'')}</b><br><span class="mut">${z.questionIds.length}問</span></span><button type="button" class="btn sec" data-quiz="${esc(z.id)}">開始する</button></div>`).join('')}
+  </section>`;
+}
+function bindQuizCard(){
+  viewEl.querySelectorAll('[data-qcourse]').forEach(b=>b.addEventListener('click',()=>{ practice.quizCourse=b.dataset.qcourse; render(); }));
+  viewEl.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
+    const z = quizSets().find(x=>x.id===b.dataset.quiz); if(!z) return;
+    practice.session = {ids: z.questionIds.slice(), idx:0, res:{}, levelFilter:'ALL', orderMode:'shuffle', quizId: z.id, quizTitle: (z.courseTitle||'') + '：' + (z.moduleTitle||'クイズ')};
+    practice.phase='run'; syncSessionQ(); saveSessionStore(); render();
+  }));
+}
 function renderPracticeSetup(){
   const list = practiceList();
   const saved = loadSessionStore();
   viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>${practiceHead()}
-  <p class="mut">条件を決めてスタートを押すと、その回の問題が始まる。過去に解いた問題も含め、全て解き直せる。</p>
+  <p class="mut">条件を決めてスタートを押すと、その回の問題が始まります。過去に解いた問題も含め、すべて解き直せます。</p>
   <div class="btnrow"><button type="button" class="btn" id="pstart" ${list.length?'':'disabled'}>スタート（${list.length}問）</button></div>
-  ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="presume">再開する（${Math.min(saved.idx+1, saved.ids.length)}問目から／全${saved.ids.length}問・解いた${Object.keys(saved.res).length}問）</button><button type="button" class="bmbtn" id="pdiscard">中断した回を破棄</button></div>`:''}
-  ${sourceNote()}</section>`;
+  ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="presume">再開する（${Math.min(saved.idx+1, saved.ids.length)}問目から／全${saved.ids.length}問・解いた${Object.keys(saved.res).length}問${saved.quizTitle? '・'+esc(saved.quizTitle):''}）</button><button type="button" class="bmbtn" id="pdiscard">中断した回を破棄</button></div>`:''}
+  ${sourceNote()}</section>${quizCardHTML()}`;
   bindPracticeHead();
+  bindQuizCard();
   const st=document.getElementById('pstart');
   if(st) st.addEventListener('click',()=>{ practice.shuffledIds=null; practice.shuffleSig=null; const l=practiceList(); if(!l.length) return; practice.session={ids:l.map(q=>q.id), idx:0, res:{}, levelFilter:practice.levelFilter, orderMode:practice.orderMode}; practice.phase='run'; syncSessionQ(); saveSessionStore(); render(); });
   const rs=document.getElementById('presume');
@@ -560,12 +603,12 @@ function renderSessionRun(){
   const bmed = bmList().includes(q.id);
   const doneN = Object.keys(s.res).length, okN = Object.values(s.res).filter(x=>x.correct).length;
   viewEl.innerHTML = `<section class="card"><h2>問題演習</h2>
-  <div class="qmeta"><span class="tag">${q.section} ${esc(M().sections[q.section]||'')}</span>${levelTag(q)}<span class="mut">${s.idx+1} / ${s.ids.length} 問</span><span class="mut">回答 ${doneN} ・ 正解 ${okN}</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
+  <div class="qmeta"><span class="tag">${q.quizOnly? 'コースクイズ' : q.section + ' ' + esc(M().sections[q.section]||'')}</span>${s.quizTitle? `<span class="tag">${esc(s.quizTitle)}</span>`:''}${levelTag(q)}<span class="mut">${s.idx+1} / ${s.ids.length} 問</span><span class="mut">回答 ${doneN} ・ 正解 ${okN}</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="bm-toggle" aria-pressed="${bmed}" aria-label="この問題をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button></div>
   <p style="font-size:16px"><b>${linkTermsHTML(q.question, practice.checked)}</b></p>
   <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
   <div class="btnrow">
     <button type="button" class="btn sec" id="prev" ${s.idx===0?'disabled':''}>前へ</button>
-    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定する`:'選択するとその場で判定する'}</span>`}
+    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定します`:'選択するとその場で判定します'}</span>`}
     <button type="button" class="btn sec" id="next" ${s.idx>=s.ids.length-1?'disabled':''}>次へ</button>
   </div>
   ${practice.checked? `<div class="feedback ${r && r.correct?'ok':'ng'}" role="status"><b>${r && r.correct?'正解':'不正解'}</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`:''}
@@ -593,7 +636,7 @@ function renderSessionRun(){
   if(prev) prev.addEventListener('click',()=>{ s.idx--; syncSessionQ(); saveSessionStore(); render(); });
   if(next) next.addEventListener('click',()=>{ s.idx++; syncSessionQ(); saveSessionStore(); render(); });
   if(retry) retry.addEventListener('click',()=>{ delete s.res[q.id]; practice.checked=false; practice.selected=[]; practice.orderFor=null; syncSessionQ(); saveSessionStore(); render(); });
-  document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断するか？「再開する」から続きができる。')){ saveSessionStore(); practice.session=null; practice.phase='setup'; render(); } });
+  document.getElementById('suspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveSessionStore(); practice.session=null; practice.phase='setup'; render(); } });
   document.getElementById('finish').addEventListener('click',()=>{ clearSessionStore(); practice.resultFilter='ALL'; practice.phase='result'; render(); });
 }
 function resultIds(f){
@@ -617,7 +660,7 @@ function renderSessionResult(){
   <p>解いた問題：${res.length} / ${s.ids.length} 問 ・ 正解：${okN} 問 ・ 正答率：${rate}%${res.length<s.ids.length? ` ・ 未回答：${s.ids.length-res.length} 問`:''}</p>
   ${missed.length? '<div class="btnrow"><button type="button" class="btn" id="retry-missed">間違えた問題を解き直す</button></div>' : '<p>間違えた問題はありません。</p>'}
   <div class="chips" role="group" aria-label="結果の絞り込み">${[['ALL','すべて'],['OK','正解'],['NG','不正解'],['TODO','未回答'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-rf="${k}" aria-pressed="${f===k}">${label}（${counts[k]}）</button>`).join('')}</div>
-  ${rows.length? rows.map((id,i)=>{ const q=Qs().find(x=>x.id===id); if(!q) return ''; const r=s.res[id]; const st = r? (r.correct? '正解':'不正解') : '未回答'; return `<div class="listrow"><span><span class="tag">${st}</span><span class="tag">${q.section}</span>${levelTag(q)}${bmList().includes(id)?'<span class="tag">★</span>':''} ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-mrev="${i}">見直す</button></div>`; }).join('') : '<p>該当する問題がありません。</p>'}
+  ${rows.length? rows.map((id,i)=>{ const q=Qs().find(x=>x.id===id); if(!q) return ''; const r=s.res[id]; const st = r? (r.correct? '正解':'不正解') : '未回答'; return `<div class="listrow"><span><span class="tag">${st}</span><span class="tag">${q.quizOnly? 'コースクイズ' : q.section}</span>${levelTag(q)}${bmList().includes(id)?'<span class="tag">★</span>':''} ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-mrev="${i}">見直す</button></div>`; }).join('') : '<p>該当する問題がありません。</p>'}
   <div class="btnrow"><button type="button" class="btn sec" id="back-setup">設定に戻る</button></div>
   ${sourceNote()}</section>`;
   viewEl.querySelectorAll('[data-rf]').forEach(b=>b.addEventListener('click',()=>{ practice.resultFilter=b.dataset.rf; render(); }));
@@ -657,7 +700,7 @@ function renderPracticeLegacy(){
   practice.idx = Math.max(0, Math.min(practice.idx, list.length-1));
   const q = list[practice.idx];
   practice.qid = q.id;
-  if(practice.orderFor!==q.id){ practice.orderFor = q.id; practice.order = state.settings.shuffleChoices? shuffle(q.choices.map((_,i)=>i)) : q.choices.map((_,i)=>i); }
+  if(practice.orderFor!==q.id){ practice.orderFor = q.id; practice.order = shuffle(q.choices.map((_,i)=>i)); }
   const rec = state.answers[mode()][q.id];
   const selected = practice.checked && rec ? rec.selected : practice.selected;
   const inputType = q.multi? 'checkbox':'radio';
@@ -668,7 +711,7 @@ function renderPracticeLegacy(){
   <form id="pform">${practice.order.map(oi=>`<label class="choice ${practice.checked? ( (Array.isArray(q.answer)?q.answer:[q.answer]).includes(oi)?'correct': (selected.includes(oi)?'wrong':'')):''}"><input type="${inputType}" name="choice" value="${oi}" ${selected.includes(oi)?'checked':''} ${practice.checked?'disabled':''}><span>${linkTermsHTML(q.choices[oi], practice.checked)}</span></label>`).join('')}
   <div class="btnrow">
     <button type="button" class="btn sec" id="prev" ${practice.idx===0?'disabled':''}>前へ</button>
-    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定する`:'選択するとその場で判定する'}</span>`}
+    ${practice.checked? '<button type="button" class="btn sec" id="retry">解き直す</button>' : `<span class="mut" style="align-self:center">${q.multi? `複数選択：${(Array.isArray(q.answer)?q.answer:[q.answer]).length}つ選ぶと判定します`:'選択するとその場で判定します'}</span>`}
     <button type="button" class="btn sec" id="next" ${practice.idx>=list.length-1?'disabled':''}>次へ</button>
   </div>
   ${practice.checked? `<div class="feedback ${isCorrect(q,selected)?'ok':'ng'}" role="status"><b>${isCorrect(q,selected)?'正解':'不正解'}</b><br>正解：${linkTermsHTML(ansText(q), true)}<br>${linkTermsHTML(q.explanation, true)}</div>`:''}
@@ -702,7 +745,7 @@ function renderPracticeLegacy(){
 const isExam = () => !!M().mockDistribution;
 function buildMockIds(){
   if(!isExam()){
-    const total = Math.min(M().mockTotal || 30, Qs().length); const qs = Qs();
+    const total = Math.min(M().mockTotal || 30, Qs().length); const qs = Qs().filter(q=>!q.quizOnly);
     const secs = Object.keys(M().sections).filter(s=>qs.some(q=>q.section===s));
     let ids=[]; let assigned=0; const counts={};
     // 最大剰余方式でセクション比例配分（最後のセクションへの残余集中を防ぐ）
@@ -716,28 +759,29 @@ function buildMockIds(){
     return shuffle(ids);
   }
   const dist = M().mockDistribution; let ids=[];
-  for(const s of Object.keys(dist)){ ids = ids.concat(shuffle(Qs().filter(q=>q.section===s)).slice(0, dist[s]).map(q=>q.id)); }
+  for(const s of Object.keys(dist)){ ids = ids.concat(shuffle(Qs().filter(q=>q.section===s && !q.quizOnly)).slice(0, dist[s]).map(q=>q.id)); }
   return shuffle(ids);
 }
 function stopMockTimer(){ if(mock && mock.timerId){ clearInterval(mock.timerId); mock.timerId=null; } }
 const MOCK_LS = 'google-cloud-master:mock:v1';
-function saveMockSession(){ try{ if(mock && !mock.submitted){ const rest = Object.assign({}, mock); delete rest.timerId; delete rest.result; rest.mode = mode(); localStorage.setItem(MOCK_LS, JSON.stringify(rest)); } }catch(e){} }
-function loadMockSession(){ try{ const s = JSON.parse(localStorage.getItem(MOCK_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.flags=s.flags||{}; s.answers=s.answers||{}; s.idx=s.idx||0; s.submitted=false; return s; } }catch(e){} return null; }
-function clearMockSession(){ try{ localStorage.removeItem(MOCK_LS); }catch(e){} }
+const mockKey = () => MOCK_LS + ':' + mode();
+function saveMockSession(){ try{ if(mock && !mock.submitted){ const rest = Object.assign({}, mock); delete rest.timerId; delete rest.result; rest.mode = mode(); localStorage.setItem(mockKey(), JSON.stringify(rest)); } }catch(e){} }
+function loadMockSession(){ try{ if(!localStorage.getItem(mockKey())) adoptLegacyStore(MOCK_LS, mockKey); const s = JSON.parse(localStorage.getItem(mockKey())); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(id=>Qs().some(q=>q.id===id))){ s.flags=s.flags||{}; s.answers=s.answers||{}; s.orders=s.orders||{}; s.idx=s.idx||0; s.submitted=false; return s; } }catch(e){} return null; }
+function clearMockSession(){ try{ localStorage.removeItem(mockKey()); const leg=JSON.parse(localStorage.getItem(MOCK_LS)||'null'); if(leg && leg.mode===mode()) localStorage.removeItem(MOCK_LS); }catch(e){} }
 function startMockTimer(){ stopMockTimer(); if(!mock) return; mock.timerId = setInterval(()=>{ const el=document.getElementById('timer'); if(!el || !mock){ stopMockTimer(); return; } if(mock.endsAt){ const left = mock.endsAt - Date.now(); if(left<=0){ submitMock(true); return; } el.textContent = fmtTime(left); el.classList.toggle('low', left<5*60*1000); } else { el.textContent = fmtTime(Date.now()-(mock.startedAt||Date.now())); } }, 500); }
 function renderMock(){
   if(!mock){
     const exam = isExam(); const saved = loadMockSession();
     viewEl.innerHTML = `<section class="card"><h2>${exam? '模試':'総合テスト'}（${esc(M().short)}）</h2>
-    ${exam? `<p>55問 ・ 90分 ・ 配分：${Object.entries(M().mockDistribution).map(([s,n])=>`${s} ${n}問`).join(' / ')}</p><p class="mut">複数選択問題を含む。</p>`
-    : `<p>${Math.min(M().mockTotal || 30, Qs().length)}問 ・ 時間制限なし（目安60分） ・ 全セクションから配分抽選</p><p class="mut">合否ではなく正答率で結果を表示する。</p>`}
+    ${exam? `<p>55問 ・ 90分 ・ 配分：${Object.entries(M().mockDistribution).map(([s,n])=>`${s} ${n}問`).join(' / ')}</p><p class="mut">複数選択問題を含みます。</p>`
+    : `<p>${Math.min(M().mockTotal || 30, Qs().length)}問 ・ 時間制限なし（目安60分） ・ 全セクションから配分抽選</p><p class="mut">合否ではなく正答率で結果を表示します。</p>`}
     <div class="btnrow"><button class="btn" id="start">${exam? '模試':'総合テスト'}を開始する</button>${saved? '<button class="btn sec" id="resume">中断した回を再開する</button>':''}</div>
     ${state.mockHistory.filter(h=>h.mode===mode()).length? `<h3>履歴</h3><ul>${state.mockHistory.filter(h=>h.mode===mode()).slice(-5).reverse().map(h=>`<li>${esc(h.date)}：${h.correct}/${h.total}問（${h.score}%）</li>`).join('')}</ul>`:''}
     </section>`;
     document.getElementById('start').addEventListener('click',()=>{
       if(!Qs().length){ alert('このモードの問題はまだありません。'); return; }
       clearMockSession();
-      mock = {ids: buildMockIds(), answers:{}, flags:{}, idx:0, startedAt: Date.now(), endsAt: exam? Date.now()+90*60*1000 : null, submitted:false, result:null, timerId:null};
+      mock = {ids: buildMockIds(), answers:{}, flags:{}, orders:{}, idx:0, startedAt: Date.now(), endsAt: exam? Date.now()+90*60*1000 : null, submitted:false, result:null, timerId:null};
       startMockTimer(); saveMockSession(); render();
     });
     const rs=document.getElementById('resume'); if(rs) rs.addEventListener('click',()=>{ mock = saved; mock.result=null; mock.submitted=false; mock.timerId=null; startMockTimer(); render(); });
@@ -746,11 +790,14 @@ function renderMock(){
   if(mock.submitted){ renderMockResult(); return; }
   const q = Qs().find(x=>x.id===mock.ids[mock.idx]);
   const sel = mock.answers[q.id]||[];
+  mock.orders = mock.orders||{};
+  if(!mock.orders[q.id]){ mock.orders[q.id] = shuffle(q.choices.map((_,i)=>i)); saveMockSession(); }
+  const ord = mock.orders[q.id];
   const inputType = q.multi? 'checkbox':'radio';
   viewEl.innerHTML = `<section class="card">
   <div class="qmeta"><span class="timer" id="timer">${fmtTime(mock.endsAt? mock.endsAt-Date.now() : Date.now()-(mock.startedAt||Date.now()))}</span><span class="mut">${mock.endsAt? '残り時間':'経過時間'}</span><span class="tag">${q.section}</span><span class="mut">${mock.idx+1} / ${mock.ids.length} 問</span>${q.multi?'<span class="tag">複数選択</span>':''}<button type="button" class="bmbtn" id="mflag" aria-pressed="${!!(mock.flags && mock.flags[q.id])}">${mock.flags && mock.flags[q.id]? '⚑ 見直し':'⚐ 見直し'}</button></div>
   <p style="font-size:16px"><b>${linkTermsHTML(q.question, false)}</b></p>
-  ${q.choices.map((c,i)=>`<label class="choice"><input type="${inputType}" name="mchoice" value="${i}" ${sel.includes(i)?'checked':''}><span>${linkTermsHTML(c, false)}</span></label>`).join('')}
+  ${ord.map(oi=>`<label class="choice"><input type="${inputType}" name="mchoice" value="${oi}" ${sel.includes(oi)?'checked':''}><span>${linkTermsHTML(q.choices[oi], false)}</span></label>`).join('')}
   <div class="btnrow"><button class="btn sec" id="mprev" ${mock.idx===0?'disabled':''}>前へ</button><button class="btn sec" id="mnext" ${mock.idx>=mock.ids.length-1?'disabled':''}>次へ</button><button class="btn" id="msubmit">提出する</button><button class="btn sec" id="mpause">中断する</button></div>
   <h3>問題一覧</h3><div class="overview">${mock.ids.map((id,i)=>`<button type="button" data-midx="${i}" class="${mock.answers[id] && mock.answers[id].length?'done':''} ${mock.flags && mock.flags[id]?'flag':''} ${i===mock.idx?'cur':''}" aria-label="${i+1}問目へ${mock.flags && mock.flags[id]?'（見直しフラグ）':''}">${i+1}</button>`).join('')}</div>
   </section>`;
@@ -763,7 +810,7 @@ function renderMock(){
   document.getElementById('mprev').addEventListener('click',()=>{mock.idx--; saveMockSession(); render();});
   document.getElementById('mnext').addEventListener('click',()=>{mock.idx++; saveMockSession(); render();});
   document.getElementById('mpause').addEventListener('click',()=>{ saveMockSession(); stopMockTimer(); mock=null; render(); });
-  document.getElementById('msubmit').addEventListener('click',()=>{ if(confirm('提出するか？')) submitMock(false); });
+  document.getElementById('msubmit').addEventListener('click',()=>{ if(confirm('提出しますか？')) submitMock(false); });
 }
 function fmtTime(ms){ ms=Math.max(0,ms); const s=Math.ceil(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
 function submitMock(timeout){
@@ -778,7 +825,7 @@ function submitMock(timeout){
 function renderMockResult(){
   const r = mock.result; const exam = isExam();
   viewEl.innerHTML = `<section class="card"><h2>${exam? '模試結果':'総合テスト結果'}${r.timeout?'（時間切れ）':''}</h2>
-  ${exam? `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ ${r.score}%</b>　${r.score>=70? '合格目安（70%）以上だ' : '合格目安（70%）まであと少しだ'}</p>`
+  ${exam? `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ ${r.score}%</b>　${r.score>=90? '合格目安（90%）以上です' : '合格目安（90%）まであと少しです'}</p>`
   : `<p style="font-size:19px"><b>${r.correct} / ${mock.ids.length} 問 ・ 正答率 ${r.score}%</b></p>`}
   <table><thead><tr><th>セクション</th><th>正解 / 出題</th><th>正答率</th></tr></thead><tbody>
   ${Object.keys(M().sections).filter(s=>r.per[s]).map(s=>`<tr><td>${s} ${esc(M().sections[s])}</td><td>${r.per[s].ok} / ${r.per[s].n}</td><td>${Math.round(r.per[s].ok/r.per[s].n*100)}%</td></tr>`).join('')}
@@ -798,9 +845,9 @@ function renderReview(){
   const qs = ids.map(id=>Qs().find(q=>q.id===id)).filter(Boolean);
   const dueN = srsDueCount();
   viewEl.innerHTML = `<section class="card"><h2>復習リスト（${qs.length}問）</h2>
-  ${qs.length? `<div class="qmeta"><span class="tag">期限到来 ${dueN}問</span><span class="mut">間隔反復：復習で期限到来後に正解すると 1→3→7→14→30日 と間隔が伸び、最終段の正解で卒業する。通常演習の解き直しでは間隔は動かない</span></div><div class="btnrow" style="margin:0 0 6px"><button class="btn" id="review-start">復習を開始する</button></div>
+  ${qs.length? `<div class="qmeta"><span class="tag">期限到来 ${dueN}問</span><span class="mut">間隔反復：復習で期限到来後に正解すると 1→3→7→14→30日 と間隔が伸び、最終段の正解で卒業します。通常演習の解き直しでは間隔は動きません</span></div><div class="btnrow" style="margin:0 0 6px"><button class="btn" id="review-start">復習を開始する</button></div>
   ${qs.map(q=>{ const s=srsMap()[q.id]; const dueTxt = s? (s.due<=t? '期限到来':'次回 '+s.due)+' ・ 間隔'+s.interval+'日' : '期限到来'; return `<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}<br><span class="mut">${dueTxt}</span></span><button type="button" class="btn sec" data-jump="${esc(q.id)}">この問題</button><button type="button" class="bmbtn" data-drop="${esc(q.id)}">外す</button></div>`; }).join('')}`
-  : '<p class="mut">復習リストは空だ。演習・模試で間違えた問題がここにたまる。</p>'}
+  : '<p class="mut">復習リストは空です。演習・模試で間違えた問題がここにたまります。</p>'}
   </section>`;
   const st=document.getElementById('review-start'); if(st) st.addEventListener('click',()=>startPractice('review'));
   viewEl.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>startPractice('review', b.dataset.jump)));
@@ -813,7 +860,7 @@ function renderSaved(){
   viewEl.innerHTML = `<section class="card"><h2>保存した問題（${qs.length}問）</h2>
   ${qs.length? `<div class="btnrow" style="margin:0 0 6px"><button class="btn" id="saved-start">保存した問題だけ演習する</button></div>
   ${qs.map(q=>`<div class="listrow"><span><span class="tag">${q.section}</span> ${esc(q.question.slice(0,60))}${q.question.length>60?'…':''}</span><button type="button" class="btn sec" data-jump="${esc(q.id)}">演習する</button><button type="button" class="bmbtn" data-unbm="${esc(q.id)}" aria-label="ブックマークを外す">★ 外す</button></div>`).join('')}`
-  : '<p class="mut">保存した問題はまだない。演習や模試レビューの「☆ 保存」で追加できる。</p>'}
+  : '<p class="mut">保存した問題はまだありません。演習や模試レビューの「☆ 保存」で追加できます。</p>'}
   </section>`;
   const st=document.getElementById('saved-start'); if(st) st.addEventListener('click',()=>startPractice('bookmarks'));
   viewEl.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>startPractice('bookmarks', b.dataset.jump)));
@@ -835,7 +882,7 @@ function renderStats(){
     <div class="stat"><span class="mut">通算正答率</span><b>${tN? pct(tOk,tN)+'%':'—'}</b><span class="mut">全 ${tN} 回の回答</span></div>
     <div class="stat"><span class="mut">復習の卒業</span><b>${Object.keys(state.srs[mode()]).length? srsDueCount()+'問が期限到来':'—'}</b><span class="mut">復習リスト ${mkList().length}問</span></div>
   </div>
-  <p class="mut">初見正答率は各問題の最初の回答だけで集計し、再解答では上書きされない。再挑戦正答率は2回目以降の回答、通算正答率は全回答の集計だ。ダッシュボードや下記の「最新正答率」は各問題の最新の回答で集計した別の指標だ。</p></section>
+  <p class="mut">初見正答率は各問題の最初の回答だけで集計し、再解答では上書きされません。再挑戦正答率は2回目以降の回答、通算正答率は全回答の集計です。ダッシュボードや下記の「最新正答率」は各問題の最新の回答で集計した別の指標です。</p></section>
   <section class="card"><h3>セクション別 到達度</h3>
   ${st.map(x=>`<div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between"><span>${x.s} ${esc(M().sections[x.s])}</span><span class="mut">到達 ${x.cover}%（${x.done}/${x.total}問）・ 最新正答率 ${x.rate}%</span></div><div class="bar" role="progressbar" aria-valuenow="${x.cover}" aria-valuemin="0" aria-valuemax="100" aria-label="${x.s} 到達度"><i style="width:${x.cover}%"></i></div></div>`).join('')}
   </section>`;
@@ -850,11 +897,9 @@ function renderSettings(){
   <div class="chips" role="group" aria-label="テーマ">${chip('theme','light','ライト',th)}${chip('theme','dark','ダーク',th)}${chip('theme','system','端末に合わせる',th)}</div>
   <h3>起動時に開くモード</h3>
   <div class="chips" role="group" aria-label="起動時に開くモード">${MODE_IDS.map(id=>chip('startMode',id,shortLabel(id),sm)).join('')}${chip('startMode','last','前回のモード',sm)}</div>
-  <h3>演習</h3>
-  <div class="chips" role="group" aria-label="演習の設定"><button type="button" id="set-shuffle" aria-pressed="${!!state.settings.shuffleChoices}">選択肢シャッフル：${state.settings.shuffleChoices?'ON':'OFF'}</button></div>
   <h3>単語帳</h3>
   <div class="chips" role="group" aria-label="カードの開始面">${chip('cardStart','front','表（用語）から',state.settings.cardStart||'front')}${chip('cardStart','back','裏（定義）から',state.settings.cardStart||'front')}</div>
-  <p class="mut">カードは左右スワイプでも前後に送れる。スワイプでは自己評価は付かない。</p>
+  <p class="mut">カードは左右スワイプでも前後に送れます。スワイプでは自己評価は付きません。</p>
   <h3>記録の管理</h3>
   <div class="btnrow" style="margin-top:4px">
     <button class="btn sec" id="set-export">エクスポート（JSON）</button>
@@ -864,7 +909,6 @@ function renderSettings(){
   </div>
   </section>`;
   viewEl.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{ state.settings[b.dataset.set]=b.dataset.val; save(); applyTheme(); render(); }));
-  document.getElementById('set-shuffle').addEventListener('click',()=>{ state.settings.shuffleChoices=!state.settings.shuffleChoices; save(); render(); });
   document.getElementById('set-export').addEventListener('click',()=>{
     const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'google-cloud-master-state.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
@@ -872,10 +916,10 @@ function renderSettings(){
   document.getElementById('set-import-file').addEventListener('change',e=>{
     const file = e.target.files && e.target.files[0]; if(!file) return;
     const reader = new FileReader();
-    reader.onload = ()=>{ try{ const s = JSON.parse(String(reader.result)); if(!s || !s.mode || !s.answers) throw new Error('invalid'); try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); }catch(_){} localStorage.setItem(LS_KEY, JSON.stringify(s)); state = loadState(); save(); applyTheme(); stopMockTimer(); mock=null; view='settings'; render(); alert('インポートした。'); }catch(_){ alert('読み込めなかった。現在の記録はそのままだ。'); } };
+    reader.onload = ()=>{ try{ const s = JSON.parse(String(reader.result)); if(!s || !s.mode || !s.answers) throw new Error('invalid'); try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); }catch(_){} localStorage.setItem(LS_KEY, JSON.stringify(s)); state = loadState(); save(); applyTheme(); stopMockTimer(); mock=null; view='settings'; render(); alert('インポートしました。'); }catch(_){ alert('読み込めませんでした。現在の記録はそのままです。'); } };
     reader.readAsText(file);
   });
-  document.getElementById('set-reset').addEventListener('click',()=>{ if(!confirm('学習記録をすべて初期化するか？')) return; try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); localStorage.removeItem(LS_KEY); localStorage.removeItem(MOCK_LS); }catch(_){} state = defaultState(); stopMockTimer(); mock=null; view='settings'; save(); applyTheme(); render(); });
+  document.getElementById('set-reset').addEventListener('click',()=>{ if(!confirm('学習記録をすべて初期化しますか？')) return; try{ localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); localStorage.removeItem(LS_KEY); [SESSION_LS, CARD_LS, MOCK_LS].forEach(b=>{ localStorage.removeItem(b); MODE_IDS.forEach(id=>localStorage.removeItem(b+':'+id)); }); }catch(_){} state = defaultState(); stopMockTimer(); mock=null; view='settings'; save(); applyTheme(); render(); });
 }
 
 /* ---------- glossary ---------- */
@@ -893,7 +937,7 @@ function renderGlossary(){
   <label class="mut" for="gq">検索</label><input type="search" id="gq" value="${esc(glossary.q)}" placeholder="用語・読み・説明で検索" autocomplete="off">
   ${sectionChips(glossary.section)}
   <div class="chips" role="group" aria-label="状態の絞り込み">${[['ALL','すべて'],['BM','ブックマーク'],['KNOWN','知ってる'],['FUZZY','あいまい'],['UNKNOWN','知らない'],['TODO','未評価']].map(([k,label])=>`<button type="button" data-gf="${k}" aria-pressed="${gf===k}">${label}（${gcounts[k]}）</button>`).join('')}</div>
-  <p class="mut">${list.length} 件 ・ 単語帳と連携（☆と自己評価は共通だ）</p>
+  <p class="mut">${list.length} 件 ・ 単語帳と連携（☆と自己評価は共通です）</p>
   ${list.map(t=>{ const v=lvOf(t); const bmed=tbList().includes(t.term); return `<div class="term"><b>${esc(t.term)}</b>${t.reading?` <span class="mut">（${esc(t.reading)}）</span>`:''} <span class="tag">${t.section}</span> <span class="tag">${lvLabel(v)}</span> <button type="button" class="bmbtn" data-gbm="${esc(t.term)}" aria-pressed="${bmed}" aria-label="${esc(t.term)}をブックマーク">${bmed?'★ 保存済み':'☆ 保存'}</button><br>${esc(t.definition)}</div>`; }).join('') || '<p>該当する用語がありません。</p>'}
   </section>`;
   const input=document.getElementById('gq');
@@ -904,13 +948,15 @@ function renderGlossary(){
 }
 
 /* ---------- 単語帳 (wordbook) ---------- */
-function cardList(){ return cardState.section==='ALL'? Ts() : Ts().filter(t=>t.section===cardState.section); }
+function cardSectionList(){ return cardState.section==='ALL'? Ts() : Ts().filter(t=>t.section===cardState.section); }
+function cardList(){ const f = cardState.filters || {KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true}; const lv = t => (state.cardLevel[mode()]||{})[t.term]; return cardSectionList().filter(t=>{ const v = lv(t); if(f.BM && tbList().includes(t.term)) return true; if(v===2) return !!f.KNOWN; if(v===1) return !!f.FUZZY; if(v===0) return !!f.UNKNOWN; return !!f.TODO; }); }
 const tbList = () => { if(!state.termBookmarks) state.termBookmarks = perMode(()=>[]); if(!Array.isArray(state.termBookmarks[mode()])) state.termBookmarks[mode()] = []; return state.termBookmarks[mode()]; };
 function toggleTermBookmark(term){ const a=tbList(); const i=a.indexOf(term); if(i>=0) a.splice(i,1); else a.push(term); save(); }
 const CARD_LS = 'google-cloud-master:cardsession:v1';
-function saveCardStore(){ try{ const s=cardState.session; if(s && cardState.phase==='run'){ localStorage.setItem(CARD_LS, JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
-function loadCardStore(){ try{ const s=JSON.parse(localStorage.getItem(CARD_LS)); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(tm=>Ts().some(t=>t.term===tm))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
-function clearCardStore(){ try{ localStorage.removeItem(CARD_LS); }catch(e){} }
+const cardKey = () => CARD_LS + ':' + mode();
+function saveCardStore(){ try{ const s=cardState.session; if(s && cardState.phase==='run'){ localStorage.setItem(cardKey(), JSON.stringify({mode:mode(), ids:s.ids, idx:s.idx, res:s.res})); } }catch(e){} }
+function loadCardStore(){ try{ if(!localStorage.getItem(cardKey())) adoptLegacyStore(CARD_LS, cardKey); const s=JSON.parse(localStorage.getItem(cardKey())); if(s && s.mode===mode() && Array.isArray(s.ids) && s.ids.length && s.ids.every(tm=>Ts().some(t=>t.term===tm))){ s.res=s.res||{}; s.idx=s.idx||0; return s; } }catch(e){} return null; }
+function clearCardStore(){ try{ localStorage.removeItem(cardKey()); const leg=JSON.parse(localStorage.getItem(CARD_LS)||'null'); if(leg && leg.mode===mode()) localStorage.removeItem(CARD_LS); }catch(e){} }
 let lastSwipeAt = 0;
 function renderCards(){
   const s = cardState.session;
@@ -922,13 +968,19 @@ function renderCards(){
 function renderCardSetup(){
   const list = cardList();
   const saved = loadCardStore();
+  const f = cardState.filters || {KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true};
+  const base = cardSectionList();
+  const lvB = t => (state.cardLevel[mode()]||{})[t.term];
+  const fcounts = {KNOWN: base.filter(t=>lvB(t)===2).length, FUZZY: base.filter(t=>lvB(t)===1).length, UNKNOWN: base.filter(t=>lvB(t)===0).length, TODO: base.filter(t=>lvB(t)===undefined).length, BM: base.filter(t=>tbList().includes(t.term)).length};
   viewEl.innerHTML = `<section class="card"><h2>単語帳</h2>${sectionChips(cardState.section)}
+  <div class="chips" role="group" aria-label="状態の絞り込み（複数選択）">${[['KNOWN','知ってる'],['FUZZY','あいまい'],['UNKNOWN','知らない'],['TODO','未評価'],['BM','ブックマーク']].map(([k,label])=>`<button type="button" data-cf="${k}" aria-pressed="${!!f[k]}">${label}（${fcounts[k]}）</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="出題順"><button type="button" data-cshuffle="1" aria-pressed="${!!cardState.shuffle}">単語シャッフル：${cardState.shuffle?'ON':'OFF'}</button></div>
-  <p class="mut">条件を決めてスタートを押すと、その回の単語が始まる。「知らない／あいまい／知ってる」を押すと記録して次のカードに進む。</p>
+  <p class="mut">条件を決めてスタートを押すと、その回の単語が始まります。「知らない／あいまい／知ってる」を押すと記録して次のカードに進みます。</p>
   <div class="btnrow"><button type="button" class="btn" id="cstart" ${list.length?'':'disabled'}>スタート（${list.length}語）</button></div>
   ${saved? `<div class="btnrow"><button type="button" class="btn sec" id="cresume">再開する（${Math.min(saved.idx+1, saved.ids.length)}枚目から／全${saved.ids.length}語・評価した${Object.keys(saved.res).length}語）</button><button type="button" class="bmbtn" id="cdiscard">中断した回を破棄</button></div>`:''}
   ${sourceNote()}</section>`;
   bindChips(s2=>{ cardState.section=s2; render(); });
+  viewEl.querySelectorAll('[data-cf]').forEach(b=>b.addEventListener('click',()=>{ if(!cardState.filters) cardState.filters={KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true}; cardState.filters[b.dataset.cf]=!cardState.filters[b.dataset.cf]; render(); }));
   viewEl.querySelectorAll('[data-cshuffle]').forEach(b=>b.addEventListener('click',()=>{ cardState.shuffle=!cardState.shuffle; render(); }));
   const st=document.getElementById('cstart');
   if(st) st.addEventListener('click',()=>{ let terms=cardList().map(t=>t.term); if(cardState.shuffle) terms=shuffle(terms); if(!terms.length) return; cardState.session={ids:terms, idx:0, res:{}}; cardState.phase='run'; cardState.fromResult=false; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); });
@@ -994,7 +1046,7 @@ function renderCardRun(){
     if(s.idx < s.ids.length-1){ s.idx++; cardState.flipped=cardStartFlipped(); saveCardStore(); render(); }
     else { clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); }
   }));
-  document.getElementById('csuspend').addEventListener('click',()=>{ if(confirm('中断するか？「再開する」から続きができる。')){ saveCardStore(); cardState.session=null; cardState.phase='setup'; cardState.fromResult=false; render(); } });
+  document.getElementById('csuspend').addEventListener('click',()=>{ if(confirm('中断しますか？「再開する」から続きができます。')){ saveCardStore(); cardState.session=null; cardState.phase='setup'; cardState.fromResult=false; render(); } });
   document.getElementById('cfinish').addEventListener('click',()=>{ clearCardStore(); cardState.resultFilter='ALL'; cardState.fromResult=false; cardState.phase='result'; render(); });
   const cb=document.getElementById('cback-result');
   if(cb) cb.addEventListener('click',()=>{ cardState.fromResult=false; cardState.phase='result'; render(); });
