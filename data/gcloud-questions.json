@@ -610,10 +610,10 @@
    "仮想マシンを提供し、OSから上を利用者が管理する Compute Engine",
    "コンテナ群の配置・復旧・拡張を担うマネージド Kubernetes の GKE",
    "コンテナを置くとリクエストに応じて動くサーバーレスの Cloud Run",
-   "イベントに応じて短い関数コードを実行する Cloud Run functions"
+   "イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）"
   ],
   "answer": 1,
-  "explanation": "正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。",
+  "explanation": "正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions（Cloud Functions） は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。",
   "multi": false,
   "level": 2
  },
@@ -637,13 +637,13 @@
   "section": "S2",
   "question": "ファイルのアップロードやメッセージの受信をきっかけに、短い処理コードだけをその都度実行したい。常時稼働の受け口は不要で、コンテナイメージの用意もしたくない。この条件に当たるサービスはどれか。",
   "choices": [
-   "イベントに応じて短い関数コードを実行する Cloud Run functions",
+   "イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）",
    "コンテナイメージをデプロイして HTTP で受ける Cloud Run",
    "コンテナ群をクラスタで運用する基盤である GKE",
    "仮想マシンを常時起動して処理を待つ Compute Engine"
   ],
   "answer": 0,
-  "explanation": "正解は Cloud Run functions である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions、コンテナは Cloud Run と切り分ける。",
+  "explanation": "正解は Cloud Run functions（Cloud Functions） である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions（Cloud Functions）、コンテナは Cloud Run と切り分ける。",
   "multi": false,
   "level": 2
  },
@@ -835,7 +835,7 @@
   "section": "S2",
   "question": "コンテナの細かな制御や Kubernetes の拡張機能が必要で、運用体制も整っている場合に適した選択はどれか。",
   "choices": [
-   "イベント駆動の小さな関数だけを実行する Cloud Run functions",
+   "イベント駆動の小さな関数だけを実行する Cloud Run functions（Cloud Functions）",
    "静的ファイルの保存だけを行う Cloud Storage のバケット",
    "完成済み業務アプリを使う形態である汎用的な SaaS 製品群",
    "クラスタ構成を細かく制御できる Google Kubernetes Engine"
@@ -852,14 +852,14 @@
   "choices": [
    "OSや構成を細かく制御したい場合は Compute Engine が候補になる",
    "サーバー管理なしにコンテナを動かしたい場合は Cloud Storage が最適である",
-   "イベントに応じた短い処理には Cloud Run functions が候補になる",
+   "イベントに応じた短い処理には Cloud Run functions（Cloud Functions） が候補になる",
    "Kubernetes が必須の要件では App Engine 以外の選択肢は存在しない"
   ],
   "answer": [
    0,
    2
   ],
-  "explanation": "正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。",
+  "explanation": "正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions（Cloud Functions） が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。",
   "multi": true,
   "level": 2
  },
@@ -974,7 +974,7 @@
  {
   "id": "gcl-s2-026",
   "section": "S2",
-  "question": "Cloud Run functions の起動のきっかけ（トリガー）として適切なものはどれか。",
+  "question": "Cloud Run functions（Cloud Functions） の起動のきっかけ（トリガー）として適切なものはどれか。",
   "choices": [
    "請求サイクルの月次の締め処理が完了した時点",
    "Cloud Storage へのファイルアップロードや Pub/Sub のメッセージ受信などのイベント",
@@ -1007,7 +1007,7 @@
   "question": "既存のオンプレミスシステムをまず仮想マシンへそのまま移行したい場合に適したサービスはどれか。",
   "choices": [
    "Compute Engine に仮想マシンとして移行するリフト＆シフト",
-   "処理を短い関数へ書き換えて Cloud Run functions 化する（全面書き換えを前提とする方式）",
+   "処理を短い関数へ書き換えて Cloud Run functions（Cloud Functions） 化する（全面書き換えを前提とする方式）",
    "静的ファイルを Cloud Storage に置くだけで移行を完了とする",
    "API の管理だけを Apigee に移し本体は移行しない方式"
   ],
@@ -1439,15 +1439,15 @@
  {
   "id": "gcl-s3-018",
   "section": "S3",
-  "question": "Gemini Enterprise Agent Platform について正しい説明はどれか。",
+  "question": "Gemini Enterprise Agent Platform（Vertex AI） について正しい説明はどれか。",
   "choices": [
    "ブラウザでプロンプトを試すだけの、個人向け実験ツールである",
-   "旧来の Vertex AI の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である",
+   "旧来の Gemini Enterprise Agent Platform（Vertex AI） の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である",
    "BigQuery の料金プランの新名称であり、分析クエリ専用の契約形態である",
    "Google Workspace のメール機能を置き換える新しいメッセージ基盤である"
   ],
   "answer": 1,
-  "explanation": "正解はGemini Enterprise Agent Platformが、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platformと押さえる。",
+  "explanation": "正解はGemini Enterprise Agent Platform（Vertex AI）が、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platform（Vertex AI）と押さえる。",
   "multi": false,
   "level": 2
  },
@@ -1458,11 +1458,11 @@
   "choices": [
    "プロトタイプ検証を素早く行うための AI Studio",
    "ダッシュボードで指標を可視化するための Looker",
-   "企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform",
+   "企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform（Vertex AI）",
    "ファイル保管を担うオブジェクトストレージのバケット"
   ],
   "answer": 2,
-  "explanation": "正解はGemini Enterprise Agent Platformだ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platformだ。",
+  "explanation": "正解はGemini Enterprise Agent Platform（Vertex AI）だ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platform（Vertex AI）だ。",
   "multi": false,
   "level": 2
  },
@@ -1472,27 +1472,27 @@
   "question": "基盤モデルへのプロンプトの効き方を、ブラウザで素早く試しながらプロトタイプを作りたい。適した環境はどれか。",
   "choices": [
    "プロンプトをブラウザで素早く試し、プロトタイプを作れる Google AI Studio",
-   "権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform",
+   "権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform（Vertex AI）",
    "データを列指向で保管し、分析クエリを実行する BigQuery",
    "ストリームデータを変換しながら配送する Dataflow"
   ],
   "answer": 0,
-  "explanation": "正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。",
+  "explanation": "正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform（Vertex AI） は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。",
   "multi": false,
   "level": 2
  },
  {
   "id": "gcl-s3-021",
   "section": "S3",
-  "question": "AI Studio と Gemini Enterprise Agent Platform の使い分けとして、段階に応じた分担が正しいものはどれか。",
+  "question": "AI Studio と Gemini Enterprise Agent Platform（Vertex AI） の使い分けとして、段階に応じた分担が正しいものはどれか。",
   "choices": [
-   "AI Studio で試作と検証を行い、Agent Platform で本番の構築・運用へ進める分担",
-   "AI Studio が本番運用専用で、Agent Platform が実験専用という分担",
+   "AI Studio で試作と検証を行い、Agent Platform（Vertex AI） で本番の構築・運用へ進める分担",
+   "AI Studio が本番運用専用で、Agent Platform（Vertex AI） が実験専用という分担",
    "両者は同じ画面の別名であり、用途に違いはないという分担",
    "料金の高い順に切り替えるもので、機能面の違いはないという分担"
   ],
   "answer": 0,
-  "explanation": "正解は、試作を AI Studio、本番を Agent Platform が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform である。",
+  "explanation": "正解は、試作を AI Studio、本番を Agent Platform（Vertex AI） が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform（Vertex AI） である。",
   "multi": false,
   "level": 3
  },
@@ -1681,14 +1681,14 @@
    "事前学習済みAPIと基盤モデルの違いを検討せず、名前の新しさだけで決める"
   ],
   "answer": 1,
-  "explanation": "正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platformでの本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。",
+  "explanation": "正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platform（Vertex AI）での本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。",
   "multi": false,
   "level": 2
  },
  {
   "id": "gcl-s3-034",
   "section": "S3",
-  "question": "Gemini Enterprise Agent Platform でエージェントを活用する意義として、最も適切なものはどれか。",
+  "question": "Gemini Enterprise Agent Platform（Vertex AI） でエージェントを活用する意義として、最も適切なものはどれか。",
   "choices": [
    "単発の文章生成にとどまらず、ツールやデータと連携して一連の業務手順を担わせられること",
    "画面の配色を自動で決めるデザイン専用機能であること",
@@ -2728,10 +2728,10 @@
   "choices": [
    "BigQuery",
    "Pub/Sub",
-   "Dataproc",
+   "Managed Service for Apache Spark（Dataproc）",
    "Looker"
   ],
-  "explanation": "正解はPub/Subである。Pub/Subはメッセージの受け渡しに特化し、送信側は受信側の処理速度や稼働状態を意識せずにイベントを送り出せるため、取り込み段階の緩衝材として働く。BigQueryは蓄積と分析を担う製品であり、イベントの受け渡し自体は担わない。Dataprocは蓄積済みデータへのバッチ処理を担う製品であり、発生直後のイベント配送は担わない。Lookerは分析結果の可視化と共有を担う製品であり、データの入り口には立たない。覚えるポイント：発生直後のイベントの受け渡しはPub/Sub、分析はBigQuery、共有はLookerと段階で切り分ける。",
+  "explanation": "正解はPub/Subである。Pub/Subはメッセージの受け渡しに特化し、送信側は受信側の処理速度や稼働状態を意識せずにイベントを送り出せるため、取り込み段階の緩衝材として働く。BigQueryは蓄積と分析を担う製品であり、イベントの受け渡し自体は担わない。Managed Service for Apache Spark（Dataproc）は蓄積済みデータへのバッチ処理を担う製品であり、発生直後のイベント配送は担わない。Lookerは分析結果の可視化と共有を担う製品であり、データの入り口には立たない。覚えるポイント：発生直後のイベントの受け渡しはPub/Sub、分析はBigQuery、共有はLookerと段階で切り分ける。",
   "id": "gcl-s6-002",
   "level": 1,
   "multi": false,
@@ -2759,9 +2759,9 @@
    "Cloud Storage",
    "Pub/Sub",
    "Looker",
-   "Dataproc"
+   "Managed Service for Apache Spark（Dataproc）"
   ],
-  "explanation": "正解はDataprocである。DataprocはSparkやHadoopの実行環境をマネージドに提供する製品であり、既存ジョブ資産を活かす移行と相性がよい。Pub/Subはメッセージ配送の製品であり、バッチジョブの実行環境にはならない。Lookerは可視化と共有の製品であり、処理の実行は担わない。Cloud Storageはファイルの保管場所であり、保管したデータへの計算処理自体は実行しない。覚えるポイント：SparkやHadoopの資産を活かすバッチ処理はDataproc、保管はCloud Storageと役割を分ける。",
+  "explanation": "正解はManaged Service for Apache Spark（Dataproc）である。Managed Service for Apache Spark（Dataproc）はSparkやHadoopの実行環境をマネージドに提供する製品であり、既存ジョブ資産を活かす移行と相性がよい。Pub/Subはメッセージ配送の製品であり、バッチジョブの実行環境にはならない。Lookerは可視化と共有の製品であり、処理の実行は担わない。Cloud Storageはファイルの保管場所であり、保管したデータへの計算処理自体は実行しない。覚えるポイント：SparkやHadoopの資産を活かすバッチ処理はManaged Service for Apache Spark（Dataproc）、保管はCloud Storageと役割を分ける。",
   "id": "gcl-s6-004",
   "level": 2,
   "multi": false,
@@ -2791,7 +2791,7 @@
    "データウェアハウスとして蓄積と分析を担う基盤",
    "バッチジョブの実行環境を一時的に用意する基盤"
   ],
-  "explanation": "正解はデータウェアハウスとして蓄積と分析を担う基盤である。BigQueryは大量データの保管と、集計や分析の問い合わせの実行を一体で担い、パイプラインの蓄積と分析の段階に位置する。イベント配送の説明はPub/Subの役割であり、分析の問い合わせは担わない。グラフ描画の説明はLookerの役割であり、大量データの集計計算そのものとは層が異なる。ジョブ実行環境の一時的な用意はDataprocの役割であり、蓄積と分析の一体提供とは異なる。覚えるポイント：BigQueryは蓄積と分析の中心であり、配送、描画、ジョブ実行とは役割が分かれる。",
+  "explanation": "正解はデータウェアハウスとして蓄積と分析を担う基盤である。BigQueryは大量データの保管と、集計や分析の問い合わせの実行を一体で担い、パイプラインの蓄積と分析の段階に位置する。イベント配送の説明はPub/Subの役割であり、分析の問い合わせは担わない。グラフ描画の説明はLookerの役割であり、大量データの集計計算そのものとは層が異なる。ジョブ実行環境の一時的な用意はManaged Service for Apache Spark（Dataproc）の役割であり、蓄積と分析の一体提供とは異なる。覚えるポイント：BigQueryは蓄積と分析の中心であり、配送、描画、ジョブ実行とは役割が分かれる。",
   "id": "gcl-s6-006",
   "level": 1,
   "multi": false,
@@ -2806,7 +2806,7 @@
    "イベントの配送遅延をなくし、発生直後に届け続けられるから",
    "指標の定義を一元化し、全員が同じ定義で数値を見る形にできるから"
   ],
-  "explanation": "正解は指標の定義を一元化できる点である。課題の本質は保管量や処理速度ではなく、同じ言葉で異なる計算をしている点にあり、定義を一元化して共有する仕組みが直接効く。保管容量の拡大はCloud StorageやBigQueryの領域であり、定義の食い違いは解消しない。配送遅延の解消はPub/Subの領域であり、集計定義の統一とは無関係である。バッチ実行の高速化はDataprocやDataflowの領域であり、速く計算できても定義が食い違う問題は残る。覚えるポイント：数値の食い違いは定義の統一で解き、保管、配送、処理速度の問題とは切り分ける。",
+  "explanation": "正解は指標の定義を一元化できる点である。課題の本質は保管量や処理速度ではなく、同じ言葉で異なる計算をしている点にあり、定義を一元化して共有する仕組みが直接効く。保管容量の拡大はCloud StorageやBigQueryの領域であり、定義の食い違いは解消しない。配送遅延の解消はPub/Subの領域であり、集計定義の統一とは無関係である。バッチ実行の高速化はManaged Service for Apache Spark（Dataproc）やDataflowの領域であり、速く計算できても定義が食い違う問題は残る。覚えるポイント：数値の食い違いは定義の統一で解き、保管、配送、処理速度の問題とは切り分ける。",
   "id": "gcl-s6-007",
   "level": 2,
   "multi": false,
@@ -2926,7 +2926,7 @@
    "発生したイベントを順序を保って配送し続けるメッセージの仕組み",
    "バッチジョブの実行環境を必要時に用意する処理基盤の仕組み"
   ],
-  "explanation": "正解はデータの発見、整理、管理を横断的に担うガバナンスの仕組みである。Dataplexはデータの保管場所や処理製品を置き換える存在ではなく、その上に立って管理をそろえる位置づけである。集計計算の実行はBigQueryの役割であり、管理の仕組みの説明ではない。メッセージ配送はPub/Subの役割であり、蓄積済みデータの管理とは異なる。ジョブ実行環境の用意はDataprocの役割であり、ガバナンスの中心ではない。覚えるポイント：Dataplexは置き換えではなく横断管理であり、計算、配送、実行環境とは役割が分かれる。",
+  "explanation": "正解はデータの発見、整理、管理を横断的に担うガバナンスの仕組みである。Dataplexはデータの保管場所や処理製品を置き換える存在ではなく、その上に立って管理をそろえる位置づけである。集計計算の実行はBigQueryの役割であり、管理の仕組みの説明ではない。メッセージ配送はPub/Subの役割であり、蓄積済みデータの管理とは異なる。ジョブ実行環境の用意はManaged Service for Apache Spark（Dataproc）の役割であり、ガバナンスの中心ではない。覚えるポイント：Dataplexは置き換えではなく横断管理であり、計算、配送、実行環境とは役割が分かれる。",
   "id": "gcl-s6-015",
   "level": 1,
   "multi": false,
@@ -3030,7 +3030,7 @@
   ],
   "choices": [
    "イベントを受け渡すPub/Sub",
-   "月末にまとめて実行するDataprocの月次バッチ処理",
+   "月末にまとめて実行するManaged Service for Apache Spark（Dataproc）の月次バッチ処理",
    "到着データをその場で処理するDataflowのストリーミング処理",
    "確定済み月次指標を表示するLookerの月次画面"
   ],

@@ -263,15 +263,15 @@
  {
   "id": "gcl-s3-018",
   "section": "S3",
-  "question": "Gemini Enterprise Agent Platform について正しい説明はどれか。",
+  "question": "Gemini Enterprise Agent Platform（Vertex AI） について正しい説明はどれか。",
   "choices": [
    "ブラウザでプロンプトを試すだけの、個人向け実験ツールである",
-   "旧来の Vertex AI の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である",
+   "旧来の Gemini Enterprise Agent Platform（Vertex AI） の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である",
    "BigQuery の料金プランの新名称であり、分析クエリ専用の契約形態である",
    "Google Workspace のメール機能を置き換える新しいメッセージ基盤であるとして知られており、他のサービスと組み合わせて使われる場面もあるもの"
   ],
   "answer": 1,
-  "explanation": "正解はGemini Enterprise Agent Platformが、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platformと押さえる。",
+  "explanation": "正解はGemini Enterprise Agent Platform（Vertex AI）が、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platform（Vertex AI）と押さえる。",
   "multi": false,
   "level": 2
  },
@@ -282,11 +282,11 @@
   "choices": [
    "プロトタイプ検証を素早く行うための AI Studioであり、利用料金や提供リージョンなどの条件を確認したうえで選ぶものである",
    "ダッシュボードで指標を可視化するための Looker",
-   "企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform",
+   "企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform（Vertex AI）",
    "ファイル保管を担うオブジェクトストレージのバケット"
   ],
   "answer": 2,
-  "explanation": "正解はGemini Enterprise Agent Platformだ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platformだ。",
+  "explanation": "正解はGemini Enterprise Agent Platform（Vertex AI）だ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platform（Vertex AI）だ。",
   "multi": false,
   "level": 2
  },
@@ -296,27 +296,27 @@
   "question": "基盤モデルへのプロンプトの効き方を、ブラウザで素早く試しながらプロトタイプを作りたい。適した環境はどれか。",
   "choices": [
    "プロンプトをブラウザで素早く試し、プロトタイプを作れる Google AI Studio",
-   "権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform",
+   "権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform（Vertex AI）",
    "データを列指向で保管し、分析クエリを実行する BigQuery",
    "ストリームデータを変換しながら配送する Dataflow"
   ],
   "answer": 0,
-  "explanation": "正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。",
+  "explanation": "正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform（Vertex AI） は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。",
   "multi": false,
   "level": 2
  },
  {
   "id": "gcl-s3-021",
   "section": "S3",
-  "question": "AI Studio と Gemini Enterprise Agent Platform の使い分けとして、段階に応じた分担が正しいものはどれか。",
+  "question": "AI Studio と Gemini Enterprise Agent Platform（Vertex AI） の使い分けとして、段階に応じた分担が正しいものはどれか。",
   "choices": [
-   "AI Studio で試作と検証を行い、Agent Platform で本番の構築・運用へ進める分担",
-   "AI Studio が本番運用専用で、Agent Platform が実験専用という分担",
+   "AI Studio で試作と検証を行い、Agent Platform（Vertex AI） で本番の構築・運用へ進める分担",
+   "AI Studio が本番運用専用で、Agent Platform（Vertex AI） が実験専用という分担",
    "両者は同じ画面の別名であり、用途に違いはないという分担",
    "料金の高い順に切り替えるもので、機能面の違いはないという分担"
   ],
   "answer": 0,
-  "explanation": "正解は、試作を AI Studio、本番を Agent Platform が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform である。",
+  "explanation": "正解は、試作を AI Studio、本番を Agent Platform（Vertex AI） が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform（Vertex AI） である。",
   "multi": false,
   "level": 3
  },
@@ -505,14 +505,14 @@
    "事前学習済みAPIと基盤モデルの違いを検討せず、名前の新しさだけで決めるとして提供されており、導入事例も多く公開されているサービスであること"
   ],
   "answer": 1,
-  "explanation": "正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platformでの本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。",
+  "explanation": "正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platform（Vertex AI）での本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。",
   "multi": false,
   "level": 2
  },
  {
   "id": "gcl-s3-034",
   "section": "S3",
-  "question": "Gemini Enterprise Agent Platform でエージェントを活用する意義として、最も適切なものはどれか。",
+  "question": "Gemini Enterprise Agent Platform（Vertex AI） でエージェントを活用する意義として、最も適切なものはどれか。",
   "choices": [
    "単発の文章生成にとどまらず、ツールやデータと連携して一連の業務手順を担わせられること",
    "画面の配色を自動で決めるデザイン専用機能であること",

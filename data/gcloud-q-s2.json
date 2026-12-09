@@ -22,10 +22,10 @@
    "仮想マシンを提供し、OSから上を利用者が管理する Compute Engine",
    "コンテナ群の配置・復旧・拡張を担うマネージド Kubernetes の GKE",
    "コンテナを置くとリクエストに応じて動くサーバーレスの Cloud Run",
-   "イベントに応じて短い関数コードを実行する Cloud Run functions"
+   "イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）"
   ],
   "answer": 1,
-  "explanation": "正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。",
+  "explanation": "正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions（Cloud Functions） は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。",
   "multi": false,
   "level": 2
  },
@@ -49,13 +49,13 @@
   "section": "S2",
   "question": "ファイルのアップロードやメッセージの受信をきっかけに、短い処理コードだけをその都度実行したい。常時稼働の受け口は不要で、コンテナイメージの用意もしたくない。この条件に当たるサービスはどれか。",
   "choices": [
-   "イベントに応じて短い関数コードを実行する Cloud Run functions",
+   "イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）",
    "コンテナイメージをデプロイして HTTP で受ける Cloud Run",
    "コンテナ群をクラスタで運用する基盤である GKE",
    "仮想マシンを常時起動して処理を待つ Compute Engine"
   ],
   "answer": 0,
-  "explanation": "正解は Cloud Run functions である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions、コンテナは Cloud Run と切り分ける。",
+  "explanation": "正解は Cloud Run functions（Cloud Functions） である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions（Cloud Functions）、コンテナは Cloud Run と切り分ける。",
   "multi": false,
   "level": 2
  },
@@ -247,7 +247,7 @@
   "section": "S2",
   "question": "コンテナの細かな制御や Kubernetes の拡張機能が必要で、運用体制も整っている場合に適した選択はどれか。",
   "choices": [
-   "イベント駆動の小さな関数だけを実行する Cloud Run functions",
+   "イベント駆動の小さな関数だけを実行する Cloud Run functions（Cloud Functions）",
    "静的ファイルの保存だけを行う Cloud Storage のバケット",
    "完成済み業務アプリを使う形態である汎用的な SaaS 製品群",
    "クラスタ構成を細かく制御できる Google Kubernetes Engine"
@@ -264,14 +264,14 @@
   "choices": [
    "OSや構成を細かく制御したい場合は Compute Engine が候補になる",
    "サーバー管理なしにコンテナを動かしたい場合は Cloud Storage が最適である",
-   "イベントに応じた短い処理には Cloud Run functions が候補になる",
+   "イベントに応じた短い処理には Cloud Run functions（Cloud Functions） が候補になる",
    " Kubernetes が必須の要件では App Engine 以外の選択肢は存在しない"
   ],
   "answer": [
    0,
    2
   ],
-  "explanation": "正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。",
+  "explanation": "正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions（Cloud Functions） が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。",
   "multi": true,
   "level": 2
  },
@@ -386,7 +386,7 @@
  {
   "id": "gcl-s2-026",
   "section": "S2",
-  "question": "Cloud Run functions の起動のきっかけ（トリガー）として適切なものはどれか。",
+  "question": "Cloud Run functions（Cloud Functions） の起動のきっかけ（トリガー）として適切なものはどれか。",
   "choices": [
    "請求サイクルの月次の締め処理が完了した時点",
    "Cloud Storage へのファイルアップロードや Pub/Sub のメッセージ受信などのイベント",
@@ -419,7 +419,7 @@
   "question": "既存のオンプレミスシステムをまず仮想マシンへそのまま移行したい場合に適したサービスはどれか。",
   "choices": [
    "Compute Engine に仮想マシンとして移行するリフト＆シフト",
-   "処理を短い関数へ書き換えて Cloud Run functions 化する（全面書き換えを前提とする方式）",
+   "処理を短い関数へ書き換えて Cloud Run functions（Cloud Functions） 化する（全面書き換えを前提とする方式）",
    "静的ファイルを Cloud Storage に置くだけで移行を完了とする",
    "API の管理だけを Apigee に移し本体は移行しない方式"
   ],

@@ -150,7 +150,7 @@
   "section": "S2"
  },
  {
-  "term": "Cloud Run functions",
+  "term": "Cloud Run functions（Cloud Functions）",
   "reading": "くらうどらんふぁんくしょんず",
   "definition": "小さな関数のコードを、ファイルの追加やメッセージの到着といった出来事をきっかけに実行する仕組み。常時サーバーを立てずに、イベント駆動のちょっとした処理を担う。",
   "section": "S2"
@@ -306,7 +306,7 @@
   "section": "S3"
  },
  {
-  "term": "Dataproc",
+  "term": "Managed Service for Apache Spark",
   "reading": "でーたぷろっく",
   "definition": "Apache Spark や Hadoop といった公開の大規模データ処理技術を、必要なときだけ借りて使える仕組み。大きな計算の間だけ集団を立ち上げ、終われば畳んで料金を抑えられる。",
   "section": "S3"
@@ -324,7 +324,7 @@
   "section": "S3"
  },
  {
-  "term": "Vertex AI",
+  "term": "Gemini Enterprise Agent Platform",
   "reading": "ばーてっくすえーあい",
   "definition": "機械学習モデルの学習、公開、運用をひと通り担う Google Cloud の AI 基盤。自作モデルの管理から、生成 AI モデルの利用や調整までを同じ場所で扱える。",
   "section": "S3"

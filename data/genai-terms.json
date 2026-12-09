@@ -215,7 +215,7 @@
   "section": "S2"
  },
  {
-  "term": "Gemini Enterprise Agent Platform",
+  "term": "Gemini Enterprise Agent Platform（Vertex AI）",
   "definition": "旧Vertex AIを発展させた、基盤モデルの利用、エージェント開発、検索、評価、運用までを担うGoogle Cloudの統合AIプラットフォーム。",
   "section": "S2"
  },
@@ -225,7 +225,7 @@
   "section": "S2"
  },
  {
-  "term": "Agent Search",
+  "term": "Agent Search（Vertex AI Search）",
   "definition": "旧Vertex AI Search。企業内データやWebサイトを対象に、生成AIと組み合わせた高精度な検索体験を構築するサービス。",
   "section": "S2"
  },
@@ -240,12 +240,12 @@
   "section": "S2"
  },
  {
-  "term": "Gemini Enterprise",
+  "term": "Gemini Enterprise（Google Agentspace）",
   "definition": "企業向けのエージェントプラットフォーム製品。社内データへの接続、エージェントの構築・利用、業務自動化を提供する（旧Agentspaceの後継）。",
   "section": "S2"
  },
  {
-  "term": "NotebookLM",
+  "term": "Gemini Notebook",
   "definition": "ユーザーがアップロードした資料を根拠に、要約、質疑応答、音声解説などを生成する調査支援ツール。",
   "section": "S2"
  },
@@ -336,7 +336,7 @@
  },
  {
   "term": "Gemini API",
-  "definition": "開発者が自社アプリからGeminiモデルを呼び出すためのAPI。AI StudioやAgent Platform経由で利用する。",
+  "definition": "開発者が自社アプリからGeminiモデルを呼び出すためのAPI。AI StudioやAgent Platform（Vertex AI）経由で利用する。",
   "section": "S2"
  },
  {
@@ -346,7 +346,7 @@
  },
  {
   "term": "Discovery Engine",
-  "definition": "Agent Searchなどの検索・レコメンデーション体験の基盤となるGoogle Cloudのエンジン。",
+  "definition": "Agent Search（Vertex AI Search）などの検索・レコメンデーション体験の基盤となるGoogle Cloudのエンジン。",
   "section": "S2"
  },
  {

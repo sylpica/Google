@@ -290,13 +290,13 @@ def build(out_path):
     story.append(P("Google Cloud資格学習", "title"))
     story.append(P("要点まとめ", "title"))
     story.append(Spacer(1, 8))
-    story.append(P("Cloud Digital Leader／Generative AI Leader／NotebookLM・Studio／Google Cloud", "subtitle"))
+    story.append(P("Cloud Digital Leader／Generative AI Leader／Gemini Notebook（NotebookLM）・Studio／Google Cloud", "subtitle"))
     story.append(P(DATE_LABEL_JP, "date"))
     story.append(Spacer(1, 26))
     rows = [
         ["Cloud Digital Leader（CDL）", "コース6・試験6分野", str(counts["cdl"][0]), str(counts["cdl"][1]), str(counts["cdl"][2])],
         ["Generative AI Leader", "コース5・試験4分野", str(counts["genai"][0]), str(counts["genai"][1]), str(counts["genai"][2])],
-        ["NotebookLM・Studio", "8セクション", str(counts["nlm"][0]), str(counts["nlm"][1]), str(counts["nlm"][2])],
+        ["Gemini Notebook（NotebookLM）・Studio", "8セクション", str(counts["nlm"][0]), str(counts["nlm"][1]), str(counts["nlm"][2])],
         ["Google Cloud（教養）", "8セクション", str(counts["gcloud"][0]), str(counts["gcloud"][1]), str(counts["gcloud"][2])],
         ["合計（全部統合モードの収録数）", "—", str(total_lessons), str(total_questions_all), str(total_terms)],
     ]
@@ -314,12 +314,12 @@ def build(out_path):
         "モード別に収録します。資格2モードのレッスンは、Google Skillsの学習パス（CDLは6コース、Generative AI "
         "Leaderは5コース）の構成と順序に沿って再構成した内容で、問題と用語の分類は公式試験ガイド"
         "（CDLは2026年8月12日改定の6セクション版、Generative AI Leaderは4分野版）に準拠します。"
-        "NotebookLM・StudioとGoogle Cloud（教養）の2モードは、Skillsと上位のGoogle認定資格の範囲も含めて"
+        "Gemini Notebook（NotebookLM）・StudioとGoogle Cloud（教養）の2モードは、Skillsと上位のGoogle認定資格の範囲も含めて"
         "拡充した教養モードで、各8セクション構成です。", "body"))
     story.append(P("目次", "h2"))
     for line in ["第1章 Cloud Digital Leader（CDL）",
                  "第2章 Generative AI Leader",
-                 "第3章 NotebookLM・Studio",
+                 "第3章 Gemini Notebook（NotebookLM）・Studio",
                  "第4章 Google Cloud（教養）",
                  "付録 全モード比較と試験形式"]:
         story.append(P(line, "toc"))
@@ -330,7 +330,7 @@ def build(out_path):
     story.append(PageBreak())
     story += cert_chapter(2, "genai", "Generative AI Leader", meta["genai"])
     story.append(PageBreak())
-    story += plain_chapter(3, "nlm", "NotebookLM・Studio", meta["nlm"])
+    story += plain_chapter(3, "nlm", "Gemini Notebook（NotebookLM）・Studio", meta["nlm"])
     story.append(PageBreak())
     story += plain_chapter(4, "gcloud", "Google Cloud（教養）", meta["gcloud"])
     story.append(PageBreak())
@@ -348,12 +348,12 @@ def build(out_path):
     ]
     w0 = 118
     w_rest = (TEXT_W - w0) / 4
-    story += make_table(["項目", "Cloud Digital Leader（CDL）", "Generative AI Leader", "NotebookLM・Studio", "Google Cloud（教養）"],
+    story += make_table(["項目", "Cloud Digital Leader（CDL）", "Generative AI Leader", "Gemini Notebook（NotebookLM）・Studio", "Google Cloud（教養）"],
                         rows, [w0, w_rest, w_rest, w_rest, w_rest],
                         "表A-1 全モード比較", align_center_cols=(1, 2, 3, 4))
     story += bar_chart([("Cloud Digital Leader（CDL）", counts["cdl"][1]),
                         ("Generative AI Leader", counts["genai"][1]),
-                        ("NotebookLM・Studio", counts["nlm"][1]),
+                        ("Gemini Notebook（NotebookLM）・Studio", counts["nlm"][1]),
                         ("Google Cloud（教養）", counts["gcloud"][1])],
                        "図A-1 モード別問題数")
     story.append(P("資格試験の形式（公式試験ガイドより）", "h2"))
@@ -373,7 +373,7 @@ def build(out_path):
     story.append(P(
         "アプリの模試は、資格2モードでは本番形式に合わせた90分・55問で実施し、分野別の配分抽選、"
         "見直しフラグ、中断と再開に対応しています。合格点は公式に公開されていないため、アプリの90%は"
-        "学習上の目安として示す値です。NotebookLM・StudioとGoogle Cloud（教養）の2モードは"
+        "学習上の目安として示す値です。Gemini Notebook（NotebookLM）・StudioとGoogle Cloud（教養）の2モードは"
         "資格試験対策ではなく、アプリ内の総合テスト（30問、全部統合モードは55問）で正答率のみを"
         "確認する学習用モードです。", "body"))
 

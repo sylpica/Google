@@ -1,0 +1,1219 @@
+--- cdl-lessons.json /body
+BEFORE: ## ソリューション群の全体像
+
+Google Cloud の AI/ML ソリューションは、専門のデータサイエンティストチームを持たない組織でも AI を実装できるよう、抽象度の異なる層で構成される。大別すると、学習済み機能をそのまま使う事前構築済みAPI、基盤モデルとエージェントを扱うプラットフォーム、データを置いたまま ML を行う仕組み、大規模な学習と推論を支える計算基盤の4層である。課題に応じて層を選ぶことが選定の出発点になる。
+
+## 事前構築済みAPIとプラットフォーム
+
+画像解析の Vision API、翻訳の Cloud Translation API、音声書き起こしの Sp
+AFTER:  ## ソリューション群の全体像
+
+Google Cloud の AI/ML ソリューションは、専門のデータサイエンティストチームを持たない組織でも AI を実装できるよう、抽象度の異なる層で構成される。大別すると、学習済み機能をそのまま使う事前構築済みAPI、基盤モデルとエージェントを扱うプラットフォーム、データを置いたまま ML を行う仕組み、大規模な学習と推論を支える計算基盤の4層である。課題に応じて層を選ぶことが選定の出発点になる。
+
+## 事前構築済みAPIとプラットフォーム
+
+画像解析の Vision API、翻訳の Cloud Translation API、音声書き起こしの Sp
+--- cdl-lessons.json /keyPoints
+BEFORE: Gemini Enterprise Agent Platform はモデル利用とエージェント構築・運用の統合基盤である
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） はモデル利用とエージェント構築・運用の統合基盤である
+--- cdl-lessons.json /meta/goals
+BEFORE: Gemini Enterprise Agent Platform の役割を説明できる
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） の役割を説明できる
+--- cdl-lessons.json /meta/keyTerms
+BEFORE: Gemini Enterprise Agent Platform
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）
+--- cdl-lessons.json /body
+BEFORE: ## AI活用の選定観点
+AI導入では、課題の性質、必要な精度、データの有無、開発体制、コストと期間を整理して手段を選ぶ。汎用的な課題なら既製のAPIや基盤モデルで十分な場合が多く、独自データで差別化が必要な場合にカスタムモデルの学習を検討する。「作るか、使うか」を最初に判断することが、過剰な投資を防ぐ。
+
+## 基盤モデルとエージェント基盤
+Gemini Enterprise Agent Platform は、基盤モデルの利用、エージェントの構築・運用、自社データとの連携を統合的に提供する基盤だ。Gemini をはじめとするモデルを用途に応じて選択し、検索や業務システムと接続したエージェント
+AFTER:  ## AI活用の選定観点
+AI導入では、課題の性質、必要な精度、データの有無、開発体制、コストと期間を整理して手段を選ぶ。汎用的な課題なら既製のAPIや基盤モデルで十分な場合が多く、独自データで差別化が必要な場合にカスタムモデルの学習を検討する。「作るか、使うか」を最初に判断することが、過剰な投資を防ぐ。
+
+## 基盤モデルとエージェント基盤
+Gemini Enterprise Agent Platform（Vertex AI） は、基盤モデルの利用、エージェントの構築・運用、自社データとの連携を統合的に提供する基盤だ。Gemini をはじめとするモデルを用途に応じて選択し、検索や業務システム
+--- cdl-lessons.json /keyPoints
+BEFORE: Gemini Enterprise Agent Platform はモデル利用とエージェント構築の統合基盤
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） はモデル利用とエージェント構築の統合基盤
+--- cdl-lessons.json /meta/goals
+BEFORE: Gemini Enterprise Agent Platformがモデル利用とエージェント構築の統合基盤であることを説明できる
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）がモデル利用とエージェント構築の統合基盤であることを説明できる
+--- cdl-lessons.json /meta/keyTerms
+BEFORE: Gemini Enterprise Agent Platform
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）
+--- cdl-lessons.json /body
+BEFORE: ## モジュール1の振り返り
+
+AI は人間の知的な振る舞いを模倣するシステム全般を指す最も広い概念であり、ML はデータからパターンを学ぶその一分野、生成AIは新しいコンテンツを生む領域として内側に位置する。エージェンティックAIは、目標に対して計画とツール利用を伴い複数ステップを自律実行する形態である。AI/ML のビジネス価値は、ルールベース処理の置き換え、予測、個別対応、顧客体験の改善といった場面で生まれる。成功の基盤はデータ品質の6次元（正確性・完全性・一貫性・適時性・一意性・妥当性）と、説明可能性を含む責任あるAIの実践である。
+
+## モジュール2の振り返り
+
+Google Cl
+AFTER:  ## モジュール1の振り返り
+
+AI は人間の知的な振る舞いを模倣するシステム全般を指す最も広い概念であり、ML はデータからパターンを学ぶその一分野、生成AIは新しいコンテンツを生む領域として内側に位置する。エージェンティックAIは、目標に対して計画とツール利用を伴い複数ステップを自律実行する形態である。AI/ML のビジネス価値は、ルールベース処理の置き換え、予測、個別対応、顧客体験の改善といった場面で生まれる。成功の基盤はデータ品質の6次元（正確性・完全性・一貫性・適時性・一意性・妥当性）と、説明可能性を含む責任あるAIの実践である。
+
+## モジュール2の振り返り
+
+Google Cl
+--- cdl-lessons.json /meta/keyTerms
+BEFORE: Gemini Enterprise Agent Platform
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）
+--- cdl-lessons.json /body
+BEFORE: ## コンピュート製品の使い分け
+Compute Engine は仮想マシンサービスで、OSやミドルウェアの自由度が高く、既存システムの移行先として幅広く使える。Google Kubernetes Engine（GKE）はコンテナオーケストレーションのマネージドサービスで、マイクロサービス構成の運用を効率化する。Cloud Run はコンテナをサーバーレスに実行でき、リクエストに応じて自動でスケールし、使っていない間は課金を抑えられる。イベント駆動の関数実行には Cloud Run functions が向く。管理負荷と自由度のバランスで選ぶことが基本だ。
+
+[図: Compute Engin
+AFTER:  ## コンピュート製品の使い分け
+Compute Engine は仮想マシンサービスで、OSやミドルウェアの自由度が高く、既存システムの移行先として幅広く使える。Google Kubernetes Engine（GKE）はコンテナオーケストレーションのマネージドサービスで、マイクロサービス構成の運用を効率化する。Cloud Run はコンテナをサーバーレスに実行でき、リクエストに応じて自動でスケールし、使っていない間は課金を抑えられる。イベント駆動の関数実行には Cloud Run functions（Cloud Functions） が向く。管理負荷と自由度のバランスで選ぶことが基本だ。
+
+
+--- cdl-lessons.json /meta/keyTerms
+BEFORE: Cloud Run functions
+AFTER:  Cloud Run functions（Cloud Functions）
+--- cdl-lessons.json /body
+BEFORE: ## VMの先にある選択肢
+インフラのモダナイゼーションは、VMへの移行で終わらない。アプリケーションの動かし方そのものを変える選択肢として、コンテナ、Kubernetes、サーバーレスがある。いずれも、運用の手間を減らし、変更と拡張へ素早く対応するための形態である。抽象度が高い形態ほど、利用者が管理する範囲は狭くなる。
+
+## コンテナとKubernetes
+コンテナは、アプリケーションと依存関係をひとまとめにして持ち運ぶ形態である。ホストOSのカーネルを共有するためVMより軽量で起動が速く、開発環境と本番環境の差異を小さく保てる。多数のコンテナの配置、増減、障害時の再起動を自動化する仕組み
+AFTER:  ## VMの先にある選択肢
+インフラのモダナイゼーションは、VMへの移行で終わらない。アプリケーションの動かし方そのものを変える選択肢として、コンテナ、Kubernetes、サーバーレスがある。いずれも、運用の手間を減らし、変更と拡張へ素早く対応するための形態である。抽象度が高い形態ほど、利用者が管理する範囲は狭くなる。
+
+## コンテナとKubernetes
+コンテナは、アプリケーションと依存関係をひとまとめにして持ち運ぶ形態である。ホストOSのカーネルを共有するためVMより軽量で起動が速く、開発環境と本番環境の差異を小さく保てる。多数のコンテナの配置、増減、障害時の再起動を自動化する仕組み
+--- cdl-questions.json /explanation
+BEFORE: 正解は、業務データと連携するAIエージェントを構築し運用するための基盤である。企業文脈を踏まえたエージェント活用の中核が、Gemini Enterprise Agent Platformの位置づけである。文書の保管と検索だけの基盤は対象が保管に限られ、条件に合わない。アクセス数の集計は分析専用であり、エージェントの構築基盤ではない。メールの送受信はグループウェアであり、エージェント基盤ではない。覚えるポイント：同プラットフォームは、業務連携エージェントの構築と運用の基盤である。
+AFTER:  正解は、業務データと連携するAIエージェントを構築し運用するための基盤である。企業文脈を踏まえたエージェント活用の中核が、Gemini Enterprise Agent Platform（Vertex AI）の位置づけである。文書の保管と検索だけの基盤は対象が保管に限られ、条件に合わない。アクセス数の集計は分析専用であり、エージェントの構築基盤ではない。メールの送受信はグループウェアであり、エージェント基盤ではない。覚えるポイント：同プラットフォームは、業務連携エージェントの構築と運用の基盤である。
+--- cdl-questions.json /explanation
+BEFORE: 正解は、問い合わせ対応を担うエージェントを業務システムと連携させる用途である。文脈を踏まえた自動化が、Gemini Enterprise Agent Platformの用途に当たる。什器の配置図作成は移転事務であり、基盤の対象ではない。物理カードの勤怠管理はアナログな管理であり、対象ではない。紙台帳の車検管理も対象業務ではない。覚えるポイント：用途は、業務システムとつないだエージェント運用である。
+AFTER:  正解は、問い合わせ対応を担うエージェントを業務システムと連携させる用途である。文脈を踏まえた自動化が、Gemini Enterprise Agent Platform（Vertex AI）の用途に当たる。什器の配置図作成は移転事務であり、基盤の対象ではない。物理カードの勤怠管理はアナログな管理であり、対象ではない。紙台帳の車検管理も対象業務ではない。覚えるポイント：用途は、業務システムとつないだエージェント運用である。
+--- cdl-questions.json /choices
+BEFORE: AutoML on Agent Platform による自動化
+AFTER:  AutoML on Agent Platform（Vertex AI） による自動化
+--- cdl-questions.json /choices
+BEFORE: Agent Studio on Agent Platform での構築支援
+AFTER:  Agent Studio（Vertex AI Studio） on Agent Platform（Vertex AI） での構築支援
+--- cdl-questions.json /explanation
+BEFORE: 正解はAutoML on Agent Platformによる自動化と、Agent Studio on Agent Platformでの構築支援だ。AutoMLは自社データからの学習工程を自動化し、Agent Studioは視覚的操作でエージェントやモデル活用の構築を支援する。一方、Cloud Translation APIの翻訳機能やVision APIの既定ラベル機能だけを使うのは事前構築済みAPIの利用であり、カスタムモデル構築には当たらない。覚えるポイント：カスタム構築の二本柱はAutoMLとAgent Studioだ。
+AFTER:  正解はAutoML on Agent Platform（Vertex AI）による自動化と、Agent Studio（Vertex AI Studio） on Agent Platform（Vertex AI）での構築支援だ。AutoMLは自社データからの学習工程を自動化し、Agent Studio（Vertex AI Studio）は視覚的操作でエージェントやモデル活用の構築を支援する。一方、Cloud Translation APIの翻訳機能やVision APIの既定ラベル機能だけを使うのは事前構築済みAPIの利用であり、カスタムモデル構築には当たらない。覚えるポイント：カスタム構築の二
+--- cdl-questions.json /question
+BEFORE: 自社の業務アプリケーションから、Gemini Enterprise Agent Platform上のモデルやエージェントを呼び出し、処理結果を業務フローに組み込みたい。管理画面の手操作だけでは要件を満たさない。この場合の考え方として正しいものはどれか。
+AFTER:  自社の業務アプリケーションから、Gemini Enterprise Agent Platform（Vertex AI）上のモデルやエージェントを呼び出し、処理結果を業務フローに組み込みたい。管理画面の手操作だけでは要件を満たさない。この場合の考え方として正しいものはどれか。
+--- cdl-questions.json /explanation
+BEFORE: 正解は、視覚的な操作でAIエージェントを構築できる開発環境である。ドラッグ＆ドロップなどの操作で組める点がAgent Studioの特徴であり、体制が無い条件に合う。GPU在庫の台帳はハードウェア管理であり、エージェント構築ではない。請求書発行のツールは経理向けであり、対象が異なる。ネットワーク機器の構成管理はインフラ管理であり、エージェント開発ではない。覚えるポイント：Agent Studioは、視覚的操作でエージェントを組む開発環境である。
+AFTER:  正解は、視覚的な操作でAIエージェントを構築できる開発環境である。ドラッグ＆ドロップなどの操作で組める点がAgent Studio（Vertex AI Studio）の特徴であり、体制が無い条件に合う。GPU在庫の台帳はハードウェア管理であり、エージェント構築ではない。請求書発行のツールは経理向けであり、対象が異なる。ネットワーク機器の構成管理はインフラ管理であり、エージェント開発ではない。覚えるポイント：Agent Studio（Vertex AI Studio）は、視覚的操作でエージェントを組む開発環境である。
+--- cdl-questions.json /explanation
+BEFORE: 正解は、イベントをきっかけに関数単位のコードを実行するサービスである。イベント駆動で関数を実行するサーバーレス環境がCloud Run functionsの位置づけである。コンテナイメージの保管はレジストリの役割であり、関数の実行ではない。仮想マシンのスナップショット管理は対象が異なる。ネットワークの経路制御も対象が異なる。覚えるポイント：Cloud Run functionsは、イベントが起きたら関数が動くサービスである。
+AFTER:  正解は、イベントをきっかけに関数単位のコードを実行するサービスである。イベント駆動で関数を実行するサーバーレス環境がCloud Run functions（Cloud Functions）の位置づけである。コンテナイメージの保管はレジストリの役割であり、関数の実行ではない。仮想マシンのスナップショット管理は対象が異なる。ネットワークの経路制御も対象が異なる。覚えるポイント：Cloud Run functions（Cloud Functions）は、イベントが起きたら関数が動くサービスである。
+--- cdl-questions.json /choices
+BEFORE: Cloud Run、App Engine、Cloud Functions、GKEの組み合わせ
+AFTER:  Cloud Run、App Engine、Cloud Run functions（Cloud Functions）、GKEの組み合わせ
+--- cdl-terms.json /term
+BEFORE: Managed Service for Apache Spark
+AFTER:  Managed Service for Apache Spark（Dataproc）
+--- cdl-terms.json /term
+BEFORE: Gemini Enterprise Agent Platform
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）
+--- cdl-terms.json /term
+BEFORE: Agent Studio
+AFTER:  Agent Studio（Vertex AI Studio）
+--- cdl-terms.json /definition
+BEFORE: Gemini Enterprise Agent Platform上でAIエージェントを視覚的に構築するための開発環境。コードを書かずにエージェントの流れを設計できる。
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）上でAIエージェントを視覚的に構築するための開発環境。コードを書かずにエージェントの流れを設計できる。
+--- cdl-terms.json /term
+BEFORE: Cloud Run functions
+AFTER:  Cloud Run functions（Cloud Functions）
+--- gcloud-lessons.json /title
+BEFORE: AI を道具として使う：組み込み AI、Gemini、Vertex AI
+AFTER:  AI を道具として使う：組み込み AI、Gemini、Gemini Enterprise Agent Platform（Vertex AI）
+--- gcloud-lessons.json /body
+BEFORE: ## AI は三つの距離感で使える
+Google Cloud の AI は、自分で学習させるものだけではない。画像の読み取りや翻訳、文字起こしのように、学習済みの能力を API で呼び出すだけの使い方、基盤モデル Gemini をそのまま、あるいは自社データで調整して使う方法、そして Vertex AI の上で自前のモデルを育てる方法と、距離感の違う三つの入口がある。
+
+## まずは借りることから
+多くの用途は、借りるだけで十分に役立つ。Vision API で写真を分類し、Translation API で多言語化し、Speech-to-Text で会議を文字にする、といった組み合わせは、A
+AFTER:  ## AI は三つの距離感で使える
+Google Cloud の AI は、自分で学習させるものだけではない。画像の読み取りや翻訳、文字起こしのように、学習済みの能力を API で呼び出すだけの使い方、基盤モデル Gemini をそのまま、あるいは自社データで調整して使う方法、そして Gemini Enterprise Agent Platform（Vertex AI） の上で自前のモデルを育てる方法と、距離感の違う三つの入口がある。
+
+## まずは借りることから
+多くの用途は、借りるだけで十分に役立つ。Vision API で写真を分類し、Translation API で多言語化し、Spe
+--- gcloud-lessons.json /keyPoints
+BEFORE: Vertex AI はモデルの利用から学習と運用までを担う作業場である
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） はモデルの利用から学習と運用までを担う作業場である
+--- gcloud-lessons.json /meta/goals
+BEFORE: GeminiとVertex AIの役割の違いを大まかに説明できる
+AFTER:  GeminiとGemini Enterprise Agent Platform（Vertex AI）の役割の違いを大まかに説明できる
+--- gcloud-lessons.json /body
+BEFORE: ## 5段階で全体を捉える
+データ活用は、取り込み、処理、蓄積、分析、共有という5段階の流れで捉えると全体像がつかめる。発生したデータを集める段階が取り込み、使える形へ変える段階が処理、保管する段階が蓄積、問い合わせて知見を引き出す段階が分析、結果を関係者へ届ける段階が共有である。段階を分けて考える利点は、課題がどの段階の問題かを切り分けられる点にある。数値が古い問題は取り込みか処理の問題であり、数値の定義が食い違う問題は分析と共有の境界の問題である、という具合に切り分ける。
+
+## 各段階の代表製品の位置づけ
+取り込みではPub/Subがイベントの受け渡しを担い、発生元と処理側を切り離す。処
+AFTER:  ## 5段階で全体を捉える
+データ活用は、取り込み、処理、蓄積、分析、共有という5段階の流れで捉えると全体像がつかめる。発生したデータを集める段階が取り込み、使える形へ変える段階が処理、保管する段階が蓄積、問い合わせて知見を引き出す段階が分析、結果を関係者へ届ける段階が共有である。段階を分けて考える利点は、課題がどの段階の問題かを切り分けられる点にある。数値が古い問題は取り込みか処理の問題であり、数値の定義が食い違う問題は分析と共有の境界の問題である、という具合に切り分ける。
+
+## 各段階の代表製品の位置づけ
+取り込みではPub/Subがイベントの受け渡しを担い、発生元と処理側を切り離す。処
+--- gcloud-lessons.json /keyPoints
+BEFORE: Pub/Subは取り込み、DataflowとDataprocは処理、Cloud StorageとBigQueryは蓄積と分析、Lookerは共有を担う
+AFTER:  Pub/Subは取り込み、DataflowとManaged Service for Apache Spark（Dataproc）は処理、Cloud StorageとBigQueryは蓄積と分析、Lookerは共有を担う
+--- gcloud-q-s2.json /choices
+BEFORE: イベントに応じて短い関数コードを実行する Cloud Run functions
+AFTER:  イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）
+--- gcloud-q-s2.json /explanation
+BEFORE: 正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。
+AFTER:  正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions（Cloud Functions） は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。
+--- gcloud-q-s2.json /choices
+BEFORE: イベントに応じて短い関数コードを実行する Cloud Run functions
+AFTER:  イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）
+--- gcloud-q-s2.json /explanation
+BEFORE: 正解は Cloud Run functions である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions、コンテナは Cloud Run と切り分ける。
+AFTER:  正解は Cloud Run functions（Cloud Functions） である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions（Cloud Functions）、コンテナは Cloud Run と切り分ける。
+--- gcloud-q-s2.json /choices
+BEFORE: イベント駆動の小さな関数だけを実行する Cloud Run functions
+AFTER:  イベント駆動の小さな関数だけを実行する Cloud Run functions（Cloud Functions）
+--- gcloud-q-s2.json /choices
+BEFORE: イベントに応じた短い処理には Cloud Run functions が候補になる
+AFTER:  イベントに応じた短い処理には Cloud Run functions（Cloud Functions） が候補になる
+--- gcloud-q-s2.json /explanation
+BEFORE: 正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。
+AFTER:  正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions（Cloud Functions） が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。
+--- gcloud-q-s2.json /question
+BEFORE: Cloud Run functions の起動のきっかけ（トリガー）として適切なものはどれか。
+AFTER:  Cloud Run functions（Cloud Functions） の起動のきっかけ（トリガー）として適切なものはどれか。
+--- gcloud-q-s2.json /choices
+BEFORE: 処理を短い関数へ書き換えて Cloud Run functions 化する（全面書き換えを前提とする方式）
+AFTER:  処理を短い関数へ書き換えて Cloud Run functions（Cloud Functions） 化する（全面書き換えを前提とする方式）
+--- gcloud-q-s3.json /question
+BEFORE: Gemini Enterprise Agent Platform について正しい説明はどれか。
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） について正しい説明はどれか。
+--- gcloud-q-s3.json /choices
+BEFORE: 旧来の Vertex AI の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である
+AFTER:  旧来の Gemini Enterprise Agent Platform（Vertex AI） の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である
+--- gcloud-q-s3.json /explanation
+BEFORE: 正解はGemini Enterprise Agent Platformが、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platformと押さえる。
+AFTER:  正解はGemini Enterprise Agent Platform（Vertex AI）が、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platform（Vertex AI）と押さえる。
+--- gcloud-q-s3.json /choices
+BEFORE: 企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform
+AFTER:  企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform（Vertex AI）
+--- gcloud-q-s3.json /explanation
+BEFORE: 正解はGemini Enterprise Agent Platformだ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platformだ。
+AFTER:  正解はGemini Enterprise Agent Platform（Vertex AI）だ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platform（Vertex AI）だ。
+--- gcloud-q-s3.json /choices
+BEFORE: 権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform
+AFTER:  権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform（Vertex AI）
+--- gcloud-q-s3.json /explanation
+BEFORE: 正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。
+AFTER:  正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform（Vertex AI） は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。
+--- gcloud-q-s3.json /question
+BEFORE: AI Studio と Gemini Enterprise Agent Platform の使い分けとして、段階に応じた分担が正しいものはどれか。
+AFTER:  AI Studio と Gemini Enterprise Agent Platform（Vertex AI） の使い分けとして、段階に応じた分担が正しいものはどれか。
+--- gcloud-q-s3.json /choices
+BEFORE: AI Studio で試作と検証を行い、Agent Platform で本番の構築・運用へ進める分担
+AFTER:  AI Studio で試作と検証を行い、Agent Platform（Vertex AI） で本番の構築・運用へ進める分担
+--- gcloud-q-s3.json /choices
+BEFORE: AI Studio が本番運用専用で、Agent Platform が実験専用という分担
+AFTER:  AI Studio が本番運用専用で、Agent Platform（Vertex AI） が実験専用という分担
+--- gcloud-q-s3.json /explanation
+BEFORE: 正解は、試作を AI Studio、本番を Agent Platform が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform である。
+AFTER:  正解は、試作を AI Studio、本番を Agent Platform（Vertex AI） が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform（Vertex AI） である。
+--- gcloud-q-s3.json /explanation
+BEFORE: 正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platformでの本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。
+AFTER:  正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platform（Vertex AI）での本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。
+--- gcloud-q-s3.json /question
+BEFORE: Gemini Enterprise Agent Platform でエージェントを活用する意義として、最も適切なものはどれか。
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） でエージェントを活用する意義として、最も適切なものはどれか。
+--- gcloud-q-s6.json /choices
+BEFORE: Dataproc
+AFTER:  Managed Service for Apache Spark（Dataproc）
+--- gcloud-q-s6.json /explanation
+BEFORE: 正解はPub/Subである。Pub/Subはメッセージの受け渡しに特化し、送信側は受信側の処理速度や稼働状態を意識せずにイベントを送り出せるため、取り込み段階の緩衝材として働く。BigQueryは蓄積と分析を担う製品であり、イベントの受け渡し自体は担わない。Dataprocは蓄積済みデータへのバッチ処理を担う製品であり、発生直後のイベント配送は担わない。Lookerは分析結果の可視化と共有を担う製品であり、データの入り口には立たない。覚えるポイント：発生直後のイベントの受け渡しはPub/Sub、分析はBigQuery、共有はLookerと段階で切り分ける。
+AFTER:  正解はPub/Subである。Pub/Subはメッセージの受け渡しに特化し、送信側は受信側の処理速度や稼働状態を意識せずにイベントを送り出せるため、取り込み段階の緩衝材として働く。BigQueryは蓄積と分析を担う製品であり、イベントの受け渡し自体は担わない。Managed Service for Apache Spark（Dataproc）は蓄積済みデータへのバッチ処理を担う製品であり、発生直後のイベント配送は担わない。Lookerは分析結果の可視化と共有を担う製品であり、データの入り口には立たない。覚えるポイント：発生直後のイベントの受け渡しはPub/Sub、分析はBigQuery、共有はL
+--- gcloud-q-s6.json /choices
+BEFORE: Dataproc
+AFTER:  Managed Service for Apache Spark（Dataproc）
+--- gcloud-q-s6.json /explanation
+BEFORE: 正解はDataprocである。DataprocはSparkやHadoopの実行環境をマネージドに提供する製品であり、既存ジョブ資産を活かす移行と相性がよい。Pub/Subはメッセージ配送の製品であり、バッチジョブの実行環境にはならない。Lookerは可視化と共有の製品であり、処理の実行は担わない。Cloud Storageはファイルの保管場所であり、保管したデータへの計算処理自体は実行しない。覚えるポイント：SparkやHadoopの資産を活かすバッチ処理はDataproc、保管はCloud Storageと役割を分ける。
+AFTER:  正解はManaged Service for Apache Spark（Dataproc）である。Managed Service for Apache Spark（Dataproc）はSparkやHadoopの実行環境をマネージドに提供する製品であり、既存ジョブ資産を活かす移行と相性がよい。Pub/Subはメッセージ配送の製品であり、バッチジョブの実行環境にはならない。Lookerは可視化と共有の製品であり、処理の実行は担わない。Cloud Storageはファイルの保管場所であり、保管したデータへの計算処理自体は実行しない。覚えるポイント：SparkやHadoopの資産を活かすバッチ処理はM
+--- gcloud-q-s6.json /explanation
+BEFORE: 正解はデータウェアハウスとして蓄積と分析を担う基盤である。BigQueryは大量データの保管と、集計や分析の問い合わせの実行を一体で担い、パイプラインの蓄積と分析の段階に位置する。イベント配送の説明はPub/Subの役割であり、分析の問い合わせは担わない。グラフ描画の説明はLookerの役割であり、大量データの集計計算そのものとは層が異なる。ジョブ実行環境の一時的な用意はDataprocの役割であり、蓄積と分析の一体提供とは異なる。覚えるポイント：BigQueryは蓄積と分析の中心であり、配送、描画、ジョブ実行とは役割が分かれる。
+AFTER:  正解はデータウェアハウスとして蓄積と分析を担う基盤である。BigQueryは大量データの保管と、集計や分析の問い合わせの実行を一体で担い、パイプラインの蓄積と分析の段階に位置する。イベント配送の説明はPub/Subの役割であり、分析の問い合わせは担わない。グラフ描画の説明はLookerの役割であり、大量データの集計計算そのものとは層が異なる。ジョブ実行環境の一時的な用意はManaged Service for Apache Spark（Dataproc）の役割であり、蓄積と分析の一体提供とは異なる。覚えるポイント：BigQueryは蓄積と分析の中心であり、配送、描画、ジョブ実行とは役割が分かれ
+--- gcloud-q-s6.json /explanation
+BEFORE: 正解は指標の定義を一元化できる点である。課題の本質は保管量や処理速度ではなく、同じ言葉で異なる計算をしている点にあり、定義を一元化して共有する仕組みが直接効く。保管容量の拡大はCloud StorageやBigQueryの領域であり、定義の食い違いは解消しない。配送遅延の解消はPub/Subの領域であり、集計定義の統一とは無関係である。バッチ実行の高速化はDataprocやDataflowの領域であり、速く計算できても定義が食い違う問題は残る。覚えるポイント：数値の食い違いは定義の統一で解き、保管、配送、処理速度の問題とは切り分ける。
+AFTER:  正解は指標の定義を一元化できる点である。課題の本質は保管量や処理速度ではなく、同じ言葉で異なる計算をしている点にあり、定義を一元化して共有する仕組みが直接効く。保管容量の拡大はCloud StorageやBigQueryの領域であり、定義の食い違いは解消しない。配送遅延の解消はPub/Subの領域であり、集計定義の統一とは無関係である。バッチ実行の高速化はManaged Service for Apache Spark（Dataproc）やDataflowの領域であり、速く計算できても定義が食い違う問題は残る。覚えるポイント：数値の食い違いは定義の統一で解き、保管、配送、処理速度の問題とは切り
+--- gcloud-q-s6.json /explanation
+BEFORE: 正解はデータの発見、整理、管理を横断的に担うガバナンスの仕組みである。Dataplexはデータの保管場所や処理製品を置き換える存在ではなく、その上に立って管理をそろえる位置づけである。集計計算の実行はBigQueryの役割であり、管理の仕組みの説明ではない。メッセージ配送はPub/Subの役割であり、蓄積済みデータの管理とは異なる。ジョブ実行環境の用意はDataprocの役割であり、ガバナンスの中心ではない。覚えるポイント：Dataplexは置き換えではなく横断管理であり、計算、配送、実行環境とは役割が分かれる。
+AFTER:  正解はデータの発見、整理、管理を横断的に担うガバナンスの仕組みである。Dataplexはデータの保管場所や処理製品を置き換える存在ではなく、その上に立って管理をそろえる位置づけである。集計計算の実行はBigQueryの役割であり、管理の仕組みの説明ではない。メッセージ配送はPub/Subの役割であり、蓄積済みデータの管理とは異なる。ジョブ実行環境の用意はManaged Service for Apache Spark（Dataproc）の役割であり、ガバナンスの中心ではない。覚えるポイント：Dataplexは置き換えではなく横断管理であり、計算、配送、実行環境とは役割が分かれる。
+--- gcloud-q-s6.json /choices
+BEFORE: 月末にまとめて実行するDataprocの月次バッチ処理
+AFTER:  月末にまとめて実行するManaged Service for Apache Spark（Dataproc）の月次バッチ処理
+--- gcloud-questions.json /choices
+BEFORE: イベントに応じて短い関数コードを実行する Cloud Run functions
+AFTER:  イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）
+--- gcloud-questions.json /explanation
+BEFORE: 正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。
+AFTER:  正解は GKE である。複数コンテナをクラスタとして束ね、配置、復旧、台数の調整を Kubernetes の仕組みで担う点が条件に一致する。Compute Engine は仮想マシンの提供であり、コンテナ群の統制は利用者が別途用意する。Cloud Run はコンテナ単体の実行環境であり、クラスタ運用を担わない。Cloud Run functions（Cloud Functions） は関数単位の実行であり、コンテナ群の配置管理ではない。覚えるポイント：コンテナ群の統制は GKE、単体の実行は Cloud Run と切り分ける。
+--- gcloud-questions.json /choices
+BEFORE: イベントに応じて短い関数コードを実行する Cloud Run functions
+AFTER:  イベントに応じて短い関数コードを実行する Cloud Run functions（Cloud Functions）
+--- gcloud-questions.json /explanation
+BEFORE: 正解は Cloud Run functions である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions、コンテナは Cloud Run と切り分ける。
+AFTER:  正解は Cloud Run functions（Cloud Functions） である。ストレージやメッセージなどのイベントをきっかけに、関数単位の短いコードをその都度実行する形態が条件に一致する。Cloud Run はコンテナイメージのデプロイが前提であり、関数のみの実行形態とは異なる。GKE はクラスタ運用の基盤であり、短い処理の都度実行には重い。Compute Engine は常時起動の仮想マシンであり、イベント駆動の形態ではない。覚えるポイント：イベント＋関数は Cloud Run functions（Cloud Functions）、コンテナは Cloud Run と切り分ける。
+--- gcloud-questions.json /choices
+BEFORE: イベント駆動の小さな関数だけを実行する Cloud Run functions
+AFTER:  イベント駆動の小さな関数だけを実行する Cloud Run functions（Cloud Functions）
+--- gcloud-questions.json /choices
+BEFORE: イベントに応じた短い処理には Cloud Run functions が候補になる
+AFTER:  イベントに応じた短い処理には Cloud Run functions（Cloud Functions） が候補になる
+--- gcloud-questions.json /explanation
+BEFORE: 正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。
+AFTER:  正解は2つだ。1つ目は、OSや構成を細かく制御したい場合に Compute Engine が候補になること。2つ目は、イベントに応じた短い処理に Cloud Run functions（Cloud Functions） が候補になることだ。他の選択肢は、サーバー管理なしのコンテナ実行にストレージを挙げる点と、Kubernetes が必須なら GKE が本命である点で誤りだ。覚えるポイント：要件→制御性はVM、短い処理は関数だ。
+--- gcloud-questions.json /question
+BEFORE: Cloud Run functions の起動のきっかけ（トリガー）として適切なものはどれか。
+AFTER:  Cloud Run functions（Cloud Functions） の起動のきっかけ（トリガー）として適切なものはどれか。
+--- gcloud-questions.json /choices
+BEFORE: 処理を短い関数へ書き換えて Cloud Run functions 化する（全面書き換えを前提とする方式）
+AFTER:  処理を短い関数へ書き換えて Cloud Run functions（Cloud Functions） 化する（全面書き換えを前提とする方式）
+--- gcloud-questions.json /question
+BEFORE: Gemini Enterprise Agent Platform について正しい説明はどれか。
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） について正しい説明はどれか。
+--- gcloud-questions.json /choices
+BEFORE: 旧来の Vertex AI の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である
+AFTER:  旧来の Gemini Enterprise Agent Platform（Vertex AI） の流れを継ぐ後継の位置づけで、基盤モデルの利用やエージェント構築・運用を担う企業向け基盤である
+--- gcloud-questions.json /explanation
+BEFORE: 正解はGemini Enterprise Agent Platformが、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platformと押さえる。
+AFTER:  正解はGemini Enterprise Agent Platform（Vertex AI）が、旧Vertex AIの後継にあたる企業向けAI基盤である点だ。モデルの選択・利用からエージェントの構築や運用までを扱う。実験ツールはAI Studio、料金プランやメール基盤の名称ではない。覚えるポイント：企業向けの本格運用基盤＝Agent Platform（Vertex AI）と押さえる。
+--- gcloud-questions.json /choices
+BEFORE: 企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform
+AFTER:  企業向けにモデル利用とエージェント運用を担う Gemini Enterprise Agent Platform（Vertex AI）
+--- gcloud-questions.json /explanation
+BEFORE: 正解はGemini Enterprise Agent Platformだ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platformだ。
+AFTER:  正解はGemini Enterprise Agent Platform（Vertex AI）だ。本番運用を前提に、モデルの利用やエージェントの構築・運用を企業向けに提供する基盤だからだ。AI Studioは試作向け、Lookerは可視化、ストレージは保管専用であり、AIの本番運用基盤にはならない。覚えるポイント：試作はAI Studio、本番はAgent Platform（Vertex AI）だ。
+--- gcloud-questions.json /choices
+BEFORE: 権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform
+AFTER:  権限管理や運用監視を含めて本番運用を担う Gemini Enterprise Agent Platform（Vertex AI）
+--- gcloud-questions.json /explanation
+BEFORE: 正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。
+AFTER:  正解は Google AI Studio である。試行と試作を素早く回す入口という条件に一致する。Agent Platform（Vertex AI） は本番の構築・運用を担う基盤であり、気軽な試行の場ではない。BigQuery は分析基盤であり、プロンプトの試行環境ではない。Dataflow はデータ処理基盤であり、モデルの試作とは無関係である。覚えるポイント：AI Studio はまず試すための場である。
+--- gcloud-questions.json /question
+BEFORE: AI Studio と Gemini Enterprise Agent Platform の使い分けとして、段階に応じた分担が正しいものはどれか。
+AFTER:  AI Studio と Gemini Enterprise Agent Platform（Vertex AI） の使い分けとして、段階に応じた分担が正しいものはどれか。
+--- gcloud-questions.json /choices
+BEFORE: AI Studio で試作と検証を行い、Agent Platform で本番の構築・運用へ進める分担
+AFTER:  AI Studio で試作と検証を行い、Agent Platform（Vertex AI） で本番の構築・運用へ進める分担
+--- gcloud-questions.json /choices
+BEFORE: AI Studio が本番運用専用で、Agent Platform が実験専用という分担
+AFTER:  AI Studio が本番運用専用で、Agent Platform（Vertex AI） が実験専用という分担
+--- gcloud-questions.json /explanation
+BEFORE: 正解は、試作を AI Studio、本番を Agent Platform が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform である。
+AFTER:  正解は、試作を AI Studio、本番を Agent Platform（Vertex AI） が担う分担である。プロンプトや使い方を素早く確かめる段階と、権限や運用を含む本番化の段階で、求める基盤が異なる。役割を逆にした説明、別名とする説明、料金だけで決まるとする説明はいずれも機能面の違いを捉えていない。覚えるポイント：入口は AI Studio、実運用は Agent Platform（Vertex AI） である。
+--- gcloud-questions.json /explanation
+BEFORE: 正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platformでの本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。
+AFTER:  正解は小さく試す進め方だ。AI Studioで実際の業務題材を試せば、効果や課題を低コストで確かめられる。いきなりの全社導入はリスクが高く、一からの学習は過大で、違いを検討しない選定も誤りだ。覚えるポイント：試作で確かめてから、Agent Platform（Vertex AI）での本番化へ進む。試作の段階で関係者の確認を取っておくことも、本番化の判断材料になる。
+--- gcloud-questions.json /question
+BEFORE: Gemini Enterprise Agent Platform でエージェントを活用する意義として、最も適切なものはどれか。
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI） でエージェントを活用する意義として、最も適切なものはどれか。
+--- gcloud-questions.json /choices
+BEFORE: Dataproc
+AFTER:  Managed Service for Apache Spark（Dataproc）
+--- gcloud-questions.json /explanation
+BEFORE: 正解はPub/Subである。Pub/Subはメッセージの受け渡しに特化し、送信側は受信側の処理速度や稼働状態を意識せずにイベントを送り出せるため、取り込み段階の緩衝材として働く。BigQueryは蓄積と分析を担う製品であり、イベントの受け渡し自体は担わない。Dataprocは蓄積済みデータへのバッチ処理を担う製品であり、発生直後のイベント配送は担わない。Lookerは分析結果の可視化と共有を担う製品であり、データの入り口には立たない。覚えるポイント：発生直後のイベントの受け渡しはPub/Sub、分析はBigQuery、共有はLookerと段階で切り分ける。
+AFTER:  正解はPub/Subである。Pub/Subはメッセージの受け渡しに特化し、送信側は受信側の処理速度や稼働状態を意識せずにイベントを送り出せるため、取り込み段階の緩衝材として働く。BigQueryは蓄積と分析を担う製品であり、イベントの受け渡し自体は担わない。Managed Service for Apache Spark（Dataproc）は蓄積済みデータへのバッチ処理を担う製品であり、発生直後のイベント配送は担わない。Lookerは分析結果の可視化と共有を担う製品であり、データの入り口には立たない。覚えるポイント：発生直後のイベントの受け渡しはPub/Sub、分析はBigQuery、共有はL
+--- gcloud-questions.json /choices
+BEFORE: Dataproc
+AFTER:  Managed Service for Apache Spark（Dataproc）
+--- gcloud-questions.json /explanation
+BEFORE: 正解はDataprocである。DataprocはSparkやHadoopの実行環境をマネージドに提供する製品であり、既存ジョブ資産を活かす移行と相性がよい。Pub/Subはメッセージ配送の製品であり、バッチジョブの実行環境にはならない。Lookerは可視化と共有の製品であり、処理の実行は担わない。Cloud Storageはファイルの保管場所であり、保管したデータへの計算処理自体は実行しない。覚えるポイント：SparkやHadoopの資産を活かすバッチ処理はDataproc、保管はCloud Storageと役割を分ける。
+AFTER:  正解はManaged Service for Apache Spark（Dataproc）である。Managed Service for Apache Spark（Dataproc）はSparkやHadoopの実行環境をマネージドに提供する製品であり、既存ジョブ資産を活かす移行と相性がよい。Pub/Subはメッセージ配送の製品であり、バッチジョブの実行環境にはならない。Lookerは可視化と共有の製品であり、処理の実行は担わない。Cloud Storageはファイルの保管場所であり、保管したデータへの計算処理自体は実行しない。覚えるポイント：SparkやHadoopの資産を活かすバッチ処理はM
+--- gcloud-questions.json /explanation
+BEFORE: 正解はデータウェアハウスとして蓄積と分析を担う基盤である。BigQueryは大量データの保管と、集計や分析の問い合わせの実行を一体で担い、パイプラインの蓄積と分析の段階に位置する。イベント配送の説明はPub/Subの役割であり、分析の問い合わせは担わない。グラフ描画の説明はLookerの役割であり、大量データの集計計算そのものとは層が異なる。ジョブ実行環境の一時的な用意はDataprocの役割であり、蓄積と分析の一体提供とは異なる。覚えるポイント：BigQueryは蓄積と分析の中心であり、配送、描画、ジョブ実行とは役割が分かれる。
+AFTER:  正解はデータウェアハウスとして蓄積と分析を担う基盤である。BigQueryは大量データの保管と、集計や分析の問い合わせの実行を一体で担い、パイプラインの蓄積と分析の段階に位置する。イベント配送の説明はPub/Subの役割であり、分析の問い合わせは担わない。グラフ描画の説明はLookerの役割であり、大量データの集計計算そのものとは層が異なる。ジョブ実行環境の一時的な用意はManaged Service for Apache Spark（Dataproc）の役割であり、蓄積と分析の一体提供とは異なる。覚えるポイント：BigQueryは蓄積と分析の中心であり、配送、描画、ジョブ実行とは役割が分かれ
+--- gcloud-questions.json /explanation
+BEFORE: 正解は指標の定義を一元化できる点である。課題の本質は保管量や処理速度ではなく、同じ言葉で異なる計算をしている点にあり、定義を一元化して共有する仕組みが直接効く。保管容量の拡大はCloud StorageやBigQueryの領域であり、定義の食い違いは解消しない。配送遅延の解消はPub/Subの領域であり、集計定義の統一とは無関係である。バッチ実行の高速化はDataprocやDataflowの領域であり、速く計算できても定義が食い違う問題は残る。覚えるポイント：数値の食い違いは定義の統一で解き、保管、配送、処理速度の問題とは切り分ける。
+AFTER:  正解は指標の定義を一元化できる点である。課題の本質は保管量や処理速度ではなく、同じ言葉で異なる計算をしている点にあり、定義を一元化して共有する仕組みが直接効く。保管容量の拡大はCloud StorageやBigQueryの領域であり、定義の食い違いは解消しない。配送遅延の解消はPub/Subの領域であり、集計定義の統一とは無関係である。バッチ実行の高速化はManaged Service for Apache Spark（Dataproc）やDataflowの領域であり、速く計算できても定義が食い違う問題は残る。覚えるポイント：数値の食い違いは定義の統一で解き、保管、配送、処理速度の問題とは切り
+--- gcloud-questions.json /explanation
+BEFORE: 正解はデータの発見、整理、管理を横断的に担うガバナンスの仕組みである。Dataplexはデータの保管場所や処理製品を置き換える存在ではなく、その上に立って管理をそろえる位置づけである。集計計算の実行はBigQueryの役割であり、管理の仕組みの説明ではない。メッセージ配送はPub/Subの役割であり、蓄積済みデータの管理とは異なる。ジョブ実行環境の用意はDataprocの役割であり、ガバナンスの中心ではない。覚えるポイント：Dataplexは置き換えではなく横断管理であり、計算、配送、実行環境とは役割が分かれる。
+AFTER:  正解はデータの発見、整理、管理を横断的に担うガバナンスの仕組みである。Dataplexはデータの保管場所や処理製品を置き換える存在ではなく、その上に立って管理をそろえる位置づけである。集計計算の実行はBigQueryの役割であり、管理の仕組みの説明ではない。メッセージ配送はPub/Subの役割であり、蓄積済みデータの管理とは異なる。ジョブ実行環境の用意はManaged Service for Apache Spark（Dataproc）の役割であり、ガバナンスの中心ではない。覚えるポイント：Dataplexは置き換えではなく横断管理であり、計算、配送、実行環境とは役割が分かれる。
+--- gcloud-questions.json /choices
+BEFORE: 月末にまとめて実行するDataprocの月次バッチ処理
+AFTER:  月末にまとめて実行するManaged Service for Apache Spark（Dataproc）の月次バッチ処理
+--- gcloud-terms.json /term
+BEFORE: Cloud Run functions
+AFTER:  Cloud Run functions（Cloud Functions）
+--- gcloud-terms.json /term
+BEFORE: Dataproc
+AFTER:  Managed Service for Apache Spark
+--- gcloud-terms.json /term
+BEFORE: Vertex AI
+AFTER:  Gemini Enterprise Agent Platform
+--- genai-lessons.json /title
+BEFORE: マルチモーダル生成AIとAgent Platform
+AFTER:  マルチモーダル生成AIとAgent Platform（Vertex AI）
+--- genai-lessons.json /body
+BEFORE: テキストだけを扱う前提では、現場の情報の多くを取りこぼす。図面、写真、音声、動画といった形で存在する情報を扱えるかどうかが、適用できる業務の範囲を決める。本レッスンでは、マルチモーダル生成AIとAgent Platformの位置づけを整理する。結論として、マルチモーダル対応は入出力の幅を広げる性質であり、Agent Platformはモデルを業務で使うための開発と運用の基盤である。[図: テキスト、画像、音声、動画の入力が基盤モデルを通り、Agent Platform上で業務利用へつながる図]用語を整理する。マルチモーダルとは、複数の種類の情報を扱える性質を指す。Agent Platformは
+AFTER:  テキストだけを扱う前提では、現場の情報の多くを取りこぼす。図面、写真、音声、動画といった形で存在する情報を扱えるかどうかが、適用できる業務の範囲を決める。本レッスンでは、マルチモーダル生成AIとAgent Platform（Vertex AI）の位置づけを整理する。結論として、マルチモーダル対応は入出力の幅を広げる性質であり、Agent Platform（Vertex AI）はモデルを業務で使うための開発と運用の基盤である。[図: テキスト、画像、音声、動画の入力が基盤モデルを通り、Agent Platform（Vertex AI）上で業務利用へつながる図]用語を整理する。マルチモーダルとは、
+--- genai-lessons.json /keyPoints
+BEFORE: Agent Platformはプラットフォーム層の開発と運用の基盤である
+AFTER:  Agent Platform（Vertex AI）はプラットフォーム層の開発と運用の基盤である
+--- genai-lessons.json /meta/goals
+BEFORE: Agent Platformの層と役割を述べられる
+AFTER:  Agent Platform（Vertex AI）の層と役割を述べられる
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Agent Platform
+AFTER:  Agent Platform（Vertex AI）
+--- genai-lessons.json /meta/misconceptions
+BEFORE: Agent Platform自体が基盤モデルだと考えること
+AFTER:  Agent Platform（Vertex AI）自体が基盤モデルだと考えること
+--- genai-lessons.json /body
+BEFORE: データから学習済みモデルを業務で使える状態にするまでには、決まった段階の流れがあり、Google Cloudのツールは各段階に対応する。結論として、MLライフサイクルはデータ取り込み、データ準備、モデル学習、デプロイ、モデル管理の5段階で構成され、段階同士には依存関係がある。用語の整理を行う。取り込みは多様な発生源からデータを収集し集約する段階、準備は欠損の処理や形式の統一でデータを学習に適した形へ整える段階、学習は準備したデータでモデルを作る段階、デプロイは学習済みモデルを本番環境へ配置して使える状態にする段階、管理は本番モデルの性能を監視し、再学習の要否を判断する段階である。具体例として、
+AFTER:  データから学習済みモデルを業務で使える状態にするまでには、決まった段階の流れがあり、Google Cloudのツールは各段階に対応する。結論として、MLライフサイクルはデータ取り込み、データ準備、モデル学習、デプロイ、モデル管理の5段階で構成され、段階同士には依存関係がある。用語の整理を行う。取り込みは多様な発生源からデータを収集し集約する段階、準備は欠損の処理や形式の統一でデータを学習に適した形へ整える段階、学習は準備したデータでモデルを作る段階、デプロイは学習済みモデルを本番環境へ配置して使える状態にする段階、管理は本番モデルの性能を監視し、再学習の要否を判断する段階である。具体例として、
+--- genai-lessons.json /keyPoints
+BEFORE: Gemini Enterprise Agent Platformは各段階を統合的に支援する
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）は各段階を統合的に支援する
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Gemini Enterprise Agent Platform
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）
+--- genai-lessons.json /title
+BEFORE: プラットフォーム層とAgent Platformの役割
+AFTER:  プラットフォーム層とAgent Platform（Vertex AI）の役割
+--- genai-lessons.json /body
+BEFORE: モデルを使いたい組織にとって、モデルそのものと利用者の間には、開発と運用を支える基盤が要る。プラットフォーム層の結論は、モデルの発見と選択、学習やカスタマイズ、デプロイ、運用管理といった一連の作業を一つの基盤で支える点にある。用語を整理する。プラットフォーム層は5層の中央に位置し、上位のエージェントやアプリの開発基盤となり、下位のモデル層とインフラ層をつなぐ。Google CloudではGemini Enterprise Agent Platformがこの層の代表であり、後述するModel Gardenによるモデル探索もこの基盤を通じて行う。具体例として、開発チームは同じ基盤上で候補モデルを比
+AFTER:  モデルを使いたい組織にとって、モデルそのものと利用者の間には、開発と運用を支える基盤が要る。プラットフォーム層の結論は、モデルの発見と選択、学習やカスタマイズ、デプロイ、運用管理といった一連の作業を一つの基盤で支える点にある。用語を整理する。プラットフォーム層は5層の中央に位置し、上位のエージェントやアプリの開発基盤となり、下位のモデル層とインフラ層をつなぐ。Google CloudではGemini Enterprise Agent Platform（Vertex AI）がこの層の代表であり、後述するModel Gardenによるモデル探索もこの基盤を通じて行う。具体例として、開発チームは同じ
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Agent Platform
+AFTER:  Agent Platform（Vertex AI）
+--- genai-lessons.json /body
+BEFORE: このコースは、生成AIを対話相手として使う段階から一歩進み、日々の業務アプリや開発・運用の現場に組み込まれた生成AIを使いこなす段階へ進むための地図である。結論を先に述べると、生産性向上の鍵は新しいツールを増やすことではなく、既存の仕事の流れの中で生成AIに任せる部分と人が判断する部分を切り分けることにある。用語を整理する。本コースで扱う生成AIアプリとは、Google Workspace with Geminiのように業務アプリに内蔵された支援機能、プロンプトを再利用するGems、資料に基づいて答えるNotebookLM、開発と運用を支援するGemini for Google Cloudを指
+AFTER:  このコースは、生成AIを対話相手として使う段階から一歩進み、日々の業務アプリや開発・運用の現場に組み込まれた生成AIを使いこなす段階へ進むための地図である。結論を先に述べると、生産性向上の鍵は新しいツールを増やすことではなく、既存の仕事の流れの中で生成AIに任せる部分と人が判断する部分を切り分けることにある。用語を整理する。本コースで扱う生成AIアプリとは、Google Workspace with Geminiのように業務アプリに内蔵された支援機能、プロンプトを再利用するGems、資料に基づいて答えるGemini Notebook（NotebookLM）、開発と運用を支援するGemini f
+--- genai-lessons.json /keyPoints
+BEFORE: 本コースはWorkspace、Gems、NotebookLM、Gemini for Google Cloudを扱う
+AFTER:  本コースはWorkspace、Gems、Gemini Notebook（NotebookLM）、Gemini for Google Cloudを扱う
+--- genai-lessons.json /meta/keyTerms
+BEFORE: NotebookLM
+AFTER:  Gemini Notebook（NotebookLM）
+--- genai-lessons.json /title
+BEFORE: NotebookLM：ソースに基づくリサーチ支援
+AFTER:  Gemini Notebook（NotebookLM）：ソースに基づくリサーチ支援
+--- genai-lessons.json /body
+BEFORE: コース内の製品名「Gemini Notebook」はNotebookLMを指す。NotebookLMは、利用者が投入した資料（ソース）を根拠として、要約、質問応答、学習支援を行うリサーチ支援ツールである。結論として、その特徴は回答の根拠が自分の資料に限定される点にあり、出典を確認しながら調査と学習を進められる。用語を整理する。ソースとは、ノートブックに投入した文書や資料であり、回答はソースの範囲から作られる。回答にはソースへの引用が付され、どの資料のどの部分に基づくかが辿れる。具体例として、複数の論文と議事録を投入した調査を考える。資料横断の要約、論点の比較表、用語の説明といった作業を、引用で
+AFTER:  コース内の製品名「Gemini Notebook（NotebookLM）」はGemini Notebook（NotebookLM）を指す。Gemini Notebook（NotebookLM）は、利用者が投入した資料（ソース）を根拠として、要約、質問応答、学習支援を行うリサーチ支援ツールである。結論として、その特徴は回答の根拠が自分の資料に限定される点にあり、出典を確認しながら調査と学習を進められる。用語を整理する。ソースとは、ノートブックに投入した文書や資料であり、回答はソースの範囲から作られる。回答にはソースへの引用が付され、どの資料のどの部分に基づくかが辿れる。具体例として、複数の論文と
+--- genai-lessons.json /keyPoints
+BEFORE: NotebookLMは投入資料に基づくリサーチ支援ツールである
+AFTER:  Gemini Notebook（NotebookLM）は投入資料に基づくリサーチ支援ツールである
+--- genai-lessons.json /meta/goals
+BEFORE: NotebookLMの特徴を汎用チャットとの違いで説明できる
+AFTER:  Gemini Notebook（NotebookLM）の特徴を汎用チャットとの違いで説明できる
+--- genai-lessons.json /meta/keyTerms
+BEFORE: NotebookLM
+AFTER:  Gemini Notebook（NotebookLM）
+--- genai-lessons.json /meta/misconceptions
+BEFORE: NotebookLMは資料なしでも一般知識で同じ品質に答えると考えること
+AFTER:  Gemini Notebook（NotebookLM）は資料なしでも一般知識で同じ品質に答えると考えること
+--- genai-lessons.json /title
+BEFORE: NotebookLMの活用：調査、要約、音声解説
+AFTER:  Gemini Notebook（NotebookLM）の活用：調査、要約、音声解説
+--- genai-lessons.json /body
+BEFORE: 前レッスンで整理したNotebookLMの特徴は、実際の調査作業にどう活きるか。本レッスンでは活用の型を整理する。結論として、NotebookLMの活用は、資料の読み込み、横断的な要約と比較、理解の確認、音声による復習という流れで組み立てると効果が出る。用語を整理する。音声概要は、投入した資料の内容を音声で概説する機能であり、移動中などの耳からの復習に使える。学習ガイドやよくある質問の形への再構成も、資料理解を助ける出力形式である。具体例として、新規事業の調査を考える。競合資料と市場レポートを投入し、まず全体要約で地図を作り、次に論点ごとの質問で比較を深め、最後に音声概要で復習する。根拠は全て
+AFTER:  前レッスンで整理したGemini Notebook（NotebookLM）の特徴は、実際の調査作業にどう活きるか。本レッスンでは活用の型を整理する。結論として、Gemini Notebook（NotebookLM）の活用は、資料の読み込み、横断的な要約と比較、理解の確認、音声による復習という流れで組み立てると効果が出る。用語を整理する。音声概要は、投入した資料の内容を音声で概説する機能であり、移動中などの耳からの復習に使える。学習ガイドやよくある質問の形への再構成も、資料理解を助ける出力形式である。具体例として、新規事業の調査を考える。競合資料と市場レポートを投入し、まず全体要約で地図を作り、
+--- genai-lessons.json /meta/prerequisites
+BEFORE: sk-c4-l10の内容（NotebookLMの特徴）
+AFTER:  sk-c4-l10の内容（Gemini Notebook（NotebookLM）の特徴）
+--- genai-lessons.json /meta/goals
+BEFORE: NotebookLMを使った調査作業の流れを設計できる
+AFTER:  Gemini Notebook（NotebookLM）を使った調査作業の流れを設計できる
+--- genai-lessons.json /meta/misconceptions
+BEFORE: 資料にない判断までNotebookLMに任せること
+AFTER:  資料にない判断までGemini Notebook（NotebookLM）に任せること
+--- genai-lessons.json /body
+BEFORE: 最終レッスンでは、Gemini for Google Cloudを開発現場の流れに置き、ユースケースとして定着させる観点を整理する。結論として、価値が出るのは、定型的なコード作業、新しい技術への適応、障害対応の初動といった、時間と手間が集中する工程に支援を割り当てた場合である。用語を整理する。開発ワークフローとは、設計、実装、テスト、デプロイ、運用からなる一連の工程であり、支援は工程ごとに形を変える。実装では生成と補完、理解では説明、運用では原因候補の提示が中心になる。具体例として、新規参入のエンジニアの立ち上がりを考える。既存コードの説明支援で読み解きを早め、定型関数の下書き生成で実装の初速
+AFTER:  最終レッスンでは、Gemini for Google Cloudを開発現場の流れに置き、ユースケースとして定着させる観点を整理する。結論として、価値が出るのは、定型的なコード作業、新しい技術への適応、障害対応の初動といった、時間と手間が集中する工程に支援を割り当てた場合である。用語を整理する。開発ワークフローとは、設計、実装、テスト、デプロイ、運用からなる一連の工程であり、支援は工程ごとに形を変える。実装では生成と補完、理解では説明、運用では原因候補の提示が中心になる。具体例として、新規参入のエンジニアの立ち上がりを考える。既存コードの説明支援で読み解きを早め、定型関数の下書き生成で実装の初速
+--- genai-lessons.json /body
+BEFORE: エージェントを業務で動かすには、モデルとツールの接続だけでなく、構築、運用、統制の基盤が要る。Googleのエージェントツール群は、その基盤を製品として提供する。結論として、位置づけの理解が要点であり、開発と運用の基盤、本番向けの統制、試作の場を混同せずに選ぶことが導入判断の核になる。用語を整理する。Gemini Enterprise Agent Platformはエージェントの構築と運用を担う企業向け基盤であり、データストアや拡張機能といった接続部品と組み合わせて使う。Agent Searchは企業データを検索対象として登録し、検索と根拠付けに使う仕組みである。Google AI Studi
+AFTER:  エージェントを業務で動かすには、モデルとツールの接続だけでなく、構築、運用、統制の基盤が要る。Googleのエージェントツール群は、その基盤を製品として提供する。結論として、位置づけの理解が要点であり、開発と運用の基盤、本番向けの統制、試作の場を混同せずに選ぶことが導入判断の核になる。用語を整理する。Gemini Enterprise Agent Platform（Vertex AI）はエージェントの構築と運用を担う企業向け基盤であり、データストアや拡張機能といった接続部品と組み合わせて使う。Agent Search（Vertex AI Search）は企業データを検索対象として登録し、検索と
+--- genai-lessons.json /keyPoints
+BEFORE: Agent Platformはエージェント構築・運用の企業向け基盤である
+AFTER:  Agent Platform（Vertex AI）はエージェント構築・運用の企業向け基盤である
+--- genai-lessons.json /keyPoints
+BEFORE: Agent Searchは企業データの検索と根拠付けを担う
+AFTER:  Agent Search（Vertex AI Search）は企業データの検索と根拠付けを担う
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Gemini Enterprise Agent Platform
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Agent Search
+AFTER:  Agent Search（Vertex AI Search）
+--- genai-lessons.json /title
+BEFORE: 検索エージェントの力：Agent Searchによる企業内検索
+AFTER:  検索エージェントの力：Agent Search（Vertex AI Search）による企業内検索
+--- genai-lessons.json /body
+BEFORE: 社内の情報は文書、サイト、業務データなどに分散し、必要な情報へたどり着くこと自体が業務の負担になっている。検索エージェントは、この探索を自然な質問の形で肩代わりする。結論として、Agent Searchの価値は、企業データを横断して検索し、根拠とともに答えを返すことで、探す時間を調べる時間へ変える点にある。用語を整理する。Agent Searchは企業データを検索対象として登録し、質問に応じた検索と回答生成を行う仕組みである。データストアに取り込んだウェブサイトや文書、構造化データが対象になり、権限に応じた結果の出し分けも設計の対象になる。具体例として、営業担当が製品仕様と導入条件を横断して尋
+AFTER:  社内の情報は文書、サイト、業務データなどに分散し、必要な情報へたどり着くこと自体が業務の負担になっている。検索エージェントは、この探索を自然な質問の形で肩代わりする。結論として、Agent Search（Vertex AI Search）の価値は、企業データを横断して検索し、根拠とともに答えを返すことで、探す時間を調べる時間へ変える点にある。用語を整理する。Agent Search（Vertex AI Search）は企業データを検索対象として登録し、質問に応じた検索と回答生成を行う仕組みである。データストアに取り込んだウェブサイトや文書、構造化データが対象になり、権限に応じた結果の出し分けも
+--- genai-lessons.json /keyPoints
+BEFORE: Agent Searchは企業データを横断検索し根拠付きで答える
+AFTER:  Agent Search（Vertex AI Search）は企業データを横断検索し根拠付きで答える
+--- genai-lessons.json /meta/goals
+BEFORE: Agent Searchの価値と仕組みを説明できる
+AFTER:  Agent Search（Vertex AI Search）の価値と仕組みを説明できる
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Agent Search
+AFTER:  Agent Search（Vertex AI Search）
+--- genai-lessons.json /title
+BEFORE: ユースケース：Agent Searchによる購買体験の改善
+AFTER:  ユースケース：Agent Search（Vertex AI Search）による購買体験の改善
+--- genai-lessons.json /body
+BEFORE: ECサイトでの購買体験の弱点は、買い手の曖昧な希望を商品へつなげられない点にある。キーワードが一致しなければ候補に現れず、条件の比較も買い手任せになる。結論として、Agent Search型の検索は、自然な言葉の希望を受け取り、商品データと結び付けて候補と根拠を提示することで、この弱点を埋める。用語を整理する。購買体験における検索エージェントは、商品情報やレビュー等をデータとして取り込み、希望条件に合う候補の提示と絞り込みの対話を行う。レコメンドは購買履歴等から候補の並びを変える仕組みであり、検索と組み合わせて使われる。具体例として、贈り物の予算と用途と相手の好みを伝えると、条件に合う候補と選
+AFTER:  ECサイトでの購買体験の弱点は、買い手の曖昧な希望を商品へつなげられない点にある。キーワードが一致しなければ候補に現れず、条件の比較も買い手任せになる。結論として、Agent Search（Vertex AI Search）型の検索は、自然な言葉の希望を受け取り、商品データと結び付けて候補と根拠を提示することで、この弱点を埋める。用語を整理する。購買体験における検索エージェントは、商品情報やレビュー等をデータとして取り込み、希望条件に合う候補の提示と絞り込みの対話を行う。レコメンドは購買履歴等から候補の並びを変える仕組みであり、検索と組み合わせて使われる。具体例として、贈り物の予算と用途と相手
+--- genai-lessons.json /meta/goals
+BEFORE: Agent Searchが購買体験を改善する仕組みを説明できる
+AFTER:  Agent Search（Vertex AI Search）が購買体験を改善する仕組みを説明できる
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Agent Search
+AFTER:  Agent Search（Vertex AI Search）
+--- genai-lessons.json /title
+BEFORE: ユースケース：Customer Experience Agent Studioによる会話エージェント構築
+AFTER:  ユースケース：Customer Experience Agent Studio（Vertex AI Studio）による会話エージェント構築
+--- genai-lessons.json /body
+BEFORE: 顧客体験向けのエージェントは、汎用の対話機能だけでは現場の要件に届かない。対応範囲、手順、人への引き継ぎ条件といった現場固有の設計が要る。結論として、Customer Experience Agent Studioのユースケースの要点は、コンタクトセンターの実務に沿って会話エージェントを構築し、自動応対と有人対応の境界まで含めて設計する点にある。用語を整理する。会話エージェントは音声やチャットで顧客と対話するエージェントであり、音声対話では音声認識で入力を文字化し、対話管理を経て、音声合成で応答を返す組み合わせが基本になる。エスカレーションは、複雑な案件や感情的な訴えを含む会話を人へ引き継ぐ仕
+AFTER:  顧客体験向けのエージェントは、汎用の対話機能だけでは現場の要件に届かない。対応範囲、手順、人への引き継ぎ条件といった現場固有の設計が要る。結論として、Customer Experience Agent Studio（Vertex AI Studio）のユースケースの要点は、コンタクトセンターの実務に沿って会話エージェントを構築し、自動応対と有人対応の境界まで含めて設計する点にある。用語を整理する。会話エージェントは音声やチャットで顧客と対話するエージェントであり、音声対話では音声認識で入力を文字化し、対話管理を経て、音声合成で応答を返す組み合わせが基本になる。エスカレーションは、複雑な案件や感
+--- genai-lessons.json /title
+BEFORE: Gemini Enterpriseアプリの活用
+AFTER:  Gemini Enterprise（Google Agentspace）アプリの活用
+--- genai-lessons.json /body
+BEFORE: 構築したエージェントは、従業員が日常の入り口から使える形で届いて初めて組織の力になる。Gemini Enterpriseアプリは、社内の利用者がエージェントや検索を使うための入り口として位置づけられる。結論として、位置づけの要点は、開発と運用の基盤であるAgent Platformと、利用の入り口であるGemini Enterpriseを分けて捉えることにある。用語を整理する。Gemini Enterpriseは企業向けの利用基盤であり、従業員はアプリを通じて社内データの検索やエージェントの利用を行う。裏側では権限に応じたアクセス統制が働き、見える情報の範囲は利用者ごとに異なる。具体例として、
+AFTER:  構築したエージェントは、従業員が日常の入り口から使える形で届いて初めて組織の力になる。Gemini Enterprise（Google Agentspace）アプリは、社内の利用者がエージェントや検索を使うための入り口として位置づけられる。結論として、位置づけの要点は、開発と運用の基盤であるAgent Platform（Vertex AI）と、利用の入り口であるGemini Enterprise（Google Agentspace）を分けて捉えることにある。用語を整理する。Gemini Enterprise（Google Agentspace）は企業向けの利用基盤であり、従業員はアプリを通じて
+--- genai-lessons.json /keyPoints
+BEFORE: Gemini Enterpriseは社内利用の入り口、Agent Platformは開発・運用基盤である
+AFTER:  Gemini Enterprise（Google Agentspace）は社内利用の入り口、Agent Platform（Vertex AI）は開発・運用基盤である
+--- genai-lessons.json /meta/goals
+BEFORE: Gemini EnterpriseとAgent Platformの役割の違いを説明できる
+AFTER:  Gemini Enterprise（Google Agentspace）とAgent Platform（Vertex AI）の役割の違いを説明できる
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Gemini Enterprise
+AFTER:  Gemini Enterprise（Google Agentspace）
+--- genai-lessons.json /meta/keyTerms
+BEFORE: Agent Platform
+AFTER:  Agent Platform（Vertex AI）
+--- genai-questions.json /question
+BEFORE: Gemini Enterprise Agent Platformについて、MLライフサイクルの中で担う役割はどれか。
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）について、MLライフサイクルの中で担う役割はどれか。
+--- genai-questions.json /explanation
+BEFORE: 正解は、モデルの利用や開発を助ける基盤サービスの提供である。プラットフォーム層には、モデルの発見や選択、学習、デプロイ、運用を支える基盤サービスが位置し、Gemini Enterprise Agent Platformが代表例である。チップの製造と供給はインフラストラクチャ層側の話であり、完成アプリの販売はアプリケーション層の役割である。学習データの著作権を一括管理する層は5層には存在しない。覚えるポイント：プラットフォーム層はモデルを使う・作るための基盤サービスを担う。
+AFTER:  正解は、モデルの利用や開発を助ける基盤サービスの提供である。プラットフォーム層には、モデルの発見や選択、学習、デプロイ、運用を支える基盤サービスが位置し、Gemini Enterprise Agent Platform（Vertex AI）が代表例である。チップの製造と供給はインフラストラクチャ層側の話であり、完成アプリの販売はアプリケーション層の役割である。学習データの著作権を一括管理する層は5層には存在しない。覚えるポイント：プラットフォーム層はモデルを使う・作るための基盤サービスを担う。
+--- genai-questions.json /question
+BEFORE: Gemini Enterprise Agent Platformは、生成AIスタックの5層のうち、モデルの発見・選択や学習・デプロイ・運用の機能を提供する基盤として、どの層に位置づけられるか。
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）は、生成AIスタックの5層のうち、モデルの発見・選択や学習・デプロイ・運用の機能を提供する基盤として、どの層に位置づけられるか。
+--- genai-questions.json /choices
+BEFORE: 選んだモデルをGemini Enterprise Agent Platform上で利用できる点
+AFTER:  選んだモデルをGemini Enterprise Agent Platform（Vertex AI）上で利用できる点
+--- genai-questions.json /explanation
+BEFORE: 正解は2つである。Model Gardenは、多様な基盤モデルを発見し比較検討できるカタログとしての役割を持ち、選んだモデルをGemini Enterprise Agent Platform上で利用できる点が利点である。利用料金はモデルの料金体系に従うため、永続的に無料にはならない。品質は自社タスクでの評価で確かめるものであり、評価なしに自動で保証されることもない。覚えるポイント：Model Gardenはモデルの発見・比較と、プラットフォーム上での利用をつなぐ入り口である。
+AFTER:  正解は2つである。Model Gardenは、多様な基盤モデルを発見し比較検討できるカタログとしての役割を持ち、選んだモデルをGemini Enterprise Agent Platform（Vertex AI）上で利用できる点が利点である。利用料金はモデルの料金体系に従うため、永続的に無料にはならない。品質は自社タスクでの評価で確かめるものであり、評価なしに自動で保証されることもない。覚えるポイント：Model Gardenはモデルの発見・比較と、プラットフォーム上での利用をつなぐ入り口である。
+--- genai-questions.json /explanation
+BEFORE: 正解は、対話形式で文章作成、要約、アイデア出し、調べものを支援するAIアシスタントアプリ、すなわちGeminiアプリである。個人が直接使う対話の入口という条件に一致する。業務アプリ組み込みの機能群はGemini for Google Workspaceの説明であり、利用場所が異なる。カスタム版を作る機能はGemsの説明であり、対話の入口そのものではない。企業向けプラットフォームはGemini Enterpriseの説明であり、対象が個人ではない。覚えるポイント：Geminiアプリ＝個人向け対話型アシスタントの入口。
+AFTER:  正解は、対話形式で文章作成、要約、アイデア出し、調べものを支援するAIアシスタントアプリ、すなわちGeminiアプリである。個人が直接使う対話の入口という条件に一致する。業務アプリ組み込みの機能群はGemini for Google Workspaceの説明であり、利用場所が異なる。カスタム版を作る機能はGemsの説明であり、対話の入口そのものではない。企業向けプラットフォームはGemini Enterprise（Google Agentspace）の説明であり、対象が個人ではない。覚えるポイント：Geminiアプリ＝個人向け対話型アシスタントの入口。
+--- genai-questions.json /explanation
+BEFORE: 正解は、業務データと連携するAIアシスタントやエージェントを安全に活用するための企業向けプラットフォーム、すなわちGemini Enterpriseである。社内利用の入り口という条件に一致する。個人向けの上位利用形態は対象が個人であり全社展開の基盤ではない。業務アプリ内蔵の支援は日常アプリ内の補助であり、社内データと接続した全社展開の入り口ではない。開発者向けプラットフォームはGemini Enterprise Agent Platformの説明であり、構築・運用の基盤であって利用の入り口とは役割が異なる。覚えるポイント：Gemini Enterprise＝社内利用の入り口、Agent Pla
+AFTER:  正解は、業務データと連携するAIアシスタントやエージェントを安全に活用するための企業向けプラットフォーム、すなわちGemini Enterprise（Google Agentspace）である。社内利用の入り口という条件に一致する。個人向けの上位利用形態は対象が個人であり全社展開の基盤ではない。業務アプリ内蔵の支援は日常アプリ内の補助であり、社内データと接続した全社展開の入り口ではない。開発者向けプラットフォームはGemini Enterprise Agent Platform（Vertex AI）の説明であり、構築・運用の基盤であって利用の入り口とは役割が異なる。覚えるポイント：Gemini
+--- genai-questions.json /question
+BEFORE: Gemini Enterpriseを企業へ導入する際、利便性と並んで重視される要素の組み合わせとして適切なものはどれか。
+AFTER:  Gemini Enterprise（Google Agentspace）を企業へ導入する際、利便性と並んで重視される要素の組み合わせとして適切なものはどれか。
+--- genai-questions.json /explanation
+BEFORE: 正解は、社内の複数の情報源を横断し根拠に基づく回答を返す企業向け検索・エージェント体験、すなわちAgent Searchである。Google検索によるグラウンディングは根拠が公開Webであり、自社データの横断検索ではない。RAG APIは検索と生成を自前で組み立てる部品であり、完成した検索体験の提供形態ではない。コンタクトセンター向けエージェントは顧客接点の対話が担当であり、社内検索の体験ではない。覚えるポイント：Agent Search＝自社データの横断検索＋根拠付き回答の提供形態。
+AFTER:  正解は、社内の複数の情報源を横断し根拠に基づく回答を返す企業向け検索・エージェント体験、すなわちAgent Search（Vertex AI Search）である。Google検索によるグラウンディングは根拠が公開Webであり、自社データの横断検索ではない。RAG APIは検索と生成を自前で組み立てる部品であり、完成した検索体験の提供形態ではない。コンタクトセンター向けエージェントは顧客接点の対話が担当であり、社内検索の体験ではない。覚えるポイント：Agent Search（Vertex AI Search）＝自社データの横断検索＋根拠付き回答の提供形態。
+--- genai-questions.json /question
+BEFORE: Agent Searchで「グラウンディング」が重要とされる理由はどれか。
+AFTER:  Agent Search（Vertex AI Search）で「グラウンディング」が重要とされる理由はどれか。
+--- genai-questions.json /question
+BEFORE: 「Gemini Enterprise Agent Platform」の位置づけとして最も適切なものはどれか。
+AFTER:  「Gemini Enterprise Agent Platform（Vertex AI）」の位置づけとして最も適切なものはどれか。
+--- genai-questions.json /explanation
+BEFORE: 正解は、モデル選択、エージェント構築、RAG、評価・運用までを担う企業向け生成AI開発プラットフォームで、旧Vertex AI相当の現行ラインだ。実験から本番運用までを統制下で一貫して行える。個人向けチャットの有料プラン名、Workspaceのストレージ追加オプション、広告配信プラットフォームの新名称ではない。覚えるポイント：Gemini Enterprise Agent Platform＝旧Vertex AIの現行企業向け基盤。
+AFTER:  正解は、モデル選択、エージェント構築、RAG、評価・運用までを担う企業向け生成AI開発プラットフォームで、旧Vertex AI相当の現行ラインだ。実験から本番運用までを統制下で一貫して行える。個人向けチャットの有料プラン名、Workspaceのストレージ追加オプション、広告配信プラットフォームの新名称ではない。覚えるポイント：Gemini Enterprise Agent Platform（Vertex AI）＝旧Vertex AIの現行企業向け基盤。
+--- genai-questions.json /explanation
+BEFORE: 正解は、Geminiを含む自社・サードパーティ・オープンなモデルを発見し、試してデプロイするためのモデルカタログ、すなわちModel Gardenである。open approachを具体化する入口という位置づけが条件に一致する。学習の自動化基盤はVertex AI AutoMLの説明であり、モデルの探索と選択の場ではない。視覚的な構築環境はAgent Studioの説明であり、エージェント構築が担当である。実験環境はGoogle AI Studioの説明であり、試作と実験が担当で、モデルのカタログではない。覚えるポイント：Model Garden＝モデルを発見・試用・デプロイするカタログ。
+AFTER:  正解は、Geminiを含む自社・サードパーティ・オープンなモデルを発見し、試してデプロイするためのモデルカタログ、すなわちModel Gardenである。open approachを具体化する入口という位置づけが条件に一致する。学習の自動化基盤はGemini Enterprise Agent Platform（Vertex AI） AutoMLの説明であり、モデルの探索と選択の場ではない。視覚的な構築環境はAgent Studio（Vertex AI Studio）の説明であり、エージェント構築が担当である。実験環境はGoogle AI Studioの説明であり、試作と実験が担当で、モデルのカ
+--- genai-questions.json /question
+BEFORE: Gemini Enterprise Agent Platform（旧Vertex AI相当）でできることとして適切なものはどれか。（2つ選択）
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）（旧Vertex AI相当）でできることとして適切なものはどれか。（2つ選択）
+--- genai-questions.json /question
+BEFORE: ベクトルデータベース等を自前で運用せずにRAGを構築したい場合、Gemini Enterprise Agent Platformが提供する支援として適切なものはどれか。
+AFTER:  ベクトルデータベース等を自前で運用せずにRAGを構築したい場合、Gemini Enterprise Agent Platform（Vertex AI）が提供する支援として適切なものはどれか。
+--- genai-questions.json /explanation
+BEFORE: 正解は、ウェブサイトや文書、構造化データ等を取り込んで、検索・グラウンディングの対象とする知識置き場である。Agent SearchやRAGはこのデータストアを根拠として回答する。関数の定義を置くのはfunction calling側の仕組みであり、知識の格納場所ではない。接続部品の保管はextensionsの観点であり、検索対象の登録とは異なる。プラグインの配布はpluginsの観点であり、根拠データの置き場ではない。覚えるポイント：data storeは検索・グラウンディングの知識源である。
+AFTER:  正解は、ウェブサイトや文書、構造化データ等を取り込んで、検索・グラウンディングの対象とする知識置き場である。Agent Search（Vertex AI Search）やRAGはこのデータストアを根拠として回答する。関数の定義を置くのはfunction calling側の仕組みであり、知識の格納場所ではない。接続部品の保管はextensionsの観点であり、検索対象の登録とは異なる。プラグインの配布はpluginsの観点であり、根拠データの置き場ではない。覚えるポイント：data storeは検索・グラウンディングの知識源である。
+--- genai-questions.json /question
+BEFORE: NotebookLMの活用方法として適切なものはどれか。（2つ選択）
+AFTER:  Gemini Notebook（NotebookLM）の活用方法として適切なものはどれか。（2つ選択）
+--- genai-questions.json /explanation
+BEFORE: 正解は2つである。1つ目は投入した資料に基づく要約や質問応答で、根拠が自分の資料に限られるため学習・調査を信頼して進められる。2つ目は資料の内容を音声で概説する機能で、耳から復習できる。資料を投入せず一般知識だけで作る使い方は、根拠を自分の資料に限るNotebookLMの特徴に反する。投入資料が基盤モデルの学習に使われてモデル自体が更新される仕組みでもない。覚えるポイント：NotebookLMの活用は資料に基づく要約・質問応答と音声概要である。
+AFTER:  正解は2つである。1つ目は投入した資料に基づく要約や質問応答で、根拠が自分の資料に限られるため学習・調査を信頼して進められる。2つ目は資料の内容を音声で概説する機能で、耳から復習できる。資料を投入せず一般知識だけで作る使い方は、根拠を自分の資料に限るGemini Notebook（NotebookLM）の特徴に反する。投入資料が基盤モデルの学習に使われてモデル自体が更新される仕組みでもない。覚えるポイント：Gemini Notebook（NotebookLM）の活用は資料に基づく要約・質問応答と音声概要である。
+--- genai-questions.json /explanation
+BEFORE: 正解は、コンテナ化した処理をサーバー管理なしにスケーラブルに実行でき、ツール実行やAPI連携の受け皿にしやすいことである。リクエストに応じて自動で拡縮するため、エージェント周辺のカスタム処理に向く。OSやミドルウェアの細かい制御はCompute Engineのような仮想マシンの特徴である。コンテナ群の高度な編成はGKEの領域であり、サーバー管理なしという条件には合わない。イベント駆動の短い処理はCloud Run functionsの特徴であり、コンテナ単位の実行とは単位が異なる。覚えるポイント：Cloud Runはツール実行・API連携のスケーラブルな受け皿である。
+AFTER:  正解は、コンテナ化した処理をサーバー管理なしにスケーラブルに実行でき、ツール実行やAPI連携の受け皿にしやすいことである。リクエストに応じて自動で拡縮するため、エージェント周辺のカスタム処理に向く。OSやミドルウェアの細かい制御はCompute Engineのような仮想マシンの特徴である。コンテナ群の高度な編成はGKEの領域であり、サーバー管理なしという条件には合わない。イベント駆動の短い処理はCloud Run functions（Cloud Functions）の特徴であり、コンテナ単位の実行とは単位が異なる。覚えるポイント：Cloud Runはツール実行・API連携のスケーラブルな受け皿
+--- genai-questions.json /question
+BEFORE: Agent Searchの導入効果として期待できるものはどれか。（2つ選択）
+AFTER:  Agent Search（Vertex AI Search）の導入効果として期待できるものはどれか。（2つ選択）
+--- genai-questions.json /explanation
+BEFORE: 正解は2つである。1つ目は複数システムに散在する社内情報を横断して探せることで、探す場所を意識せず一つの入り口で検索できる。2つ目は根拠資料に基づく回答で自己解決を促せることで、問い合わせ先に聞く前に自分で解決しやすくなる。人間の担当者への引き継ぎは対話エージェント側の設計の話であり、検索基盤の導入効果ではない。会話記録の分析と集計はConversational Insightsの役割であり、検索の効果とは異なる。覚えるポイント：Agent Searchの効果は横断検索と根拠付き回答による自己解決である。
+AFTER:  正解は2つである。1つ目は複数システムに散在する社内情報を横断して探せることで、探す場所を意識せず一つの入り口で検索できる。2つ目は根拠資料に基づく回答で自己解決を促せることで、問い合わせ先に聞く前に自分で解決しやすくなる。人間の担当者への引き継ぎは対話エージェント側の設計の話であり、検索基盤の導入効果ではない。会話記録の分析と集計はConversational Insightsの役割であり、検索の効果とは異なる。覚えるポイント：Agent Search（Vertex AI Search）の効果は横断検索と根拠付き回答による自己解決である。
+--- genai-questions.json /explanation
+BEFORE: 正解は、蓄積した分析データを根拠にした要約や、自然言語でのデータ探索を支援することである。BigQueryの膨大なデータをAIと結ぶことで、SQLに不慣れな人でも意思決定に使える形で引き出せる。社内文書の検索と根拠提示はAgent SearchやRAGの連携例であり、分析データの活用とは対象が異なる。音声の文字変換はSpeech-to-Textの機能である。画像の検出と分類はVision APIの機能であり、蓄積データの探索とは無関係である。覚えるポイント：BigQueryと生成AIの連携は分析データの要約と自然言語探索である。
+AFTER:  正解は、蓄積した分析データを根拠にした要約や、自然言語でのデータ探索を支援することである。BigQueryの膨大なデータをAIと結ぶことで、SQLに不慣れな人でも意思決定に使える形で引き出せる。社内文書の検索と根拠提示はAgent Search（Vertex AI Search）やRAGの連携例であり、分析データの活用とは対象が異なる。音声の文字変換はSpeech-to-Textの機能である。画像の検出と分類はVision APIの機能であり、蓄積データの探索とは無関係である。覚えるポイント：BigQueryと生成AIの連携は分析データの要約と自然言語探索である。
+--- genai-questions.json /explanation
+BEFORE: 正解は、開発者や試作者がブラウザ上でGeminiモデルを試し、プロンプト実験やAPI利用の起点とする環境である。コードを書く前にモデルの応答を確かめ、試作を素早く回せる。コンタクトセンターの運営はCustomer Engagement Suite側の基盤の役割である。多数のモデルの探索と選択はModel Gardenの役割であり、試行の場とは位置づけが異なる。コードなしのエージェント構築と展開はAgent Studio側の役割であり、モデル試行の環境とは目的が異なる。覚えるポイント：Google AI StudioはブラウザでGeminiを試す開発の入口である。
+AFTER:  正解は、開発者や試作者がブラウザ上でGeminiモデルを試し、プロンプト実験やAPI利用の起点とする環境である。コードを書く前にモデルの応答を確かめ、試作を素早く回せる。コンタクトセンターの運営はCustomer Engagement Suite側の基盤の役割である。多数のモデルの探索と選択はModel Gardenの役割であり、試行の場とは位置づけが異なる。コードなしのエージェント構築と展開はAgent Studio（Vertex AI Studio）側の役割であり、モデル試行の環境とは目的が異なる。覚えるポイント：Google AI StudioはブラウザでGeminiを試す開発の入口であ
+--- genai-questions.json /question
+BEFORE: 企業向けエージェント基盤（Agent Studio／Gemini Enterprise Agent Platform側）とGoogle AI Studioの使い分けとして適切なものはどれか。
+AFTER:  企業向けエージェント基盤（Agent Studio（Vertex AI Studio）／Gemini Enterprise Agent Platform（Vertex AI）側）とGoogle AI Studioの使い分けとして適切なものはどれか。
+--- genai-questions.json /question
+BEFORE: 「NotebookLM」の特徴として最も適切なものはどれか。
+AFTER:  「Gemini Notebook（NotebookLM）」の特徴として最も適切なものはどれか。
+--- genai-questions.json /explanation
+BEFORE: 正解は、ユーザーが投入した資料（ソース）に基づいて、要約や質問応答、学習支援を行うリサーチ支援ツールである。回答の根拠が自分の資料に限定されるため、出典を確認しながら理解を深められる。資料を前提としない汎用の対話はGeminiアプリの特徴であり、根拠の限定という特徴が欠ける。社内情報の横断検索はAgent Searchの役割であり、個人の資料に基づく学習支援とは対象が異なる。モデル試行の開発環境はGoogle AI Studioであり、リサーチ支援の道具ではない。覚えるポイント：NotebookLMは投入資料に基づくリサーチ・学習支援である。
+AFTER:  正解は、ユーザーが投入した資料（ソース）に基づいて、要約や質問応答、学習支援を行うリサーチ支援ツールである。回答の根拠が自分の資料に限定されるため、出典を確認しながら理解を深められる。資料を前提としない汎用の対話はGeminiアプリの特徴であり、根拠の限定という特徴が欠ける。社内情報の横断検索はAgent Search（Vertex AI Search）の役割であり、個人の資料に基づく学習支援とは対象が異なる。モデル試行の開発環境はGoogle AI Studioであり、リサーチ支援の道具ではない。覚えるポイント：Gemini Notebook（NotebookLM）は投入資料に基づくリサーチ
+--- genai-questions.json /question
+BEFORE: NotebookLMで、投入したソースに基づく回答の信頼性を高める仕組みとして適切なものはどれか。
+AFTER:  Gemini Notebook（NotebookLM）で、投入したソースに基づく回答の信頼性を高める仕組みとして適切なものはどれか。
+--- genai-questions.json /explanation
+BEFORE: 正解は、回答にソースへの引用が付され、元の資料を確認できることである。どの資料のどの部分に基づく回答かが辿れるため、利用者が自分で検証できる。公開ウェブの検索による根拠付けはGrounding with Google Searchの仕組みであり、投入資料への限定という前提と異なる。投入資料による追加学習はNotebookLMの仕組みではなく、回答の検証可能性にもつながらない。閾値の調整は安全設定の仕組みであり、根拠の確認とは役割が異なる。覚えるポイント：NotebookLMの信頼性は引用付き回答で検証できることにある。
+AFTER:  正解は、回答にソースへの引用が付され、元の資料を確認できることである。どの資料のどの部分に基づく回答かが辿れるため、利用者が自分で検証できる。公開ウェブの検索による根拠付けはGrounding with Google Searchの仕組みであり、投入資料への限定という前提と異なる。投入資料による追加学習はGemini Notebook（NotebookLM）の仕組みではなく、回答の検証可能性にもつながらない。閾値の調整は安全設定の仕組みであり、根拠の確認とは役割が異なる。覚えるポイント：Gemini Notebook（NotebookLM）の信頼性は引用付き回答で検証できることにある。
+--- genai-questions.json /explanation
+BEFORE: 正解は、Google検索で得た最新情報を根拠として回答に活用できることである。公開情報の鮮度が必要な質問で特に有効である。自社データに基づく回答はAgent Search側の仕組みであり、公開ウェブの鮮度とは根拠の所在が異なる。構築済み基盤によるRAGの早期導入は事前構築RAGの利点であり、根拠は企業データである。パイプラインのAPI組み込みはRAG APIの利点であり、根拠の所在ではなく組み込み方法の話である。覚えるポイント：Google検索グラウンディングは世界データ側のグラウンディング手段である。
+AFTER:  正解は、Google検索で得た最新情報を根拠として回答に活用できることである。公開情報の鮮度が必要な質問で特に有効である。自社データに基づく回答はAgent Search（Vertex AI Search）側の仕組みであり、公開ウェブの鮮度とは根拠の所在が異なる。構築済み基盤によるRAGの早期導入は事前構築RAGの利点であり、根拠は企業データである。パイプラインのAPI組み込みはRAG APIの利点であり、根拠の所在ではなく組み込み方法の話である。覚えるポイント：Google検索グラウンディングは世界データ側のグラウンディング手段である。
+--- genai-questions.json /question
+BEFORE: Pre-built RAG with Agent Searchの特徴はどれか。
+AFTER:  Pre-built RAG with Agent Search（Vertex AI Search）の特徴はどれか。
+--- genai-questions.json /explanation
+BEFORE: 正解はPre-built RAG with Agent Searchの特徴で、構築済みの検索基盤を使うため、企業データに対するRAGを素早く導入できることである。取り込みや検索の仕組みを自前で作らずに済み、導入工数を抑えられる。プロンプトが完全に不要になるわけではなく、オフライン専用でもなく、モデルをゼロから学習し直す必要もない。覚えるポイント：「既製の検索基盤でRAGを短期間に」が要点である。
+AFTER:  正解はPre-built RAG with Agent Search（Vertex AI Search）の特徴で、構築済みの検索基盤を使うため、企業データに対するRAGを素早く導入できることである。取り込みや検索の仕組みを自前で作らずに済み、導入工数を抑えられる。プロンプトが完全に不要になるわけではなく、オフライン専用でもなく、モデルをゼロから学習し直す必要もない。覚えるポイント：「既製の検索基盤でRAGを短期間に」が要点である。
+--- genai-questions.json /explanation
+BEFORE: 正解は、検索と取り込みのパイプラインをAPI経由で自社アプリに組み込めることである。検索拡張の基盤を自前で構築せずに、自社アプリの中へ統合できる点が条件に合う。構築済みの仕組みをそのまま受け取って組み込まずに使う形は事前構築RAGの利点であり、自社アプリへの組み込みという条件に反する。横断検索と根拠付き回答の提供はAgent Searchの役割であり、パイプラインの提供ではない。公開ウェブの根拠付けはGoogle検索グラウンディングの利点であり、根拠の所在が異なる。覚えるポイント：RAG APIはパイプラインを組み込むための仕組みの提供であり、完成した検索体験そのものの提供とは異なる。
+AFTER:  正解は、検索と取り込みのパイプラインをAPI経由で自社アプリに組み込めることである。検索拡張の基盤を自前で構築せずに、自社アプリの中へ統合できる点が条件に合う。構築済みの仕組みをそのまま受け取って組み込まずに使う形は事前構築RAGの利点であり、自社アプリへの組み込みという条件に反する。横断検索と根拠付き回答の提供はAgent Search（Vertex AI Search）の役割であり、パイプラインの提供ではない。公開ウェブの根拠付けはGoogle検索グラウンディングの利点であり、根拠の所在が異なる。覚えるポイント：RAG APIはパイプラインを組み込むための仕組みの提供であり、完成した検索体
+--- genai-questions.json /choices
+BEFORE: 投入資料に基づく要約と質問応答を行うNotebookLM
+AFTER:  投入資料に基づく要約と質問応答を行うGemini Notebook（NotebookLM）
+--- genai-questions.json /explanation
+BEFORE: 正解はGemini Code Assistである。条件は、コードの理解、下書き生成、テストのひな形という開発作業への支援であり、コード支援の機能が全てを満たす。Workspace with Geminiは文書作業の支援であり、コードの説明やテスト作成は対象ではない。NotebookLMは投入資料に基づく調査支援であり、コード実装の支援ではない。Gmailの支援はメール処理に限られ、開発作業には届かない。
+AFTER:  正解はGemini Code Assistである。条件は、コードの理解、下書き生成、テストのひな形という開発作業への支援であり、コード支援の機能が全てを満たす。Workspace with Geminiは文書作業の支援であり、コードの説明やテスト作成は対象ではない。Gemini Notebook（NotebookLM）は投入資料に基づく調査支援であり、コード実装の支援ではない。Gmailの支援はメール処理に限られ、開発作業には届かない。
+--- genai-questions.json /choices
+BEFORE: 投入資料に基づく要約と質問応答を行う、NotebookLMの支援
+AFTER:  投入資料に基づく要約と質問応答を行う、Gemini Notebook（NotebookLM）の支援
+--- genai-questions.json /explanation
+BEFORE: 正解は、Gemini for Google Cloudの運用支援である。条件は、対象が運用担当者である点、本番障害の調査である点、新規コード作成が不要な点の3つであり、ログと構成情報から原因候補を提示する運用支援だけが全てに合う。Gemini Code Assistはコードの生成と補完が中心であり、新規コード不要の条件に合わない。Workspace with Geminiは文書作業の支援であり、障害調査の対象ではない。NotebookLMは投入資料に基づく調査支援であり、本番環境のログ解析の道具ではない。
+AFTER:  正解は、Gemini for Google Cloudの運用支援である。条件は、対象が運用担当者である点、本番障害の調査である点、新規コード作成が不要な点の3つであり、ログと構成情報から原因候補を提示する運用支援だけが全てに合う。Gemini Code Assistはコードの生成と補完が中心であり、新規コード不要の条件に合わない。Workspace with Geminiは文書作業の支援であり、障害調査の対象ではない。Gemini Notebook（NotebookLM）は投入資料に基づく調査支援であり、本番環境のログ解析の道具ではない。
+--- genai-questions.json /choices
+BEFORE: Agent Searchを使い、企業データを検索対象として登録して検索機能を組み込む
+AFTER:  Agent Search（Vertex AI Search）を使い、企業データを検索対象として登録して検索機能を組み込む
+--- genai-questions.json /explanation
+BEFORE: 正解はGemini APIである。基盤モデルをプログラムから呼び出して生成を組み込む窓口がGemini APIの役割に当たる。Agent Searchは企業データの検索と根拠付けの仕組みであり、文章の要約生成そのものを担う窓口ではない。Customer Engagement Suiteは顧客接点向けのソリューション群であり、汎用の生成組み込みの窓口ではない。Speech-to-Textは音声からテキストへの変換であり、変換の対象も方向も条件と異なる。
+AFTER:  正解はGemini APIである。基盤モデルをプログラムから呼び出して生成を組み込む窓口がGemini APIの役割に当たる。Agent Search（Vertex AI Search）は企業データの検索と根拠付けの仕組みであり、文章の要約生成そのものを担う窓口ではない。Customer Engagement Suiteは顧客接点向けのソリューション群であり、汎用の生成組み込みの窓口ではない。Speech-to-Textは音声からテキストへの変換であり、変換の対象も方向も条件と異なる。
+--- genai-terms.json /term
+BEFORE: Gemini Enterprise Agent Platform
+AFTER:  Gemini Enterprise Agent Platform（Vertex AI）
+--- genai-terms.json /term
+BEFORE: Agent Search
+AFTER:  Agent Search（Vertex AI Search）
+--- genai-terms.json /term
+BEFORE: Gemini Enterprise
+AFTER:  Gemini Enterprise（Google Agentspace）
+--- genai-terms.json /term
+BEFORE: NotebookLM
+AFTER:  Gemini Notebook
+--- genai-terms.json /definition
+BEFORE: 開発者が自社アプリからGeminiモデルを呼び出すためのAPI。AI StudioやAgent Platform経由で利用する。
+AFTER:  開発者が自社アプリからGeminiモデルを呼び出すためのAPI。AI StudioやAgent Platform（Vertex AI）経由で利用する。
+--- genai-terms.json /definition
+BEFORE: Agent Searchなどの検索・レコメンデーション体験の基盤となるGoogle Cloudのエンジン。
+AFTER:  Agent Search（Vertex AI Search）などの検索・レコメンデーション体験の基盤となるGoogle Cloudのエンジン。
+--- nlm-lessons.json /title
+BEFORE: NotebookLMの全体像：ノートブックとソース
+AFTER:  Gemini Notebook（NotebookLM）の全体像：ノートブックとソース
+--- nlm-lessons.json /body
+BEFORE: ## NotebookLMとは
+NotebookLMは、自分で集めた資料（ソース）を根拠に答えるAIリサーチアシスタントだ。一般的なチャットAIが広い知識から答えるのに対し、NotebookLMは「あなたの資料の範囲」で答え、根拠となる箇所を引用で示す。この性質をソースグラウンディングと呼ぶ。
+
+## 3つのパネル
+画面は、左のソースパネル（資料の管理）、中央のチャットパネル（質問と回答）、右のStudioパネル（成果物の生成とメモ）に分かれる。作業は「ノートブックを作る→ソースを入れる→質問する・生成する」という流れで進む。
+
+[図: ノートブックを中心に、ソース・チャット・メモ・Studi
+AFTER:  ## Gemini Notebook（NotebookLM）とは
+Gemini Notebook（NotebookLM）は、自分で集めた資料（ソース）を根拠に答えるAIリサーチアシスタントだ。一般的なチャットAIが広い知識から答えるのに対し、Gemini Notebook（NotebookLM）は「あなたの資料の範囲」で答え、根拠となる箇所を引用で示す。この性質をソースグラウンディングと呼ぶ。
+
+## 3つのパネル
+画面は、左のソースパネル（資料の管理）、中央のチャットパネル（質問と回答）、右のStudioパネル（成果物の生成とメモ）に分かれる。作業は「ノートブックを作る→ソースを入れる→質問
+--- nlm-lessons.json /keyPoints
+BEFORE: NotebookLMは自分の資料に根拠を置くAIリサーチアシスタント
+AFTER:  Gemini Notebook（NotebookLM）は自分の資料に根拠を置くAIリサーチアシスタント
+--- nlm-lessons.json /meta/goals
+BEFORE: NotebookLMが自分の資料に根拠を置くAIリサーチアシスタントであることを説明できる
+AFTER:  Gemini Notebook（NotebookLM）が自分の資料に根拠を置くAIリサーチアシスタントであることを説明できる
+--- nlm-lessons.json /meta/misconceptions
+BEFORE: NotebookLMは一般的なチャットAIと同じく広い知識から答えると思うこと
+AFTER:  Gemini Notebook（NotebookLM）は一般的なチャットAIと同じく広い知識から答えると思うこと
+--- nlm-lessons.json /body
+BEFORE: ## 引用付き回答
+チャットの回答には、根拠となったソース箇所を示す引用番号が付く。番号をクリックすると原文の該当箇所が表示され、文脈ごと確認できる。重要な判断に使う前に引用を開くことが、NotebookLMを使ううえでの最重要の作法だ。
+
+[図: 回答文の引用番号からソース原文の該当箇所へ矢印が伸びる検証フロー図]
+
+## 根拠が無いとき
+ソースに書かれていないことは、原則として「分からない」方向に倒れる。答えが返ってこない場合は、モデルの気分ではなく「資料に無い」可能性をまず疑い、ソースの追加や範囲の見直しを行う。
+
+## 質問の具体化
+目的・対象・形式（表や箇条書きなど）を添えて質問する
+AFTER:  ## 引用付き回答
+チャットの回答には、根拠となったソース箇所を示す引用番号が付く。番号をクリックすると原文の該当箇所が表示され、文脈ごと確認できる。重要な判断に使う前に引用を開くことが、Gemini Notebook（NotebookLM）を使ううえでの最重要の作法だ。
+
+[図: 回答文の引用番号からソース原文の該当箇所へ矢印が伸びる検証フロー図]
+
+## 根拠が無いとき
+ソースに書かれていないことは、原則として「分からない」方向に倒れる。答えが返ってこない場合は、モデルの気分ではなく「資料に無い」可能性をまず疑い、ソースの追加や範囲の見直しを行う。
+
+## 質問の具体化
+目的・対象・形式（
+--- nlm-lessons.json /body
+BEFORE: ## 2つの調査の形
+Gemini の Deep Research は、Web 上の多数のサイトを自動で巡回し、引用付きのレポートにまとめる「集める調査」の道具だ。対して Gemini Notebook（旧 NotebookLM）は、自分で入れた資料を根拠に引用付きで答える「読む調査」の道具である。手元に資料がない段階では Deep Research が先に立ち、資料がそろえばノートが主役になる。
+
+## Fast Research との違い
+ノートのソース探しには Fast Research もある。こちらは候補ソースの一覧を素早く返す仕組みで、深く読み込んでレポートまで作る Deep Re
+AFTER:  ## 2つの調査の形
+Gemini の Deep Research は、Web 上の多数のサイトを自動で巡回し、引用付きのレポートにまとめる「集める調査」の道具だ。対して Gemini Notebook（NotebookLM）（旧 NotebookLM）は、自分で入れた資料を根拠に引用付きで答える「読む調査」の道具である。手元に資料がない段階では Deep Research が先に立ち、資料がそろえばノートが主役になる。
+
+## Fast Research との違い
+ノートのソース探しには Fast Research もある。こちらは候補ソースの一覧を素早く返す仕組みで、深く読み込んでレポート
+--- nlm-lessons.json /meta/prerequisites
+BEFORE: Gemini Notebook の基本（ソースを根拠に答える仕組み）
+AFTER:  Gemini Notebook（NotebookLM） の基本（ソースを根拠に答える仕組み）
+--- nlm-lessons.json /title
+BEFORE: Gemini アプリと Gemini Notebook：入口は2つ、ノートは1つ
+AFTER:  Gemini アプリと Gemini Notebook（NotebookLM）：入口は2つ、ノートは1つ
+--- nlm-lessons.json /body
+BEFORE: ## 同期されるノート
+Gemini アプリで作ったノートは Gemini Notebook にも現れ、ソースやカスタム指示の変更は自動で同期される。入口は2つあるが、ノートの実体は1つである。作成場所によって中身が分かれることはない。
+
+## 入口ごとの得意分野
+Gemini アプリ側の入口は、通常のチャットや Web 検索など Gemini の道具とノートの文脈を同じ会話で組み合わせられる点が強い。一方、動画概要やインフォグラフィックなどの Studio 成果物の生成は Gemini Notebook 側の役割である。作業の種類で入口を選ぶ。
+
+## 対象アカウントの違い
+Gemini ア
+AFTER:  ## 同期されるノート
+Gemini アプリで作ったノートは Gemini Notebook（NotebookLM） にも現れ、ソースやカスタム指示の変更は自動で同期される。入口は2つあるが、ノートの実体は1つである。作成場所によって中身が分かれることはない。
+
+## 入口ごとの得意分野
+Gemini アプリ側の入口は、通常のチャットや Web 検索など Gemini の道具とノートの文脈を同じ会話で組み合わせられる点が強い。一方、動画概要やインフォグラフィックなどの Studio 成果物の生成は Gemini Notebook（NotebookLM） 側の役割である。作業の種類で入口を選ぶ。
+--- nlm-lessons.json /meta/prerequisites
+BEFORE: Gemini Notebook の基本
+AFTER:  Gemini Notebook（NotebookLM） の基本
+--- nlm-lessons.json /meta/keyTerms
+BEFORE: Gemini Notebook
+AFTER:  Gemini Notebook（NotebookLM）
+--- nlm-lessons.json /body
+BEFORE: ## 固定する対象で選ぶ
+Gems は指示を固定したカスタム版 Gemini であり、繰り返す作業の振る舞いをそろえる道具だ。ノートブックが固定するのは根拠となる資料の集合である。固定したいのが振る舞いか根拠かで、道具が決まる。Gem の知識ファイルは参照材料の添付であり、引用で検証する読解の場はノートが担う。
+
+## その場の支援は Workspace 内 Gemini
+Docs や Gmail の画面の中で効く Gemini は、開いている文書やメールという作業文脈に即して支援する。選別した資料集合を根拠にするノートとは、文脈の作り方が根本的に異なる。
+
+## 組織全体は Enterpri
+AFTER:  ## 固定する対象で選ぶ
+Gems は指示を固定したカスタム版 Gemini であり、繰り返す作業の振る舞いをそろえる道具だ。ノートブックが固定するのは根拠となる資料の集合である。固定したいのが振る舞いか根拠かで、道具が決まる。Gem の知識ファイルは参照材料の添付であり、引用で検証する読解の場はノートが担う。
+
+## その場の支援は Workspace 内 Gemini
+Docs や Gmail の画面の中で効く Gemini は、開いている文書やメールという作業文脈に即して支援する。選別した資料集合を根拠にするノートとは、文脈の作り方が根本的に異なる。
+
+## 組織全体は Enterpri
+--- nlm-lessons.json /meta/prerequisites
+BEFORE: Gemini Notebook の基本
+AFTER:  Gemini Notebook（NotebookLM） の基本
+--- nlm-lessons.json /meta/keyTerms
+BEFORE: Gemini Enterprise
+AFTER:  Gemini Enterprise（Google Agentspace）
+--- nlm-questions.json /question
+BEFORE: 手元の業務資料だけを根拠に調べ物を進めたい。Web全体の巡回でも、根拠なしの自由な対話でも、画像の創作でもない。この目的に合う NotebookLM の位置づけはどれか。
+AFTER:  手元の業務資料だけを根拠に調べ物を進めたい。Web全体の巡回でも、根拠なしの自由な対話でも、画像の創作でもない。この目的に合う Gemini Notebook（NotebookLM） の位置づけはどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は0である。NotebookLM は利用者が追加したソースを根拠に回答し、根拠箇所への引用を付ける点が核である。1は Web 全体の巡回収集であり、根拠を自分の資料に限る仕組みではない。2はソースなしの汎用対話であり、根拠の所在が異なる。3は画像生成の道具であり、資料に基づく調査の道具ではない。覚えるポイント：NotebookLM は自分の資料に根拠を置く調査支援である。
+AFTER:  正解は0である。Gemini Notebook（NotebookLM） は利用者が追加したソースを根拠に回答し、根拠箇所への引用を付ける点が核である。1は Web 全体の巡回収集であり、根拠を自分の資料に限る仕組みではない。2はソースなしの汎用対話であり、根拠の所在が異なる。3は画像生成の道具であり、資料に基づく調査の道具ではない。覚えるポイント：Gemini Notebook（NotebookLM） は自分の資料に根拠を置く調査支援である。
+--- nlm-questions.json /question
+BEFORE: NotebookLMで「ノートブック」とは何を指すか。
+AFTER:  Gemini Notebook（NotebookLM）で「ノートブック」とは何を指すか。
+--- nlm-questions.json /explanation
+BEFORE: 正解はテーマやプロジェクトごとにソースをまとめる入れ物（単位）だ。ノートブックは調査テーマ単位の作業空間で、その中にソース、チャット、メモ、Studio成果物がぶら下がる。単なるファイルやドライブ自体ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ノートブック＝テーマごとの作業単位。まずノートブックを作り、そこへソースを入れる。
+AFTER:  正解はテーマやプロジェクトごとにソースをまとめる入れ物（単位）だ。ノートブックは調査テーマ単位の作業空間で、その中にソース、チャット、メモ、Studio成果物がぶら下がる。単なるファイルやドライブ自体ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ノートブック＝テーマごとの作業単位。まずノートブックを作り、そこへソースを入れる。
+--- nlm-questions.json /question
+BEFORE: NotebookLMで「ソース」とは何を指すか。
+AFTER:  Gemini Notebook（NotebookLM）で「ソース」とは何を指すか。
+--- nlm-questions.json /explanation
+BEFORE: 正解はノートブックに追加した、回答の根拠になる資料そのものだ。PDFやドキュメント、Webページなど取り込んだ資料がソースだ。生成物や質問文、招待リンクはソースではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ソース＝根拠資料。生成物（Studio成果物）やメモとは区別する。
+AFTER:  正解はノートブックに追加した、回答の根拠になる資料そのものだ。PDFやドキュメント、Webページなど取り込んだ資料がソースだ。生成物や質問文、招待リンクはソースではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ソース＝根拠資料。生成物（Studio成果物）やメモとは区別する。
+--- nlm-questions.json /explanation
+BEFORE: 正解はノートブックを新規作成し、ソースを追加してからチャットやStudioを使う。ソースがなければ根拠のある回答や生成はできない。作成→ソース追加→質問・生成という順序が基本だ。共有は通常、内容を用意した後に行う。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：基本フローは「作成→ソース追加→質問・生成→保存・共有」。
+AFTER:  正解はノートブックを新規作成し、ソースを追加してからチャットやStudioを使う。ソースがなければ根拠のある回答や生成はできない。作成→ソース追加→質問・生成という順序が基本だ。共有は通常、内容を用意した後に行う。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：基本フローは「作成→ソース追加→質問・生成→保存・共有」。
+--- nlm-questions.json /explanation
+BEFORE: 正解は公開動画のURLを追加すると、字幕（文字起こし）がソースになる。YouTubeソースは字幕テキストが根拠になる。映像そのものの解析ではなく、字幕が無い動画は取り込めないことがある。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：YouTubeソースの実体は字幕テキスト。
+AFTER:  正解は公開動画のURLを追加すると、字幕（文字起こし）がソースになる。YouTubeソースは字幕テキストが根拠になる。映像そのものの解析ではなく、字幕が無い動画は取り込めないことがある。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：YouTubeソースの実体は字幕テキスト。
+--- nlm-questions.json /explanation
+BEFORE: 正解はドライブ上の元ファイルを更新すると、同期して内容が反映される。ドライブ由来のソースは元ファイルの変更が同期・反映される（手動で同期操作をする場合もある）。件数上限が無くなるわけではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ドライブソースは同期が利点。元の更新がノートブック側にも反映される。
+AFTER:  正解はドライブ上の元ファイルを更新すると、同期して内容が反映される。ドライブ由来のソースは元ファイルの変更が同期・反映される（手動で同期操作をする場合もある）。件数上限が無くなるわけではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ドライブソースは同期が利点。元の更新がノートブック側にも反映される。
+--- nlm-questions.json /explanation
+BEFORE: 正解は各ソースの要約（ソースガイド）と、ノートブック全体の概要だ。取り込み時に各ソースの要約（ソースガイド）と全体概要が用意され、内容把握や質問の起点になる。成果物の完全版や保証書が自動生成されるわけではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：追加直後は要約（ソースガイド）と概要で「中身の見取り図」ができる。
+AFTER:  正解は各ソースの要約（ソースガイド）と、ノートブック全体の概要だ。取り込み時に各ソースの要約（ソースガイド）と全体概要が用意され、内容把握や質問の起点になる。成果物の完全版や保証書が自動生成されるわけではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：追加直後は要約（ソースガイド）と概要で「中身の見取り図」ができる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は調べたい内容を入力すると候補のWebソースを探して提示し、選んで取り込める。発見機能は候補を提示し、ユーザーが選んだものだけを取り込む。全件自動追加ではなく、取り込めば通常のソースとして引用対象になる。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ソース発見は「候補提示→選択→取り込み」。自動で全件は入らない。
+AFTER:  正解は調べたい内容を入力すると候補のWebソースを探して提示し、選んで取り込める。発見機能は候補を提示し、ユーザーが選んだものだけを取り込む。全件自動追加ではなく、取り込めば通常のソースとして引用対象になる。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ソース発見は「候補提示→選択→取り込み」。自動で全件は入らない。
+--- nlm-questions.json /explanation
+BEFORE: 正解は画像内の文字や内容が読み取られ、質問の根拠として使える。対応する画像形式では内容が読み取られ、根拠として利用できる。表示だけの素材ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：画像ソースも中身が根拠になる。対応形式はヘルプで確認する。
+AFTER:  正解は画像内の文字や内容が読み取られ、質問の根拠として使える。対応する画像形式では内容が読み取られ、根拠として利用できる。表示だけの素材ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：画像ソースも中身が根拠になる。対応形式はヘルプで確認する。
+--- nlm-questions.json /explanation
+BEFORE: 正解はテーマごとに根拠が分かれ、回答の焦点がぶれにくくなる。テーマ混在は回答の焦点をぼかす。分けることで根拠の範囲が明確になるが、上限が無効化されるわけではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ノートブック分割の利点は「根拠の分離」であり、上限回避ではない。
+AFTER:  正解はテーマごとに根拠が分かれ、回答の焦点がぶれにくくなる。テーマ混在は回答の焦点をぼかす。分けることで根拠の範囲が明確になるが、上限が無効化されるわけではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ノートブック分割の利点は「根拠の分離」であり、上限回避ではない。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソース全体の要約と、始めやすい質問の提案を示してくれる。ガイドは全体像の把握と質問の起点づくりを助ける。料金計算やアクセス履歴の画面ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ガイド＝全体要約＋質問候補。まず全体像をつかむ入口。
+AFTER:  正解はソース全体の要約と、始めやすい質問の提案を示してくれる。ガイドは全体像の把握と質問の起点づくりを助ける。料金計算やアクセス履歴の画面ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ガイド＝全体要約＋質問候補。まず全体像をつかむ入口。
+--- nlm-questions.json /explanation
+BEFORE: 正解はそのソースの要点を短時間で把握し、読む価値や使う場面を判断する。ソースガイドの要約は中身の見極めに使う。本文が消えた合図でも飾りでもない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ソース要約は「中身の見極め」と質問設計のための材料。
+AFTER:  正解はそのソースの要点を短時間で把握し、読む価値や使う場面を判断する。ソースガイドの要約は中身の見極めに使う。本文が消えた合図でも飾りでもない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ソース要約は「中身の見極め」と質問設計のための材料。
+--- nlm-questions.json /question
+BEFORE: NotebookLM を使い始めるにあたり、利用の入口として必要なものはどれか。専用ソフトの導入やクラウド基盤の構築は想定していない。
+AFTER:  Gemini Notebook（NotebookLM） を使い始めるにあたり、利用の入口として必要なものはどれか。専用ソフトの導入やクラウド基盤の構築は想定していない。
+--- nlm-questions.json /explanation
+BEFORE: 正解は2である。NotebookLM は Google アカウントでサインインして、Web ブラウザやモバイルアプリから利用する。0の Google Cloud プロジェクトや、1の専用ソフトは利用の前提ではない。3のように専用アプリだけに限られるわけでもない。覚えるポイント：利用の入口は Google アカウントである。
+AFTER:  正解は2である。Gemini Notebook（NotebookLM） は Google アカウントでサインインして、Web ブラウザやモバイルアプリから利用する。0の Google Cloud プロジェクトや、1の専用ソフトは利用の前提ではない。3のように専用アプリだけに限られるわけでもない。覚えるポイント：利用の入口は Google アカウントである。
+--- nlm-questions.json /explanation
+BEFORE: 正解は1である。NotebookLM は多言語に対応し、日本語のソースと日本語の質問でそのまま扱え、回答も日本語で得られる。0は音声概要という別機能の設定との取り違えであり、チャットの回答言語を決める要素ではない。2はソース形式との取り違えであり、取り込み形式は回答言語の決定要素ではない。3は共有や表示設定との取り違えであり、共有相手の設定が回答言語を左右する仕組みではない。
+AFTER:  正解は1である。Gemini Notebook（NotebookLM） は多言語に対応し、日本語のソースと日本語の質問でそのまま扱え、回答も日本語で得られる。0は音声概要という別機能の設定との取り違えであり、チャットの回答言語を決める要素ではない。2はソース形式との取り違えであり、取り込み形式は回答言語の決定要素ではない。3は共有や表示設定との取り違えであり、共有相手の設定が回答言語を左右する仕組みではない。
+--- nlm-questions.json /explanation
+BEFORE: 正解はその後のチャット回答とStudio生成で参照されるソースの範囲だ。チェックは参照範囲の指定であり、削除ではない。共有相手に強制されるものでもない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：チェック＝参照範囲。削除とは別物。 なお、ソースの種類や上限は更新で変わることがあるため、実務では公式ヘルプの最新案内もあわせて確かめる姿勢が大切だ。
+AFTER:  正解はその後のチャット回答とStudio生成で参照されるソースの範囲だ。チェックは参照範囲の指定であり、削除ではない。共有相手に強制されるものでもない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：チェック＝参照範囲。削除とは別物。 なお、ソースの種類や上限は更新で変わることがあるため、実務では公式ヘルプの最新案内もあわせて確かめる姿勢が大切だ。
+--- nlm-questions.json /explanation
+BEFORE: 正解はガイドの要約と提案質問を見て、ソースの全体像を把握する。まず全体像を把握してから質問や生成に進むのが効率的だ。いきなりの公開共有は適切ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：最初の一手は全体像の把握。共有や量産はその後。 なお、ソースの種類や上限は更新で変わることがあるため、実務では公式ヘルプの最新案内もあわせて確かめる姿勢が大切だ。
+AFTER:  正解はガイドの要約と提案質問を見て、ソースの全体像を把握する。まず全体像を把握してから質問や生成に進むのが効率的だ。いきなりの公開共有は適切ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：最初の一手は全体像の把握。共有や量産はその後。 なお、ソースの種類や上限は更新で変わることがあるため、実務では公式ヘルプの最新案内もあわせて確かめる姿勢が大切だ。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「PDFファイルとWebページのURLの両方を追加できる」と「GoogleドキュメントとGoogleスライドの両方を追加できる」の組み合わせだ。文書ファイルとURL、Googleドキュメントとスライドはいずれも標準的なソースだ。実行ファイルやアーカイブだけ、波形だけという組み合わせは誤りだ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：取り込めるソースの種類は文書・Web・Workspaceファイルなど幅広い。
+AFTER:  正解は「PDFファイルとWebページのURLの両方を追加できる」と「GoogleドキュメントとGoogleスライドの両方を追加できる」の組み合わせだ。文書ファイルとURL、Googleドキュメントとスライドはいずれも標準的なソースだ。実行ファイルやアーカイブだけ、波形だけという組み合わせは誤りだ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：取り込めるソースの種類は文書・Web・Workspaceファイルなど幅広い。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「各ソースの主題と要点の要約」と「ソースに含まれる主要なトピックの提示」の組み合わせだ。ソースガイドは主題・要点・トピックの把握に役立つ。個人情報や課金の見積もりは含まれない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：ソースガイド＝要点とトピックの見取り図。
+AFTER:  正解は「各ソースの主題と要点の要約」と「ソースに含まれる主要なトピックの提示」の組み合わせだ。ソースガイドは主題・要点・トピックの把握に役立つ。個人情報や課金の見積もりは含まれない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：ソースガイド＝要点とトピックの見取り図。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「元ドキュメントの更新が同期で反映される」と「手動で同期を促して最新化することもできる」の組み合わせだ。ドライブソースは自動・手動の同期で最新化できる。取り込み自体ができない、元が強制削除される、といったことはない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：ドライブソースは同期で鮮度を保てる。
+AFTER:  正解は「元ドキュメントの更新が同期で反映される」と「手動で同期を促して最新化することもできる」の組み合わせだ。ドライブソースは自動・手動の同期で最新化できる。取り込み自体ができない、元が強制削除される、といったことはない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：ドライブソースは同期で鮮度を保てる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は0と1の組み合わせである。ソース件数の上限と、質問回数や生成回数の上限はいずれもプランによって変わりうる代表例である。2のパスワード文字数はアカウント側の仕様であり、NotebookLM のプランとは無関係である。3の画面解像度は端末側の話であり、プランとは無関係である。覚えるポイント：上限類はプラン依存の代表例である。
+AFTER:  正解は0と1の組み合わせである。ソース件数の上限と、質問回数や生成回数の上限はいずれもプランによって変わりうる代表例である。2のパスワード文字数はアカウント側の仕様であり、Gemini Notebook（NotebookLM） のプランとは無関係である。3の画面解像度は端末側の話であり、プランとは無関係である。覚えるポイント：上限類はプラン依存の代表例である。
+--- nlm-questions.json /question
+BEFORE: 回答の根拠をその場で確かめながら読みたい。NotebookLM のチャット回答の大きな特徴はどれか。
+AFTER:  回答の根拠をその場で確かめながら読みたい。Gemini Notebook（NotebookLM） のチャット回答の大きな特徴はどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は0である。回答には根拠となったソース箇所を示すインラインの引用が付き、番号から該当箇所を確認できる点が信頼性確認の要である。1のように出典なしで完結する形式ではなく、2のように共有相手だけの表示でもない。3のように装飾としてランダムに付くものでもない。覚えるポイント：引用付き回答が NotebookLM の核である。
+AFTER:  正解は0である。回答には根拠となったソース箇所を示すインラインの引用が付き、番号から該当箇所を確認できる点が信頼性確認の要である。1のように出典なしで完結する形式ではなく、2のように共有相手だけの表示でもない。3のように装飾としてランダムに付くものでもない。覚えるポイント：引用付き回答が Gemini Notebook（NotebookLM） の核である。
+--- nlm-questions.json /explanation
+BEFORE: 正解は対応するソースの該当箇所が表示され、文脈を確認できる。引用クリックでソース本文の該当部分に飛び、前後関係を確認できる。共有設定や自動保存の操作ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：引用クリック＝根拠箇所の原文確認。ファクトチェックの基本動作。
+AFTER:  正解は対応するソースの該当箇所が表示され、文脈を確認できる。引用クリックでソース本文の該当部分に飛び、前後関係を確認できる。共有設定や自動保存の操作ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：引用クリック＝根拠箇所の原文確認。ファクトチェックの基本動作。
+--- nlm-questions.json /explanation
+BEFORE: 正解は回答を保存したメモは後から編集できない。保存メモは編集不可だ。自分の言葉でまとめたい場合は新規メモを書く。自動でソース化されることもない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：保存メモ＝編集不可。自分で書くメモとは性質が違う。
+AFTER:  正解は回答を保存したメモは後から編集できない。保存メモは編集不可だ。自分の言葉でまとめたい場合は新規メモを書く。自動でソース化されることもない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：保存メモ＝編集不可。自分で書くメモとは性質が違う。
+--- nlm-questions.json /explanation
+BEFORE: 正解はStudioパネルからメモを追加し、自由に記述・編集できる。手書きメモは自由に編集でき、複数作れる。ただしメモ自体は自動では根拠にならない（ソースに変換すると根拠になる）。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：手書きメモは編集自由。根拠化するには「ソースに変換」。
+AFTER:  正解はStudioパネルからメモを追加し、自由に記述・編集できる。手書きメモは自由に編集でき、複数作れる。ただしメモ自体は自動では根拠にならない（ソースに変換すると根拠になる）。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：手書きメモは編集自由。根拠化するには「ソースに変換」。
+--- nlm-questions.json /explanation
+BEFORE: 正解はそのメモが新しいソースになり、以降の質問の根拠に使える。「ソースに変換」でメモが根拠資料になる。全ノートブックへの自動共有などは起きない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：メモ→ソース変換で、自分のまとめも根拠として再利用できる。
+AFTER:  正解はそのメモが新しいソースになり、以降の質問の根拠に使える。「ソースに変換」でメモが根拠資料になる。全ノートブックへの自動共有などは起きない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：メモ→ソース変換で、自分のまとめも根拠として再利用できる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソースの内容に基づき、次に聞くとよい質問の候補を提示する。提案質問はソースの要点から作られ、掘り下げの入口になる。広告や課金とは無関係だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：提案質問＝ソース発の掘り下げ入口。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解はソースの内容に基づき、次に聞くとよい質問の候補を提示する。提案質問はソースの要点から作られ、掘り下げの入口になる。広告や課金とは無関係だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：提案質問＝ソース発の掘り下げ入口。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「〜を表にまとめて」と観点（列）を指定して質問する。チャットでも表形式の整理を依頼でき、観点を指定すると精度が上がる。Studioのデータ表とは別の手段として併用できる。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：チャットでも「観点＋表で」と頼める。データ表機能とは使い分け。
+AFTER:  正解は「〜を表にまとめて」と観点（列）を指定して質問する。チャットでも表形式の整理を依頼でき、観点を指定すると精度が上がる。Studioのデータ表とは別の手段として併用できる。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：チャットでも「観点＋表で」と頼める。データ表機能とは使い分け。
+--- nlm-questions.json /explanation
+BEFORE: 正解は回答の焦点や口調などのカスタム指示を与えられる。チャットには焦点・スタイル等のカスタム指示を設定できる。再学習や引用の無効化はできない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：カスタム指示＝焦点とスタイルの調整。再学習ではない。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解は回答の焦点や口調などのカスタム指示を与えられる。チャットには焦点・スタイル等のカスタム指示を設定できる。再学習や引用の無効化はできない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：カスタム指示＝焦点とスタイルの調整。再学習ではない。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソース全体の要約と、おすすめの質問の例だ。ガイドは全体要約と質問候補の提示が役割だ。履歴全文や権限・課金の一覧ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ガイドは「全体像＋次の一手」の提示が仕事。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解はソース全体の要約と、おすすめの質問の例だ。ガイドは全体要約と質問候補の提示が役割だ。履歴全文や権限・課金の一覧ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：ガイドは「全体像＋次の一手」の提示が仕事。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソース横断で共通点・相違点を引用付きで整理してもらえる。複数ソースを取り込む利点が横断比較だ。引用も付くし、公開設定が勝手に変わることもない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：横断比較こそ複数ソース化の価値。引用付きで整理できる。
+AFTER:  正解はソース横断で共通点・相違点を引用付きで整理してもらえる。複数ソースを取り込む利点が横断比較だ。引用も付くし、公開設定が勝手に変わることもない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：横断比較こそ複数ソース化の価値。引用付きで整理できる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は引用元の原文を確認し、質問の観点や範囲を変えて聞き直す。まず原文で検証し、聞き方を変えるのが対処だ。鵜呑みは禁物だし、作り直しや他者への修正依頼は正規手順ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：疑ったら原文確認→聞き直し。鵜呑み厳禁。
+AFTER:  正解は引用元の原文を確認し、質問の観点や範囲を変えて聞き直す。まず原文で検証し、聞き方を変えるのが対処だ。鵜呑みは禁物だし、作り直しや他者への修正依頼は正規手順ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：疑ったら原文確認→聞き直し。鵜呑み厳禁。
+--- nlm-questions.json /explanation
+BEFORE: 正解は対象（全体／特定ソース）と観点（目的・重要点）を指定する。対象と観点を指定すると目的に合った要約になる。長さ固定や引用なし、音声限定といった仕様ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：要約は「対象×観点」を指定して頼む。
+AFTER:  正解は対象（全体／特定ソース）と観点（目的・重要点）を指定する。対象と観点を指定すると目的に合った要約になる。長さ固定や引用なし、音声限定といった仕様ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：要約は「対象×観点」を指定して頼む。
+--- nlm-questions.json /explanation
+BEFORE: 正解はGoogleドキュメントやスプレッドシートへ書き出せる。メモはドキュメント／スプレッドシートへ書き出して活用できる。画面のみに閉じるわけではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：メモはDocs／Sheetsへ書き出して二次利用できる。
+AFTER:  正解はGoogleドキュメントやスプレッドシートへ書き出せる。メモはドキュメント／スプレッドシートへ書き出して活用できる。画面のみに閉じるわけではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：メモはDocs／Sheetsへ書き出して二次利用できる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は必要な情報がソースに含まれていない可能性だ。根拠主義のため、ソースに無い情報は出てこない。感情や疲労、色設定は原因にならない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：答えが出ない第一候補は「ソースに無い」。資料側を見直す。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解は必要な情報がソースに含まれていない可能性だ。根拠主義のため、ソースに無い情報は出てこない。感情や疲労、色設定は原因にならない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：答えが出ない第一候補は「ソースに無い」。資料側を見直す。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はチャットパネルのメニューから履歴削除を選ぶ。チャットパネル側のメニューから自分の履歴を消せる。ノートブック削除や全員同意は不要だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：履歴削除はチャットパネルのメニューから自分でできる。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解はチャットパネルのメニューから履歴削除を選ぶ。チャットパネル側のメニューから自分の履歴を消せる。ノートブック削除や全員同意は不要だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：履歴削除はチャットパネルのメニューから自分でできる。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は保存メモは編集できず、手書きメモは編集できる。編集可否が決定的な違いだ。どちらも自動ソース化はされない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：保存メモ＝固定、手書きメモ＝編集可。この違いを押さえる。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解は保存メモは編集できず、手書きメモは編集できる。編集可否が決定的な違いだ。どちらも自動ソース化はされない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：保存メモ＝固定、手書きメモ＝編集可。この違いを押さえる。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は各資料の要点を把握し、質問や精読の優先順位を決める。要約は入口の把握用だ。重要箇所は原文で確認する前提であり、保証付き成果物ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：要約は入口。重要判断は原文で裏取りする。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解は各資料の要点を把握し、質問や精読の優先順位を決める。要約は入口の把握用だ。重要箇所は原文で確認する前提であり、保証付き成果物ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：要約は入口。重要判断は原文で裏取りする。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は設定で回答の長さの傾向（簡潔／詳しく等）を調整できる場合がある。チャット設定で長さの傾向を指定できる場合がある。1文字単位の厳密固定ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：長さは「傾向」で調整するもの。厳密固定ではない。
+AFTER:  正解は設定で回答の長さの傾向（簡潔／詳しく等）を調整できる場合がある。チャット設定で長さの傾向を指定できる場合がある。1文字単位の厳密固定ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：長さは「傾向」で調整するもの。厳密固定ではない。
+--- nlm-questions.json /explanation
+BEFORE: 正解は目的・対象・形式（箇条書きや表など）を添えて質問する。目的・対象・形式の明示は意図伝達の基本だ。短さ至上主義ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：「目的＋対象＋形式」を添えるのが意図の伝わる質問。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解は目的・対象・形式（箇条書きや表など）を添えて質問する。目的・対象・形式の明示は意図伝達の基本だ。短さ至上主義ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：「目的＋対象＋形式」を添えるのが意図の伝わる質問。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はチャット履歴はユーザーごとに分かれ、他人の履歴は見えない。共有しても会話履歴は個人別だ。混ざったり公開されたり初期化されたりはしない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：共有ノートでもチャットは個人別・非公開。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解はチャット履歴はユーザーごとに分かれ、他人の履歴は見えない。共有しても会話履歴は個人別だ。混ざったり公開されたり初期化されたりはしない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：共有ノートでもチャットは個人別・非公開。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は回答をメモに保存すれば、表や引用の形式も保たれて残る。保存メモでは表やクリックできる引用も形式が保たれる。スクリーンショット必須ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：保存メモは表や引用の形式も保持する。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解は回答をメモに保存すれば、表や引用の形式も保たれて残る。保存メモでは表やクリックできる引用も形式が保たれる。スクリーンショット必須ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：保存メモは表や引用の形式も保持する。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はどのソースが根拠として選択されているか（チェック状態）だ。根拠範囲が分析の土台だ。作成日時やリンク文字列、表示色は分析結果を左右しない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：分析前に「根拠の範囲（チェック状態）」を確認する。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解はどのソースが根拠として選択されているか（チェック状態）だ。根拠範囲が分析の土台だ。作成日時やリンク文字列、表示色は分析結果を左右しない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：分析前に「根拠の範囲（チェック状態）」を確認する。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソースの質と範囲を見直し、次に質問の仕方を変える。根拠（ソース）が土台、次に聞き方だ。プランや名前、人数は直接の改善要因ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：改善の順序は「ソース→聞き方」。土台から直す。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解はソースの質と範囲を見直し、次に質問の仕方を変える。根拠（ソース）が土台、次に聞き方だ。プランや名前、人数は直接の改善要因ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：改善の順序は「ソース→聞き方」。土台から直す。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「ソースに基づく質問をチャットで投げられる」と「回答の引用をクリックして原文を確認できる」の組み合わせだ。チャットでの質問と、引用クリックによる原文確認は基本機能の両輪だ。音声入力限定やクリック不可は誤りだ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：質問と引用確認がチャットの基本。
+AFTER:  正解は「ソースに基づく質問をチャットで投げられる」と「回答の引用をクリックして原文を確認できる」の組み合わせだ。チャットでの質問と、引用クリックによる原文確認は基本機能の両輪だ。音声入力限定やクリック不可は誤りだ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：質問と引用確認がチャットの基本。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「回答をメモに保存できる」と「手書きのメモを追加できる」の組み合わせだ。保存メモと手書きメモの両方が使える。件数は複数作れ、自動通知の仕様でもない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：メモは保存と手書きの2系統。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、NotebookLMを使いこなすうえでの信頼の土台になる。
+AFTER:  正解は「回答をメモに保存できる」と「手書きのメモを追加できる」の組み合わせだ。保存メモと手書きメモの両方が使える。件数は複数作れ、自動通知の仕様でもない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：メモは保存と手書きの2系統。 なお、回答を鵜呑みにせず引用から原文を確かめる一手間が、Gemini Notebook（NotebookLM）を使いこなすうえでの信頼の土台になる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「引用番号から該当箇所へ飛んで文脈を読む」と「気になる記述は別のソースとも突き合わせる」の組み合わせだ。引用先の文脈確認と、別ソースとの突き合わせが検証の作法だ。引用＝無条件の正しさ、ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：引用は「確認の入口」であって免罪符ではない。
+AFTER:  正解は「引用番号から該当箇所へ飛んで文脈を読む」と「気になる記述は別のソースとも突き合わせる」の組み合わせだ。引用先の文脈確認と、別ソースとの突き合わせが検証の作法だ。引用＝無条件の正しさ、ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：引用は「確認の入口」であって免罪符ではない。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「回答の焦点（カスタム指示）を設定できる」と「回答の長さの傾向を指定できる」の組み合わせだ。焦点のカスタム指示や長さの傾向は設定対象だ。モデル乗り換えや引用オフはできない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：設定できるのは焦点と長さの傾向など。
+AFTER:  正解は「回答の焦点（カスタム指示）を設定できる」と「回答の長さの傾向を指定できる」の組み合わせだ。焦点のカスタム指示や長さの傾向は設定対象だ。モデル乗り換えや引用オフはできない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：設定できるのは焦点と長さの傾向など。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「自分のチャット履歴は他の共有相手には見えない」と「共有相手も自分のアカウントで同じソースに質問できる」の組み合わせだ。履歴は個人別に非公開で、共有相手も自分の立場で質問できる。オーナーの質問が全員に流れることはない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：共有しても会話は個人別、質問は各自可能。
+AFTER:  正解は「自分のチャット履歴は他の共有相手には見えない」と「共有相手も自分のアカウントで同じソースに質問できる」の組み合わせだ。履歴は個人別に非公開で、共有相手も自分の立場で質問できる。オーナーの質問が全員に流れることはない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：共有しても会話は個人別、質問は各自可能。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「提案質問を起点に論点を広げる」と「保存メモをソースに変換して次の分析の根拠にする」の組み合わせだ。提案質問の活用と、メモのソース化による分析の積み上げが効率化の道だ。毎回の作り直しや無検証の収集は逆効果だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：提案質問とメモのソース化で分析を積み上げる。
+AFTER:  正解は「提案質問を起点に論点を広げる」と「保存メモをソースに変換して次の分析の根拠にする」の組み合わせだ。提案質問の活用と、メモのソース化による分析の積み上げが効率化の道だ。毎回の作り直しや無検証の収集は逆効果だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：提案質問とメモのソース化で分析を積み上げる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソースをもとに音声・動画・スライド等の成果物を生成する場所だ。Studioは生成の工房だ。取り込みはソースパネル、権限管理は共有設定の役割だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：Studio＝成果物の生成パネル。左がソース、中央がチャット、右がStudio。
+AFTER:  正解はソースをもとに音声・動画・スライド等の成果物を生成する場所だ。Studioは生成の工房だ。取り込みはソースパネル、権限管理は共有設定の役割だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：Studio＝成果物の生成パネル。左がソース、中央がチャット、右がStudio。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソースの内容をAIホスト同士の対話形式などで聞ける音声に変換する。音声解説は資料を対話形式の音声に再構成する生成物だ。元音声の再生や文字だけの生成ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：音声解説＝資料を「聞く教材」に変換する機能。
+AFTER:  正解はソースの内容をAIホスト同士の対話形式などで聞ける音声に変換する。音声解説は資料を対話形式の音声に再構成する生成物だ。元音声の再生や文字だけの生成ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：音声解説＝資料を「聞く教材」に変換する機能。
+--- nlm-questions.json /explanation
+BEFORE: 正解はナレーションにスライド等のビジュアルを組み合わせた動画を生成する。動画解説は音声とビジュアルを組み合わせた生成物だ。単なる連結編集や外部ソフト必須ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：動画解説＝ナレーション＋ビジュアルの生成物。
+AFTER:  正解はナレーションにスライド等のビジュアルを組み合わせた動画を生成する。動画解説は音声とビジュアルを組み合わせた生成物だ。単なる連結編集や外部ソフト必須ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：動画解説＝ナレーション＋ビジュアルの生成物。
+--- nlm-questions.json /explanation
+BEFORE: 正解はクラシックやホワイトボード等のスタイルから雰囲気を選べる。動画解説には複数のビジュアルスタイルがある。内容の保証付き変更といった話ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：動画はスタイル選択が可能。内容はソース準拠が前提。
+AFTER:  正解はクラシックやホワイトボード等のスタイルから雰囲気を選べる。動画解説には複数のビジュアルスタイルがある。内容の保証付き変更といった話ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：動画はスタイル選択が可能。内容はソース準拠が前提。
+--- nlm-questions.json /explanation
+BEFORE: 正解は発表や共有に使えるプレゼン資料の形にソースを再構成する。スライドは複数枚の発表資料として再構成される。印刷専用や1枚だけ、という仕様ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：スライド＝発表資料への再構成。会議や共有の叩き台に。
+AFTER:  正解は発表や共有に使えるプレゼン資料の形にソースを再構成する。スライドは複数枚の発表資料として再構成される。印刷専用や1枚だけ、という仕様ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：スライド＝発表資料への再構成。会議や共有の叩き台に。
+--- nlm-questions.json /explanation
+BEFORE: 正解はカードの数や難易度、トピックを指定できる。カードも量・難易度・トピックを指定できる。固定10枚ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：カードも「量×難易度×トピック」を指定可能。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解はカードの数や難易度、トピックを指定できる。カードも量・難易度・トピックを指定できる。固定10枚ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：カードも「量×難易度×トピック」を指定可能。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はブリーフィング資料、学習ガイド、FAQ、カスタム形式などだ。レポートには目的別の形式があり、カスタム指示もできる。毎回同じ定型や表だけ、ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：レポートは目的別形式＋カスタム指示で作る。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解はブリーフィング資料、学習ガイド、FAQ、カスタム形式などだ。レポートには目的別の形式があり、カスタム指示もできる。毎回同じ定型や表だけ、ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：レポートは目的別形式＋カスタム指示で作る。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソースのトピックを階層的な図にし、ノードを展開して探索できる。マインドマップは対話的に展開できる階層図だ。静止画のみや操作不可ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：マインドマップ＝展開できる階層図。全体構造の把握に。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解はソースのトピックを階層的な図にし、ノードを展開して探索できる。マインドマップは対話的に展開できる階層図だ。静止画のみや操作不可ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：マインドマップ＝展開できる階層図。全体構造の把握に。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は要点を1枚の視覚的な図解にまとめ、向きや詳細度を選べる。インフォグラフィックは向きや詳細度を選んで1枚に要約する。縦長固定ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：インフォグラフィック＝1枚要約。向きと詳細度が調整点。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解は要点を1枚の視覚的な図解にまとめ、向きや詳細度を選べる。インフォグラフィックは向きや詳細度を選んで1枚に要約する。縦長固定ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：インフォグラフィック＝1枚要約。向きと詳細度が調整点。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はGoogleスプレッドシートへ書き出して加工できる。データ表はSheetsへ出して並べ替えや加工ができる。表示のみに閉じない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：データ表はSheetsへ書き出して育てる。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解はGoogleスプレッドシートへ書き出して加工できる。データ表はSheetsへ出して並べ替えや加工ができる。表示のみに閉じない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：データ表はSheetsへ書き出して育てる。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は生成時に選択されているソース（チェック状態）が土台になる。生成もグラウンディングが原則で、選択中ソースが土台だ。履歴だけやWeb全体ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：生成の前に「根拠の範囲」を確認するのが作法。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解は生成時に選択されているソース（チェック状態）が土台になる。生成もグラウンディングが原則で、選択中ソースが土台だ。履歴だけやWeb全体ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：生成の前に「根拠の範囲」を確認するのが作法。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は焦点や形式を変えて、同じ種類でも複数生成して残せる。焦点を変えた複数生成が可能で、消えることもない。種類ごとの1つ制限ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数生成OK。焦点違いの版を使い分けられる。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解は焦点や形式を変えて、同じ種類でも複数生成して残せる。焦点を変えた複数生成が可能で、消えることもない。種類ごとの1つ制限ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数生成OK。焦点違いの版を使い分けられる。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はカスタマイズ（指示文）で扱ってほしい主題や観点を指定する。指示文での焦点指定が正規の方法だ。削除やタイトル変更、申請は不要だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：焦点変更はカスタマイズ指示文で。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解はカスタマイズ（指示文）で扱ってほしい主題や観点を指定する。指示文での焦点指定が正規の方法だ。削除やタイトル変更、申請は不要だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：焦点変更はカスタマイズ指示文で。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は種類によって異なり、動画などは比較的時間がかかる。マップ等の即時系と、動画等の時間のかかる系がある。時間がかかる＝失敗ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：生成時間は種類次第。動画は長めと見込んでおく。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解は種類によって異なり、動画などは比較的時間がかかる。マップ等の即時系と、動画等の時間のかかる系がある。時間がかかる＝失敗ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：生成時間は種類次第。動画は長めと見込んでおく。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は種類に応じた形式でダウンロードし、外部でも活用できる。音声やスライド、表などは形式に応じて保存できる。持ち出しで消えることもない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：生成物はダウンロードして二次利用できる。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解は種類に応じた形式でダウンロードし、外部でも活用できる。音声やスライド、表などは形式に応じて保存できる。持ち出しで消えることもない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：生成物はダウンロードして二次利用できる。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解はクイズとフラッシュカードで理解と暗記を回す。理解確認（クイズ）と暗記反復（カード）の組み合わせが試験対策の王道だ。単独の眺めるだけでは定着しない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：試験対策はクイズ×カードの回転が基本。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解はクイズとフラッシュカードで理解と暗記を回す。理解確認（クイズ）と暗記反復（カード）の組み合わせが試験対策の王道だ。単独の眺めるだけでは定着しない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：試験対策はクイズ×カードの回転が基本。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は全体像を示すマインドマップや、聞いて把握する音声解説だ。導入は俯瞰（マップ）と耳からの把握（音声）が向く。いきなりの精読や暗記は負荷が高すぎる。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：導入は俯瞰と音声から。精読はその次。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解は全体像を示すマインドマップや、聞いて把握する音声解説だ。導入は俯瞰（マップ）と耳からの把握（音声）が向く。いきなりの精読や暗記は負荷が高すぎる。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：導入は俯瞰と音声から。精読はその次。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は構成や観点を自分の指示文で指定して文書化する。カスタムレポートは構成・観点を指示できる。文字数だけや英語必須ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：カスタムレポート＝構成と観点を自分で設計する。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+AFTER:  正解は構成や観点を自分の指示文で指定して文書化する。カスタムレポートは構成・観点を指示できる。文字数だけや英語必須ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：カスタムレポート＝構成と観点を自分で設計する。 なお、どの生成物でも土台は選択中のソースだ。生成前に根拠の範囲を確かめることが、成果物の質を安定させる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「音声解説と動画解説の両方を生成できる」と「クイズとフラッシュカードの両方を生成できる」の組み合わせだ。音声・動画・クイズ・カードはいずれもStudioの生成対象だ。単独機能だけではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：Studioは多種類の生成ができる。
+AFTER:  正解は「音声解説と動画解説の両方を生成できる」と「クイズとフラッシュカードの両方を生成できる」の組み合わせだ。音声・動画・クイズ・カードはいずれもStudioの生成対象だ。単独機能だけではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：Studioは多種類の生成ができる。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「焦点を当てる主題やトピックの指定」と「クイズやカードの難易度の指定」の組み合わせだ。主題の指定や難易度の指定はカスタマイズの範囲だ。声優指名や他人のノート参照はできない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：カスタマイズは主題・難易度などが対象。
+AFTER:  正解は「焦点を当てる主題やトピックの指定」と「クイズやカードの難易度の指定」の組み合わせだ。主題の指定や難易度の指定はカスタマイズの範囲だ。声優指名や他人のノート参照はできない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：カスタマイズは主題・難易度などが対象。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「耳で学びたいときは音声解説が向く」と「全体構造の把握にはマインドマップが向く」の組み合わせだ。音声は耳学習、マップは構造把握に向く。数値比較はデータ表、暗記反復はカードが本命だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：目的に合った生成物を選ぶのが活用の鍵。
+AFTER:  正解は「耳で学びたいときは音声解説が向く」と「全体構造の把握にはマインドマップが向く」の組み合わせだ。音声は耳学習、マップは構造把握に向く。数値比較はデータ表、暗記反復はカードが本命だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：目的に合った生成物を選ぶのが活用の鍵。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「複数資料からの項目比較を表に整理する」と「散在する数値や仕様を観点ごとに抽出する」の組み合わせだ。データ表は比較と抽出の構造化に向く。物語要約や音声化は別の生成物の領分だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：データ表は比較・抽出の構造化が本領。
+AFTER:  正解は「複数資料からの項目比較を表に整理する」と「散在する数値や仕様を観点ごとに抽出する」の組み合わせだ。データ表は比較と抽出の構造化に向く。物語要約や音声化は別の生成物の領分だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：データ表は比較・抽出の構造化が本領。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「クイズは選択式などで理解度を測る」と「フラッシュカードは表裏で暗記を反復する」の組み合わせだ。クイズは理解度測定、カードは暗記反復が役割だ。音声のみや共有専用ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：測る＝クイズ、覚える＝カード。
+AFTER:  正解は「クイズは選択式などで理解度を測る」と「フラッシュカードは表裏で暗記を反復する」の組み合わせだ。クイズは理解度測定、カードは暗記反復が役割だ。音声のみや共有専用ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：測る＝クイズ、覚える＝カード。
+--- nlm-questions.json /explanation
+BEFORE: 正解は共有設定から相手を招待するか、リンクで共有する。共有は招待／リンクで行う。ファイル添付の送付や全世界公開が基本ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：共有は招待・リンクで。公開範囲は設定次第。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は共有設定から相手を招待するか、リンクで共有する。共有は招待／リンクで行う。ファイル添付の送付や全世界公開が基本ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：共有は招待・リンクで。公開範囲は設定次第。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソースや生成物を見て、チャットで質問することができる。閲覧者は見る・聞く（質問する）立場だ。編集や権限変更、削除はできない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：閲覧者＝見る＋質問する。編集はできない。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解はソースや生成物を見て、チャットで質問することができる。閲覧者は見る・聞く（質問する）立場だ。編集や権限変更、削除はできない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：閲覧者＝見る＋質問する。編集はできない。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解はソースの追加やメモの作成など、内容の編集ができる。編集者は内容づくりに参加できるが、所有権やアカウント、課金の管理はできない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：編集者＝内容の編集が可能。所有権までは持たない。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解はソースの追加やメモの作成など、内容の編集ができる。編集者は内容づくりに参加できるが、所有権やアカウント、課金の管理はできない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：編集者＝内容の編集が可能。所有権までは持たない。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解はチャット履歴はユーザーごとに保持され、非公開だからだ。履歴は個人別に保持される。統一されたり保存されなかったりするわけではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：共有ノートでも会話は個人別。これが共同利用の安心材料。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解はチャット履歴はユーザーごとに保持され、非公開だからだ。履歴は個人別に保持される。統一されたり保存されなかったりするわけではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：共有ノートでも会話は個人別。これが共同利用の安心材料。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解はリンクを知る人がアクセスできる範囲になるため、配布先を管理する。リンク共有は手軽な反面、リンクの流通範囲がそのままアクセス範囲になる。配布管理が重要だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：リンク共有は便利だが「リンク＝鍵」。配布先を管理する。
+AFTER:  正解はリンクを知る人がアクセスできる範囲になるため、配布先を管理する。リンク共有は手軽な反面、リンクの流通範囲がそのままアクセス範囲になる。配布管理が重要だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：リンク共有は便利だが「リンク＝鍵」。配布先を管理する。
+--- nlm-questions.json /explanation
+BEFORE: 正解は共有設定から相手のアクセスを取り消す（削除する）だ。共有設定から個別にアクセスを外せる。ノートブック削除や相手の同意は不要だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：アクセス取消は共有設定から個別にできる。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は共有設定から相手のアクセスを取り消す（削除する）だ。共有設定から個別にアクセスを外せる。ノートブック削除や相手の同意は不要だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：アクセス取消は共有設定から個別にできる。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /question
+BEFORE: 学校や会社の組織アカウントで NotebookLM を使う場面である。個人アカウントとの違いとして注意すべき点はどれか。
+AFTER:  学校や会社の組織アカウントで Gemini Notebook（NotebookLM） を使う場面である。個人アカウントとの違いとして注意すべき点はどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は利用者のデータをモデルのトレーニングに使わない方針が案内されている。NotebookLMでは、ユーザーのデータをトレーニングに使用しない旨が公式に案内されている。自動公開などはされない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：データは学習に使われない方針。詳細は公式のプライバシー案内を確認。
+AFTER:  正解は利用者のデータをモデルのトレーニングに使わない方針が案内されている。Gemini Notebook（NotebookLM）では、ユーザーのデータをトレーニングに使用しない旨が公式に案内されている。自動公開などはされない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：データは学習に使われない方針。詳細は公式のプライバシー案内を確認。
+--- nlm-questions.json /explanation
+BEFORE: 正解は会議資料や議事録を入れて、決定事項や担当を横断検索する。会議・業務資料の横断検索は代表的な活用だ。個人メモ限定や業務禁止ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：活用の幅は広い。会議・調査・学習が三大用途。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は会議資料や議事録を入れて、決定事項や担当を横断検索する。会議・業務資料の横断検索は代表的な活用だ。個人メモ限定や業務禁止ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：活用の幅は広い。会議・調査・学習が三大用途。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解は外出先でもノートブックの確認や音声解説の再生などができる。モバイルアプリで確認・再生ができ、移動時間を学習に使える。自動共有などはされない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：モバイルは「聞く・確認する」の相棒。移動学習に。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は外出先でもノートブックの確認や音声解説の再生などができる。モバイルアプリで確認・再生ができ、移動時間を学習に使える。自動共有などはされない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：モバイルは「聞く・確認する」の相棒。移動学習に。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解はテーマごとに分け、ソースを整理し、重要回答はメモに残す。分割・整理・保存が運用の型だ。詰め込みや聞き直し、鮮度無視は質を下げる。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：運用の型は「分ける・整理する・残す・更新する」。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解はテーマごとに分け、ソースを整理し、重要回答はメモに残す。分割・整理・保存が運用の型だ。詰め込みや聞き直し、鮮度無視は質を下げる。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：運用の型は「分ける・整理する・残す・更新する」。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解は最終確認は利用者側が行い、引用や原文で裏付けを取る。AI出力の最終確認は利用者の役割だ。他者やサポートが肩代わりするものではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：最終確認は利用者。共有しても責任は移らない。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は最終確認は利用者側が行い、引用や原文で裏付けを取る。AI出力の最終確認は利用者の役割だ。他者やサポートが肩代わりするものではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：最終確認は利用者。共有しても責任は移らない。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解は英語資料のノートブックで、回答や生成物を日本語に寄せる。出力言語の指定で、外国語資料でも自国語で学べる。ソースの上書きや他者への強制はされない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：出力言語は自分の画面・生成物に効く設定。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は英語資料のノートブックで、回答や生成物を日本語に寄せる。出力言語の指定で、外国語資料でも自国語で学べる。ソースの上書きや他者への強制はされない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：出力言語は自分の画面・生成物に効く設定。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解は上限到達やソースの状態を確認し、時間をおいて再試行する。まず上限とソース状態の確認が初動だ。削除や初期化は初動ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：トラブル初動は「上限・ソース状態」の確認。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は上限到達やソースの状態を確認し、時間をおいて再試行する。まず上限とソース状態の確認が初動だ。削除や初期化は初動ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：トラブル初動は「上限・ソース状態」の確認。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /question
+BEFORE: 同僚に NotebookLM の全体像を一言で伝える場面である。位置づけとして最も適切なものはどれか。
+AFTER:  同僚に Gemini Notebook（NotebookLM） の全体像を一言で伝える場面である。位置づけとして最も適切なものはどれか。
+--- nlm-questions.json /question
+BEFORE: 資格勉強で、教材の読み解きと問題演習の両方を行いたい。本学習アプリと NotebookLM を併用する型はどれか。
+AFTER:  資格勉強で、教材の読み解きと問題演習の両方を行いたい。本学習アプリと Gemini Notebook（NotebookLM） を併用する型はどれか。
+--- nlm-questions.json /choices
+BEFORE: NotebookLM で資料を読み解き、学習アプリの問題演習で定着させる型
+AFTER:  Gemini Notebook（NotebookLM） で資料を読み解き、学習アプリの問題演習で定着させる型
+--- nlm-questions.json /choices
+BEFORE: NotebookLM は試験勉強には使えない前提の型
+AFTER:  Gemini Notebook（NotebookLM） は試験勉強には使えない前提の型
+--- nlm-questions.json /explanation
+BEFORE: 正解は1である。資料の読み解きを NotebookLM が担い、問題演習による定着を学習アプリが担う分担が併用の型である。0のように一方だけが推奨されるわけではなく、2のように記録が競合して消える仕組みもない。3のように試験勉強への利用が禁じられるものでもない。覚えるポイント：読む作業は NotebookLM、解く作業は学習アプリである。
+AFTER:  正解は1である。資料の読み解きを Gemini Notebook（NotebookLM） が担い、問題演習による定着を学習アプリが担う分担が併用の型である。0のように一方だけが推奨されるわけではなく、2のように記録が競合して消える仕組みもない。3のように試験勉強への利用が禁じられるものでもない。覚えるポイント：読む作業は Gemini Notebook（NotebookLM）、解く作業は学習アプリである。
+--- nlm-questions.json /explanation
+BEFORE: 正解は要点や結論をメモに残すと、共有メンバーの理解が揃いやすい。メモは共有の文脈づくりに役立つ。見えない前提や根拠の自動置換、無断公開はない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：メモはチームの「共通理解」を作る道具。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は要点や結論をメモに残すと、共有メンバーの理解が揃いやすい。メモは共有の文脈づくりに役立つ。見えない前提や根拠の自動置換、無断公開はない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：メモはチームの「共通理解」を作る道具。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解は所属組織のポリシーと公式のプライバシー案内を確認して判断する。迷ったらポリシー確認が原則だ。とりあえず投入や広く配布、個人判断優先は危険だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：迷ったら「組織ポリシー×公式案内」で判断する。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+AFTER:  正解は所属組織のポリシーと公式のプライバシー案内を確認して判断する。迷ったらポリシー確認が原則だ。とりあえず投入や広く配布、個人判断優先は危険だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：迷ったら「組織ポリシー×公式案内」で判断する。 なお、共有やプランの仕様は更新で変わることがあるため、重要な場面では公式案内と組織のルールをその都度確かめること。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「閲覧者は内容を見て質問できる立場」と「編集者はソース追加などの編集ができる立場」の組み合わせだ。閲覧者と編集者ではできることが異なり、権限は後から変更できる。差がない・変更不可は誤りだ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：権限は閲覧者＜編集者、後から変更も可能。
+AFTER:  正解は「閲覧者は内容を見て質問できる立場」と「編集者はソース追加などの編集ができる立場」の組み合わせだ。閲覧者と編集者ではできることが異なり、権限は後から変更できる。差がない・変更不可は誤りだ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：権限は閲覧者＜編集者、後から変更も可能。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「自分のチャット履歴」と「自分のメモのうち個人的な下書きの扱い」の組み合わせだ。履歴は個人別のままだ。統合や設定統一はされない。下書き的な個人的メモの扱いも共有と直結しない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：共有で混ざらないもの＝個人の履歴。
+AFTER:  正解は「自分のチャット履歴」と「自分のメモのうち個人的な下書きの扱い」の組み合わせだ。履歴は個人別のままだ。統合や設定統一はされない。下書き的な個人的メモの扱いも共有と直結しない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：共有で混ざらないもの＝個人の履歴。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「ノートブックやソースの上限数」と「生成機能の1日あたりの回数上限」の組み合わせだ。上限数と回数はプランで変わる。正確さの保証や所有権の帰属はプランでは変わらない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：プランで変わるのは上限と回数。
+AFTER:  正解は「ノートブックやソースの上限数」と「生成機能の1日あたりの回数上限」の組み合わせだ。上限数と回数はプランで変わる。正確さの保証や所有権の帰属はプランでは変わらない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：プランで変わるのは上限と回数。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「生成物をダウンロードして配る」と「メモをドキュメントへ書き出して配る」の組み合わせだ。ダウンロードと書き出しが配布の手段だ。全面禁止や相手の作成必須ではない。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：配布はダウンロードと書き出しの二本立て。
+AFTER:  正解は「生成物をダウンロードして配る」と「メモをドキュメントへ書き出して配る」の組み合わせだ。ダウンロードと書き出しが配布の手段だ。全面禁止や相手の作成必須ではない。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：配布はダウンロードと書き出しの二本立て。
+--- nlm-questions.json /explanation
+BEFORE: 正解は「共有範囲は必要最小限に保つ」と「不要になったアクセスは取り消す」の組み合わせだ。最小権限とアクセスの棚卸しが安全運用の基本だ。全員配布や全員編集者は逆だ。他の選択肢は、NotebookLMの実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：安全運用は最小権限＋定期的な取り消し。
+AFTER:  正解は「共有範囲は必要最小限に保つ」と「不要になったアクセスは取り消す」の組み合わせだ。最小権限とアクセスの棚卸しが安全運用の基本だ。全員配布や全員編集者は逆だ。他の選択肢は、Gemini Notebook（NotebookLM）の実際の仕様や推奨される使い方とは異なる内容だ。覚えるポイント：複数選択：安全運用は最小権限＋定期的な取り消し。
+--- nlm-questions.json /choices
+BEFORE: Gemini Notebook（旧 NotebookLM）のノートに資料を入れ、チャットで問う
+AFTER:  Gemini Notebook（NotebookLM）（旧 NotebookLM）のノートに資料を入れ、チャットで問う
+--- nlm-questions.json /explanation
+BEFORE: 正解は2である。Gemini Notebook は利用者が入れたソースを根拠に、引用付きで回答する。手持ち資料の精読はこの形が合う。0の Deep Research は Web からの新規収集が本体であり、手元資料の精読とは役割が異なる。1の通常チャットはソースに根拠を置かない。3の Gems は指示を固定する仕組みであり、資料群を根拠に引用で検証する場ではない。覚えるポイント：手持ち資料に根ざす読解はノート、広く集めるのは Deep Research である。
+AFTER:  正解は2である。Gemini Notebook（NotebookLM） は利用者が入れたソースを根拠に、引用付きで回答する。手持ち資料の精読はこの形が合う。0の Deep Research は Web からの新規収集が本体であり、手元資料の精読とは役割が異なる。1の通常チャットはソースに根拠を置かない。3の Gems は指示を固定する仕組みであり、資料群を根拠に引用で検証する場ではない。覚えるポイント：手持ち資料に根ざす読解はノート、広く集めるのは Deep Research である。
+--- nlm-questions.json /question
+BEFORE: Gemini Notebook の中で Deep Research を使う場合、その入口はどこか。
+AFTER:  Gemini Notebook（NotebookLM） の中で Deep Research を使う場合、その入口はどこか。
+--- nlm-questions.json /question
+BEFORE: Gemini Enterprise の Deep Research が根拠とする範囲はどれか。
+AFTER:  Gemini Enterprise（Google Agentspace） の Deep Research が根拠とする範囲はどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は1である。Gemini Enterprise の Deep Research は、アプリがインデックスした内部情報を主な根拠とし、Web 検索が有効ならその結果も併せて使う。0と2は範囲が狭すぎ、3はノートの根拠範囲との混同である。覚えるポイント：Enterprise 版は組織内データに届く点が個人向けと異なる。
+AFTER:  正解は1である。Gemini Enterprise（Google Agentspace） の Deep Research は、アプリがインデックスした内部情報を主な根拠とし、Web 検索が有効ならその結果も併せて使う。0と2は範囲が狭すぎ、3はノートの根拠範囲との混同である。覚えるポイント：Enterprise 版は組織内データに届く点が個人向けと異なる。
+--- nlm-questions.json /choices
+BEFORE: Gemini Enterprise の Deep Research
+AFTER:  Gemini Enterprise（Google Agentspace） の Deep Research
+--- nlm-questions.json /explanation
+BEFORE: 正解は3である。組織のインデックス済みデータに届くのは Gemini Enterprise の Deep Research である。0の個人向けは社内データに届かない。1は候補集めまでで、横断調査とレポート化の道具ではない。2は既存ソースの変換であり調査ではない。覚えるポイント：組織内情報の調査は Enterprise の領分である。
+AFTER:  正解は3である。組織のインデックス済みデータに届くのは Gemini Enterprise（Google Agentspace） の Deep Research である。0の個人向けは社内データに届かない。1は候補集めまでで、横断調査とレポート化の道具ではない。2は既存ソースの変換であり調査ではない。覚えるポイント：組織内情報の調査は Enterprise の領分である。
+--- nlm-questions.json /explanation
+BEFORE: 正解は1である。この説明は Gemini Notebook ヘルプにおける Deep Research の位置づけそのものである。0の Fast Research は候補の一覧を返すまでである。2のソースガイドは既存ソースの要約、3はソースの整理機能であり、いずれも Web の新規調査ではない。覚えるポイント：大規模な巡回とレポート化は Deep Research の定義である。
+AFTER:  正解は1である。この説明は Gemini Notebook（NotebookLM） ヘルプにおける Deep Research の位置づけそのものである。0の Fast Research は候補の一覧を返すまでである。2のソースガイドは既存ソースの要約、3はソースの整理機能であり、いずれも Web の新規調査ではない。覚えるポイント：大規模な巡回とレポート化は Deep Research の定義である。
+--- nlm-questions.json /choices
+BEFORE: Gemini Enterprise の検索で組織内を探す
+AFTER:  Gemini Enterprise（Google Agentspace） の検索で組織内を探す
+--- nlm-questions.json /choices
+BEFORE: Gemini Enterprise の Deep Research で社内データと Web を併せて調べる
+AFTER:  Gemini Enterprise（Google Agentspace） の Deep Research で社内データと Web を併せて調べる
+--- nlm-questions.json /explanation
+BEFORE: 正解は2である。社内のインデックス済みデータと Web の双方に届くのは Gemini Enterprise の Deep Research である。0は社内データに届かない。1は公開情報の新規収集を欠く。3は候補集めまでで、社内データにも届かない。覚えるポイント：根拠の所在に合わせて調査の道具を選ぶ。
+AFTER:  正解は2である。社内のインデックス済みデータと Web の双方に届くのは Gemini Enterprise（Google Agentspace） の Deep Research である。0は社内データに届かない。1は公開情報の新規収集を欠く。3は候補集めまでで、社内データにも届かない。覚えるポイント：根拠の所在に合わせて調査の道具を選ぶ。
+--- nlm-questions.json /question
+BEFORE: Gemini アプリで作成したノートと Gemini Notebook（旧 NotebookLM）の関係として、正しいものはどれか。
+AFTER:  Gemini アプリで作成したノートと Gemini Notebook（NotebookLM）（旧 NotebookLM）の関係として、正しいものはどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は2である。Gemini アプリのノートブックと Gemini Notebook のノートは同じものであり、追加したソースや変更は自動で同期される。0と1は連携の実態に反し、3は方向を誤っている。覚えるポイント：入口は2つでも、ノートは1つである。
+AFTER:  正解は2である。Gemini アプリのノートブックと Gemini Notebook（NotebookLM） のノートは同じものであり、追加したソースや変更は自動で同期される。0と1は連携の実態に反し、3は方向を誤っている。覚えるポイント：入口は2つでも、ノートは1つである。
+--- nlm-questions.json /choices
+BEFORE: ノートは Gemini Notebook でしか開けない
+AFTER:  ノートは Gemini Notebook（NotebookLM） でしか開けない
+--- nlm-questions.json /explanation
+BEFORE: 正解は1である。ノートは Gemini アプリと Gemini Notebook の双方から扱え、Gemini アプリ側では通常の対話の流れの中でノートの文脈を使える。0と3は入口の理解として誤りであり、2のような不利益もない。覚えるポイント：ノートは両アプリから開ける。
+AFTER:  正解は1である。ノートは Gemini アプリと Gemini Notebook（NotebookLM） の双方から扱え、Gemini アプリ側では通常の対話の流れの中でノートの文脈を使える。0と3は入口の理解として誤りであり、2のような不利益もない。覚えるポイント：ノートは両アプリから開ける。
+--- nlm-questions.json /choices
+BEFORE: Gemini Notebook の Studio
+AFTER:  Gemini Notebook（NotebookLM） の Studio
+--- nlm-questions.json /explanation
+BEFORE: 正解は0である。動画概要やインフォグラフィックなどの Studio 成果物の生成は、Gemini Notebook 側の機能である。Gemini アプリで始めたノートも、同期されているため Notebook 側でそのまま生成に進める。1から3は生成の場ではない。覚えるポイント：成果物の生成は Notebook の Studio が担う。
+AFTER:  正解は0である。動画概要やインフォグラフィックなどの Studio 成果物の生成は、Gemini Notebook（NotebookLM） 側の機能である。Gemini アプリで始めたノートも、同期されているため Notebook 側でそのまま生成に進める。1から3は生成の場ではない。覚えるポイント：成果物の生成は Notebook の Studio が担う。
+--- nlm-questions.json /explanation
+BEFORE: 正解は3である。Gems は役割や手順などの指示を固定し、繰り返し同じ振る舞いで使えるようにしたカスタム版 Gemini である。0はノートブック、1は Deep Research、2は Gemini Enterprise の説明である。覚えるポイント：Gems が固定するのは振る舞いである。
+AFTER:  正解は3である。Gems は役割や手順などの指示を固定し、繰り返し同じ振る舞いで使えるようにしたカスタム版 Gemini である。0はノートブック、1は Deep Research、2は Gemini Enterprise（Google Agentspace） の説明である。覚えるポイント：Gems が固定するのは振る舞いである。
+--- nlm-questions.json /choices
+BEFORE: Gemini Enterprise で組織内を検索する
+AFTER:  Gemini Enterprise（Google Agentspace） で組織内を検索する
+--- nlm-questions.json /choices
+BEFORE: Gemini Enterprise のエージェント
+AFTER:  Gemini Enterprise（Google Agentspace） のエージェント
+--- nlm-questions.json /choices
+BEFORE: Gemini Notebook の Studio
+AFTER:  Gemini Notebook（NotebookLM） の Studio
+--- nlm-questions.json /question
+BEFORE: Gemini Enterprise の位置づけとして、正しいものはどれか。
+AFTER:  Gemini Enterprise（Google Agentspace） の位置づけとして、正しいものはどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は2である。Gemini Enterprise は組織の情報を横断して扱う基盤であり、検索や Deep Research などのエージェントがその上で働く。0は Gemini Notebook の話、1と3は無関係な説明である。覚えるポイント：Enterprise は組織全体を対象とする基盤である。
+AFTER:  正解は2である。Gemini Enterprise（Google Agentspace） は組織の情報を横断して扱う基盤であり、検索や Deep Research などのエージェントがその上で働く。0は Gemini Notebook（NotebookLM） の話、1と3は無関係な説明である。覚えるポイント：Enterprise は組織全体を対象とする基盤である。
+--- nlm-questions.json /question
+BEFORE: Gemini Enterprise と Gemini Notebook の分担として、正しいものはどれか。
+AFTER:  Gemini Enterprise（Google Agentspace） と Gemini Notebook（NotebookLM） の分担として、正しいものはどれか。
+--- nlm-questions.json /choices
+BEFORE: Gemini Enterprise で所在を探し、対象をノートブックに入れて精読する
+AFTER:  Gemini Enterprise（Google Agentspace） で所在を探し、対象をノートブックに入れて精読する
+--- nlm-questions.json /choices
+BEFORE: Gemini と Gemini Notebook の双方で共有され、そのノートの応答に効く
+AFTER:  Gemini と Gemini Notebook（NotebookLM） の双方で共有され、そのノートの応答に効く
+--- nlm-questions.json /question
+BEFORE: Gemini Notebook で作ったノートについて、正しいものはどれか。
+AFTER:  Gemini Notebook（NotebookLM） で作ったノートについて、正しいものはどれか。
+--- nlm-questions.json /question
+BEFORE: NotebookLM の現在の製品名はどれか。
+AFTER:  Gemini Notebook（NotebookLM） の現在の製品名はどれか。
+--- nlm-questions.json /choices
+BEFORE: Gemini Notebook
+AFTER:  Gemini Notebook（NotebookLM）
+--- nlm-questions.json /choices
+BEFORE: Gemini Enterprise
+AFTER:  Gemini Enterprise（Google Agentspace）
+--- nlm-questions.json /explanation
+BEFORE: 正解は0である。NotebookLM は Gemini Notebook へ改称された。1の Gemini Enterprise は組織向け基盤の別製品であり、2と3は実在しない名称である。覚えるポイント：現行名は Gemini Notebook、旧名は NotebookLM である。
+AFTER:  正解は0である。Gemini Notebook（NotebookLM） は Gemini Notebook（NotebookLM） へ改称された。1の Gemini Enterprise（Google Agentspace） は組織向け基盤の別製品であり、2と3は実在しない名称である。覚えるポイント：現行名は Gemini Notebook（NotebookLM）、旧名は Gemini Notebook（NotebookLM） である。
+--- nlm-questions.json /question
+BEFORE: Gemini Notebook の単体利用の核となる画面構成はどれか。
+AFTER:  Gemini Notebook（NotebookLM） の単体利用の核となる画面構成はどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は3である。Gemini Notebook は資料を入れるソース、根拠に基づいて問うチャット、成果物を作る Studio の3パネルで資料中心の作業が完結する構成である。0から2はいずれも他の製品の構成である。覚えるポイント：Notebook は資料を軸にした3パネル構成である。
+AFTER:  正解は3である。Gemini Notebook（NotebookLM） は資料を入れるソース、根拠に基づいて問うチャット、成果物を作る Studio の3パネルで資料中心の作業が完結する構成である。0から2はいずれも他の製品の構成である。覚えるポイント：Notebook は資料を軸にした3パネル構成である。
+--- nlm-questions.json /question
+BEFORE: 「Gemini アプリのノート」と「Gemini Notebook のノート」は別の保管場所に分かれている、という理解について正しいものはどれか。
+AFTER:  「Gemini アプリのノート」と「Gemini Notebook（NotebookLM） のノート」は別の保管場所に分かれている、という理解について正しいものはどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は1である。Gemini アプリのノートブックは個人アカウント向けの機能であり、職場や学校のアカウントは対象外と案内されている。組織での利用は Gemini Notebook や Enterprise 側の枠組みで考える。0、2、3はいずれも対象の理解として誤りである。覚えるポイント：入口ごとに対象アカウントが異なる。
+AFTER:  正解は1である。Gemini アプリのノートブックは個人アカウント向けの機能であり、職場や学校のアカウントは対象外と案内されている。組織での利用は Gemini Notebook（NotebookLM） や Enterprise 側の枠組みで考える。0、2、3はいずれも対象の理解として誤りである。覚えるポイント：入口ごとに対象アカウントが異なる。
+--- nlm-questions.json /question
+BEFORE: Gemini アプリと Gemini Notebook の連携について、正しいものをすべて選べ。
+AFTER:  Gemini アプリと Gemini Notebook（NotebookLM） の連携について、正しいものをすべて選べ。
+--- nlm-questions.json /explanation
+BEFORE: 正解は0と1の組み合わせである。ノートは両アプリで作成・編集でき、変更は自動で同期される。2は誤りで、手動の受け渡しは要らない。3も誤りで、Studio の生成は Gemini Notebook 側の役割である。覚えるポイント：連携の要点は、作成は両方、同期は自動、生成は Notebook である。
+AFTER:  正解は0と1の組み合わせである。ノートは両アプリで作成・編集でき、変更は自動で同期される。2は誤りで、手動の受け渡しは要らない。3も誤りで、Studio の生成は Gemini Notebook（NotebookLM） 側の役割である。覚えるポイント：連携の要点は、作成は両方、同期は自動、生成は Notebook である。
+--- nlm-questions.json /question
+BEFORE: Google Workspace で Gemini Notebook（旧 NotebookLM）を使う場合の、データ利用の原則として正しいものはどれか。
+AFTER:  Google Workspace で Gemini Notebook（NotebookLM）（旧 NotebookLM）を使う場合の、データ利用の原則として正しいものはどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は2である。Workspace の枠組みでは、NotebookLM はコアサービスとして扱われ、アップロードや質問、応答は人手レビューの対象にならず、モデルの学習にも使われないとされている。0、1、3はいずれもこの原則に反する。覚えるポイント：組織利用では学習利用なしが原則である。
+AFTER:  正解は2である。Workspace の枠組みでは、Gemini Notebook（NotebookLM） はコアサービスとして扱われ、アップロードや質問、応答は人手レビューの対象にならず、モデルの学習にも使われないとされている。0、1、3はいずれもこの原則に反する。覚えるポイント：組織利用では学習利用なしが原則である。
+--- nlm-questions.json /question
+BEFORE: Drive から取り込んだ資料が Gemini Notebook 内で保持される形について、正しい理解はどれか。
+AFTER:  Drive から取り込んだ資料が Gemini Notebook（NotebookLM） 内で保持される形について、正しい理解はどれか。
+--- nlm-questions.json /explanation
+BEFORE: 正解は0である。NotebookLM は Workspace の DLP と統合されておらず、取り込んだデータは Notebook 側にコピーとして保持される。既存統制の自動適用を前提にせず、投入可否は組織の管理責任として判断する。1と3は前提を肯定しており、2は理由が誤っている。覚えるポイント：統制は自動では引き継がれない。
+AFTER:  正解は0である。Gemini Notebook（NotebookLM） は Workspace の DLP と統合されておらず、取り込んだデータは Notebook 側にコピーとして保持される。既存統制の自動適用を前提にせず、投入可否は組織の管理責任として判断する。1と3は前提を肯定しており、2は理由が誤っている。覚えるポイント：統制は自動では引き継がれない。
+--- nlm-questions.json /question
+BEFORE: 学校で Gemini Notebook を使う際の前提として、正しいものはどれか。
+AFTER:  学校で Gemini Notebook（NotebookLM） を使う際の前提として、正しいものはどれか。
+--- nlm-questions.json /choices
+BEFORE: 管理者が Gemini Notebook へのアクセスを有効化している必要がある
+AFTER:  管理者が Gemini Notebook（NotebookLM） へのアクセスを有効化している必要がある
+--- nlm-questions.json /question
+BEFORE: 組織で Gemini Notebook を使う際の作法として、正しいものをすべて選べ。
+AFTER:  組織で Gemini Notebook（NotebookLM） を使う際の作法として、正しいものをすべて選べ。
+--- nlm-terms.json /term
+BEFORE: NotebookLM
+AFTER:  Gemini Notebook
+--- nlm-terms.json /definition
+BEFORE: 多数の Web サイトを自動で巡回して読み込み、引用付きの複数ページのレポートにまとめる調査機能。Gemini アプリと Gemini Notebook（旧 NotebookLM）の双方で使え、ノート内では結果を選んでソースとして取り込める。
+AFTER:  多数の Web サイトを自動で巡回して読み込み、引用付きの複数ページのレポートにまとめる調査機能。Gemini アプリと Gemini Notebook（NotebookLM）（旧 NotebookLM）の双方で使え、ノート内では結果を選んでソースとして取り込める。
+--- nlm-terms.json /term
+BEFORE: Gemini Enterprise の Deep Research
+AFTER:  Gemini Enterprise（Google Agentspace） の Deep Research
+--- nlm-terms.json /definition
+BEFORE: Gemini Enterprise の調査エージェント。アプリがインデックスした組織内のデータと、有効化されていれば Web の結果を根拠に、計画を立てて調査し、引用付きレポートを返す。
+AFTER:  Gemini Enterprise（Google Agentspace） の調査エージェント。アプリがインデックスした組織内のデータと、有効化されていれば Web の結果を根拠に、計画を立てて調査し、引用付きレポートを返す。
+--- nlm-terms.json /definition
+BEFORE: ソースが増えた際に、Gemini Notebook が話題ごとにラベル付けして整理する仕組み。手動でラベルの追加や変更もできる。
+AFTER:  ソースが増えた際に、Gemini Notebook（NotebookLM） が話題ごとにラベル付けして整理する仕組み。手動でラベルの追加や変更もできる。
+--- nlm-terms.json /term
+BEFORE: Gemini Notebook
+AFTER:  Gemini Notebook（NotebookLM）
+--- nlm-terms.json /definition
+BEFORE: NotebookLM の現在の製品名。自分で追加したソースを根拠に、引用付きで回答する AI リサーチアシスタントであり、公式ヘルプもこの名称に移行している。
+AFTER:  Gemini Notebook（NotebookLM） の現在の製品名。自分で追加したソースを根拠に、引用付きで回答する AI リサーチアシスタントであり、公式ヘルプもこの名称に移行している。
+--- nlm-terms.json /definition
+BEFORE: Gemini アプリの中で作成・編集できるノート。実体は Gemini Notebook のノートと同じであり、ソースや指示の変更は両アプリの間で自動で同期される。
+AFTER:  Gemini アプリの中で作成・編集できるノート。実体は Gemini Notebook（NotebookLM） のノートと同じであり、ソースや指示の変更は両アプリの間で自動で同期される。
+--- nlm-terms.json /definition
+BEFORE: Gemini アプリと Gemini Notebook の間で、ノートの変更が自動で反映される仕組み。手動の書き出しや読み込みは不要である。
+AFTER:  Gemini アプリと Gemini Notebook（NotebookLM） の間で、ノートの変更が自動で反映される仕組み。手動の書き出しや読み込みは不要である。
+--- nlm-terms.json /term
+BEFORE: Gemini Enterprise
+AFTER:  Gemini Enterprise（Google Agentspace）
+--- nlm-terms.json /definition
+BEFORE: 接続された組織のデータを横断して検索し、エージェントが働くための Google の基盤。組織全体から情報を見つけ出す側を担い、資料の精読を担う Gemini Notebook と分担する。
+AFTER:  接続された組織のデータを横断して検索し、エージェントが働くための Google の基盤。組織全体から情報を見つけ出す側を担い、資料の精読を担う Gemini Notebook（NotebookLM） と分担する。
+--- nlm-terms.json /definition
+BEFORE: 組織が持つ文書やシステムのデータを横断して探すこと。Gemini Enterprise の基盤が担う役割で、対象を絞った精読とは段階が異なる。
+AFTER:  組織が持つ文書やシステムのデータを横断して探すこと。Gemini Enterprise（Google Agentspace） の基盤が担う役割で、対象を絞った精読とは段階が異なる。
+--- nlm-terms.json /definition
+BEFORE: Gemini アプリでの対話を、Gemini Notebook のノートの文脈として使う接続。ノートは Gemini の会話からも扱え、両アプリの往来ができる。
+AFTER:  Gemini アプリでの対話を、Gemini Notebook（NotebookLM） のノートの文脈として使う接続。ノートは Gemini の会話からも扱え、両アプリの往来ができる。
+--- nlm-terms.json /definition
+BEFORE: ノートに集めたソースと、そのノートに設定した指示が作る応答の前提。Gemini アプリと Gemini Notebook の双方で共有され、入口によらず同じ前提で応答が返る。
+AFTER:  ノートに集めたソースと、そのノートに設定した指示が作る応答の前提。Gemini アプリと Gemini Notebook（NotebookLM） の双方で共有され、入口によらず同じ前提で応答が返る。
+--- nlm-terms.json /definition
+BEFORE: 組織で Gemini Notebook などを使うために、管理者がアクセスを有効化すること。教育版や企業版では、この設定が利用の前提になる。
+AFTER:  組織で Gemini Notebook（NotebookLM） などを使うために、管理者がアクセスを有効化すること。教育版や企業版では、この設定が利用の前提になる。

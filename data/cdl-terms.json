@@ -282,7 +282,7 @@
   "section": "S2"
  },
  {
-  "term": "Managed Service for Apache Spark",
+  "term": "Managed Service for Apache Spark（Dataproc）",
   "reading": "まねーじどさーびすふぉーあぱっちすぱーく",
   "definition": "Apache Sparkなどのオープンソースのデータ処理基盤をGoogle Cloudがマネージドで提供するサービス。旧Dataprocに相当し、大規模データ処理やETLに使われる。",
   "section": "S2"
@@ -336,7 +336,7 @@
   "section": "S3"
  },
  {
-  "term": "Gemini Enterprise Agent Platform",
+  "term": "Gemini Enterprise Agent Platform（Vertex AI）",
   "reading": "じぇみにえんたーぷらいずえーじぇんとぷらっとふぉーむ",
   "definition": "企業向けにAIエージェントの構築、運用、ガバナンスを行うためのGoogle Cloudのプラットフォーム。旧Vertex AIの後継として位置づけられる統合基盤。",
   "section": "S3"
@@ -366,9 +366,9 @@
   "section": "S3"
  },
  {
-  "term": "Agent Studio",
+  "term": "Agent Studio（Vertex AI Studio）",
   "reading": "えーじぇんとすたじお",
-  "definition": "Gemini Enterprise Agent Platform上でAIエージェントを視覚的に構築するための開発環境。コードを書かずにエージェントの流れを設計できる。",
+  "definition": "Gemini Enterprise Agent Platform（Vertex AI）上でAIエージェントを視覚的に構築するための開発環境。コードを書かずにエージェントの流れを設計できる。",
   "section": "S3"
  },
  {
@@ -540,7 +540,7 @@
   "section": "S4"
  },
  {
-  "term": "Cloud Run functions",
+  "term": "Cloud Run functions（Cloud Functions）",
   "reading": "くらうどらんふぁんくしょんず",
   "definition": "イベントに応じて小さな関数コードを実行するサーバーレスサービス。旧Cloud Functionsに相当し、ファイルアップロードなどのイベントを契機に処理を動かせる。",
   "section": "S4"

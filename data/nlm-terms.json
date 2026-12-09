@@ -1,6 +1,6 @@
 [
  {
-  "term": "NotebookLM",
+  "term": "Gemini Notebook",
   "definition": "自分で追加したソース（資料）を根拠に回答する、GoogleのAIリサーチアシスタント。回答に引用が付くのが特徴。",
   "section": "S1"
  },
@@ -426,7 +426,7 @@
  },
  {
   "term": "Deep Research",
-  "definition": "多数の Web サイトを自動で巡回して読み込み、引用付きの複数ページのレポートにまとめる調査機能。Gemini アプリと Gemini Notebook（旧 NotebookLM）の双方で使え、ノート内では結果を選んでソースとして取り込める。",
+  "definition": "多数の Web サイトを自動で巡回して読み込み、引用付きの複数ページのレポートにまとめる調査機能。Gemini アプリと Gemini Notebook（NotebookLM）（旧 NotebookLM）の双方で使え、ノート内では結果を選んでソースとして取り込める。",
   "section": "S5"
  },
  {
@@ -455,8 +455,8 @@
   "section": "S5"
  },
  {
-  "term": "Gemini Enterprise の Deep Research",
-  "definition": "Gemini Enterprise の調査エージェント。アプリがインデックスした組織内のデータと、有効化されていれば Web の結果を根拠に、計画を立てて調査し、引用付きレポートを返す。",
+  "term": "Gemini Enterprise（Google Agentspace） の Deep Research",
+  "definition": "Gemini Enterprise（Google Agentspace） の調査エージェント。アプリがインデックスした組織内のデータと、有効化されていれば Web の結果を根拠に、計画を立てて調査し、引用付きレポートを返す。",
   "section": "S5"
  },
  {
@@ -481,22 +481,22 @@
  },
  {
   "term": "ソースの自動ラベル",
-  "definition": "ソースが増えた際に、Gemini Notebook が話題ごとにラベル付けして整理する仕組み。手動でラベルの追加や変更もできる。",
+  "definition": "ソースが増えた際に、Gemini Notebook（NotebookLM） が話題ごとにラベル付けして整理する仕組み。手動でラベルの追加や変更もできる。",
   "section": "S5"
  },
  {
-  "term": "Gemini Notebook",
-  "definition": "NotebookLM の現在の製品名。自分で追加したソースを根拠に、引用付きで回答する AI リサーチアシスタントであり、公式ヘルプもこの名称に移行している。",
+  "term": "Gemini Notebook（NotebookLM）",
+  "definition": "Gemini Notebook（NotebookLM） の現在の製品名。自分で追加したソースを根拠に、引用付きで回答する AI リサーチアシスタントであり、公式ヘルプもこの名称に移行している。",
   "section": "S6"
  },
  {
   "term": "Gemini アプリのノートブック",
-  "definition": "Gemini アプリの中で作成・編集できるノート。実体は Gemini Notebook のノートと同じであり、ソースや指示の変更は両アプリの間で自動で同期される。",
+  "definition": "Gemini アプリの中で作成・編集できるノート。実体は Gemini Notebook（NotebookLM） のノートと同じであり、ソースや指示の変更は両アプリの間で自動で同期される。",
   "section": "S6"
  },
  {
   "term": "自動同期",
-  "definition": "Gemini アプリと Gemini Notebook の間で、ノートの変更が自動で反映される仕組み。手動の書き出しや読み込みは不要である。",
+  "definition": "Gemini アプリと Gemini Notebook（NotebookLM） の間で、ノートの変更が自動で反映される仕組み。手動の書き出しや読み込みは不要である。",
   "section": "S6"
  },
  {
@@ -520,13 +520,13 @@
   "section": "S6"
  },
  {
-  "term": "Gemini Enterprise",
-  "definition": "接続された組織のデータを横断して検索し、エージェントが働くための Google の基盤。組織全体から情報を見つけ出す側を担い、資料の精読を担う Gemini Notebook と分担する。",
+  "term": "Gemini Enterprise（Google Agentspace）",
+  "definition": "接続された組織のデータを横断して検索し、エージェントが働くための Google の基盤。組織全体から情報を見つけ出す側を担い、資料の精読を担う Gemini Notebook（NotebookLM） と分担する。",
   "section": "S6"
  },
  {
   "term": "組織内検索",
-  "definition": "組織が持つ文書やシステムのデータを横断して探すこと。Gemini Enterprise の基盤が担う役割で、対象を絞った精読とは段階が異なる。",
+  "definition": "組織が持つ文書やシステムのデータを横断して探すこと。Gemini Enterprise（Google Agentspace） の基盤が担う役割で、対象を絞った精読とは段階が異なる。",
   "section": "S6"
  },
  {
@@ -536,12 +536,12 @@
  },
  {
   "term": "Gemini チャット（ソース）",
-  "definition": "Gemini アプリでの対話を、Gemini Notebook のノートの文脈として使う接続。ノートは Gemini の会話からも扱え、両アプリの往来ができる。",
+  "definition": "Gemini アプリでの対話を、Gemini Notebook（NotebookLM） のノートの文脈として使う接続。ノートは Gemini の会話からも扱え、両アプリの往来ができる。",
   "section": "S6"
  },
  {
   "term": "ノート文脈",
-  "definition": "ノートに集めたソースと、そのノートに設定した指示が作る応答の前提。Gemini アプリと Gemini Notebook の双方で共有され、入口によらず同じ前提で応答が返る。",
+  "definition": "ノートに集めたソースと、そのノートに設定した指示が作る応答の前提。Gemini アプリと Gemini Notebook（NotebookLM） の双方で共有され、入口によらず同じ前提で応答が返る。",
   "section": "S6"
  },
  {
@@ -641,7 +641,7 @@
  },
  {
   "term": "管理者有効化",
-  "definition": "組織で Gemini Notebook などを使うために、管理者がアクセスを有効化すること。教育版や企業版では、この設定が利用の前提になる。",
+  "definition": "組織で Gemini Notebook（NotebookLM） などを使うために、管理者がアクセスを有効化すること。教育版や企業版では、この設定が利用の前提になる。",
   "section": "S8"
  },
  {

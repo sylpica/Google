@@ -2095,7 +2095,7 @@
    "メールの送受信を行うためのグループウェアの基盤"
   ],
   "answer": 2,
-  "explanation": "正解は、業務データと連携するAIエージェントを構築し運用するための基盤である。企業文脈を踏まえたエージェント活用の中核が、Gemini Enterprise Agent Platformの位置づけである。文書の保管と検索だけの基盤は対象が保管に限られ、条件に合わない。アクセス数の集計は分析専用であり、エージェントの構築基盤ではない。メールの送受信はグループウェアであり、エージェント基盤ではない。覚えるポイント：同プラットフォームは、業務連携エージェントの構築と運用の基盤である。",
+  "explanation": "正解は、業務データと連携するAIエージェントを構築し運用するための基盤である。企業文脈を踏まえたエージェント活用の中核が、Gemini Enterprise Agent Platform（Vertex AI）の位置づけである。文書の保管と検索だけの基盤は対象が保管に限られ、条件に合わない。アクセス数の集計は分析専用であり、エージェントの構築基盤ではない。メールの送受信はグループウェアであり、エージェント基盤ではない。覚えるポイント：同プラットフォームは、業務連携エージェントの構築と運用の基盤である。",
   "multi": false,
   "level": 2
  },
@@ -2110,7 +2110,7 @@
    "問い合わせ対応を担うエージェントを業務システムと連携させる用途"
   ],
   "answer": 3,
-  "explanation": "正解は、問い合わせ対応を担うエージェントを業務システムと連携させる用途である。文脈を踏まえた自動化が、Gemini Enterprise Agent Platformの用途に当たる。什器の配置図作成は移転事務であり、基盤の対象ではない。物理カードの勤怠管理はアナログな管理であり、対象ではない。紙台帳の車検管理も対象業務ではない。覚えるポイント：用途は、業務システムとつないだエージェント運用である。",
+  "explanation": "正解は、問い合わせ対応を担うエージェントを業務システムと連携させる用途である。文脈を踏まえた自動化が、Gemini Enterprise Agent Platform（Vertex AI）の用途に当たる。什器の配置図作成は移転事務であり、基盤の対象ではない。物理カードの勤怠管理はアナログな管理であり、対象ではない。紙台帳の車検管理も対象業務ではない。覚えるポイント：用途は、業務システムとつないだエージェント運用である。",
   "multi": false,
   "level": 1
  },
@@ -2164,23 +2164,23 @@
   "section": "S3",
   "question": "カスタムモデルを構築するための選択肢として適切なものはどれか。（2つ選択）",
   "choices": [
-   "AutoML on Agent Platform による自動化",
+   "AutoML on Agent Platform（Vertex AI） による自動化",
    "Cloud Translation API の翻訳機能だけを使う方法",
    "Vision API の既定ラベル機能だけを使う方法",
-   "Agent Studio on Agent Platform での構築支援"
+   "Agent Studio（Vertex AI Studio） on Agent Platform（Vertex AI） での構築支援"
   ],
   "answer": [
    0,
    3
   ],
-  "explanation": "正解はAutoML on Agent Platformによる自動化と、Agent Studio on Agent Platformでの構築支援だ。AutoMLは自社データからの学習工程を自動化し、Agent Studioは視覚的操作でエージェントやモデル活用の構築を支援する。一方、Cloud Translation APIの翻訳機能やVision APIの既定ラベル機能だけを使うのは事前構築済みAPIの利用であり、カスタムモデル構築には当たらない。覚えるポイント：カスタム構築の二本柱はAutoMLとAgent Studioだ。",
+  "explanation": "正解はAutoML on Agent Platform（Vertex AI）による自動化と、Agent Studio（Vertex AI Studio） on Agent Platform（Vertex AI）での構築支援だ。AutoMLは自社データからの学習工程を自動化し、Agent Studio（Vertex AI Studio）は視覚的操作でエージェントやモデル活用の構築を支援する。一方、Cloud Translation APIの翻訳機能やVision APIの既定ラベル機能だけを使うのは事前構築済みAPIの利用であり、カスタムモデル構築には当たらない。覚えるポイント：カスタム構築の二本柱はAutoMLとAgent Studio（Vertex AI Studio）だ。",
   "multi": true,
   "level": 2
  },
  {
   "id": "cdl-s3-042",
   "section": "S3",
-  "question": "自社の業務アプリケーションから、Gemini Enterprise Agent Platform上のモデルやエージェントを呼び出し、処理結果を業務フローに組み込みたい。管理画面の手操作だけでは要件を満たさない。この場合の考え方として正しいものはどれか。",
+  "question": "自社の業務アプリケーションから、Gemini Enterprise Agent Platform（Vertex AI）上のモデルやエージェントを呼び出し、処理結果を業務フローに組み込みたい。管理画面の手操作だけでは要件を満たさない。この場合の考え方として正しいものはどれか。",
   "choices": [
    "管理画面の手操作だけでしかモデルを利用できないという前提",
    "料金の請求情報や利用明細の取得だけにAPIが提供されるという前提",
@@ -2203,7 +2203,7 @@
    "ネットワーク機器の設定を保存する構成管理の仕組みである"
   ],
   "answer": 0,
-  "explanation": "正解は、視覚的な操作でAIエージェントを構築できる開発環境である。ドラッグ＆ドロップなどの操作で組める点がAgent Studioの特徴であり、体制が無い条件に合う。GPU在庫の台帳はハードウェア管理であり、エージェント構築ではない。請求書発行のツールは経理向けであり、対象が異なる。ネットワーク機器の構成管理はインフラ管理であり、エージェント開発ではない。覚えるポイント：Agent Studioは、視覚的操作でエージェントを組む開発環境である。",
+  "explanation": "正解は、視覚的な操作でAIエージェントを構築できる開発環境である。ドラッグ＆ドロップなどの操作で組める点がAgent Studio（Vertex AI Studio）の特徴であり、体制が無い条件に合う。GPU在庫の台帳はハードウェア管理であり、エージェント構築ではない。請求書発行のツールは経理向けであり、対象が異なる。ネットワーク機器の構成管理はインフラ管理であり、エージェント開発ではない。覚えるポイント：Agent Studio（Vertex AI Studio）は、視覚的操作でエージェントを組む開発環境である。",
   "multi": false,
   "level": 1
  },
@@ -2740,7 +2740,7 @@
    "仮想マシンのスナップショットを管理するサービス",
    "ネットワークの経路制御を行うマネージドサービス"
   ],
-  "explanation": "正解は、イベントをきっかけに関数単位のコードを実行するサービスである。イベント駆動で関数を実行するサーバーレス環境がCloud Run functionsの位置づけである。コンテナイメージの保管はレジストリの役割であり、関数の実行ではない。仮想マシンのスナップショット管理は対象が異なる。ネットワークの経路制御も対象が異なる。覚えるポイント：Cloud Run functionsは、イベントが起きたら関数が動くサービスである。",
+  "explanation": "正解は、イベントをきっかけに関数単位のコードを実行するサービスである。イベント駆動で関数を実行するサーバーレス環境がCloud Run functions（Cloud Functions）の位置づけである。コンテナイメージの保管はレジストリの役割であり、関数の実行ではない。仮想マシンのスナップショット管理は対象が異なる。ネットワークの経路制御も対象が異なる。覚えるポイント：Cloud Run functions（Cloud Functions）は、イベントが起きたら関数が動くサービスである。",
   "id": "cdl-s4-028",
   "multi": false,
   "question": "ストレージへのファイル追加やHTTPリクエストをきっかけに、その都度小さな処理だけを動かしたい。コンテナ群の運用でも、仮想マシンの運用でもない。この用途のサービスの説明として正しいものはどれか。",
@@ -4253,7 +4253,7 @@
   "question": "Google Cloud Observability（可観測性）を構成するサービスの組み合わせとして、正しいものはどれか。",
   "choices": [
    "Cloud Storage、BigQuery、Cloud SQL、Cloud DNSの組み合わせ",
-   "Cloud Run、App Engine、Cloud Functions、GKEの組み合わせ",
+   "Cloud Run、App Engine、Cloud Run functions（Cloud Functions）、GKEの組み合わせ",
    "Monitoring、Logging、Trace、Profilerなどの組み合わせ",
    "Cloud Billing、Cloud IAM、Cloud KMS、Cloud Armorの組み合わせ"
   ],
