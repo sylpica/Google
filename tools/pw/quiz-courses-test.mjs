@@ -36,5 +36,16 @@ await page.locator('[data-qcourse="sk-c1"]').click(); await page.waitForTimeout(
 ok('toggle off sk-c1 -> 3 quizzes (sk-c2 only)', (await rows()) === 3, 'got ' + await rows());
 await page.locator('[data-qcourse="ALL"]').click(); await page.waitForTimeout(300);
 ok('reset to all -> 14 quizzes', (await rows()) === 14, 'got ' + await rows());
+// target filter multi-select (union): fresh state -> WEAK alone = 0, WEAK+TODO union = 70
+await page.locator('[data-qfilter="WEAK"]').click(); await page.waitForTimeout(300);
+label = await page.locator('[data-quizall]').innerText();
+ok('WEAK only -> 対象 0問／全70問', label.includes('対象 0問／全70問'), label);
+ok('WEAK only -> combined start disabled', await page.locator('[data-quizall][disabled]').count() === 1);
+await page.locator('[data-qfilter="TODO"]').click(); await page.waitForTimeout(300);
+label = await page.locator('[data-quizall]').innerText();
+ok('WEAK+TODO union -> 対象 70問／全70問', label.includes('対象 70問／全70問'), label);
+await page.locator('[data-qfilter="ALL"]').click(); await page.waitForTimeout(300);
+label = await page.locator('[data-quizall]').innerText();
+ok('filter reset -> （70問）', label.includes('（70問）'), label);
 console.log('pageerrors:', errs.length, errs.slice(0, 3));
 await b.close(); srv.close();
