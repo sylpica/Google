@@ -142,7 +142,7 @@ function migrateCardStores(){ try{ const keys = ['google-cloud-master:cardsessio
 let state = loadState();
 migrateCardStores();
 let view = 'dashboard';
-let practice = {sections:[], idx:0, checked:false, selected:[], listMode:'section', pfilters:[], qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourses:[], quizFilter:'ALL'};
+let practice = {sections:[], idx:0, checked:false, selected:[], listMode:'section', pfilters:[], qid:null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourses:[], quizFilters:[]};
 let mock = null; // {ids, answers:{}, idx, endsAt, timerId, submitted, result}
 let cardState = {section:'ALL', idx:0, flipped:false, phase:'setup', session:null, shuffle:true, resultFilter:'ALL', filters:{KNOWN:true, FUZZY:true, UNKNOWN:true, TODO:true, BM:true}};
 let glossary = {q:'', section:'ALL', filter:'ALL'};
@@ -368,7 +368,7 @@ function renderTabs(){
   tabsEl.innerHTML = VIEWS.map(([k,label])=>{ const lb = k==='mock'? (M().mockDistribution? '模試':'総合テスト') : label; return `<button type="button" data-view="${k}" ${view===k?'aria-current="page"':''}>${lb}</button>`; }).join('');
   tabsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ view=b.dataset.view; currentLesson=null; if(view==='cards') cardState.flipped=cardStartFlipped(); render(); }));
 }
-function setMode(m){ if(state.mode===m) return; state.mode=m; save(); practice={sections:[],idx:0,checked:false,selected:[],listMode:'section',pfilters:[],qid:null,q:'',limit:0,order:null,orderFor:null,shuffle:true,shuffledIds:null,shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup',session:null,reviewIdx:0, quizCourses:[], quizFilter:'ALL'}; cardState={section:'ALL',idx:0,flipped:cardStartFlipped(),phase:'setup',session:null,shuffle:true,resultFilter:'ALL'}; glossary={q:'',section:'ALL',filter:'ALL'}; currentLesson=null; stopMockTimer(); mock=null; render(); }
+function setMode(m){ if(state.mode===m) return; state.mode=m; save(); practice={sections:[],idx:0,checked:false,selected:[],listMode:'section',pfilters:[],qid:null,q:'',limit:0,order:null,orderFor:null,shuffle:true,shuffledIds:null,shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup',session:null,reviewIdx:0, quizCourses:[], quizFilters:[]}; cardState={section:'ALL',idx:0,flipped:cardStartFlipped(),phase:'setup',session:null,shuffle:true,resultFilter:'ALL'}; glossary={q:'',section:'ALL',filter:'ALL'}; currentLesson=null; stopMockTimer(); mock=null; render(); }
 function sectionChips(current, onAll){
   const secs = Object.keys(M().sections);
   return `<div class="chips" role="group" aria-label="セクション絞り込み"><button type="button" data-sec="ALL" aria-pressed="${current==='ALL'}">すべて</button>${secs.map(s=>`<button type="button" data-sec="${s}" aria-pressed="${current===s}">${s} ${esc(M().sections[s])}</button>`).join('')}</div>`;
@@ -502,7 +502,7 @@ function levelCounts(){
 }
 function levelTag(q){ return (q && [1,2,3].includes(q.level))? `<span class="tag lvtag">Lv${q.level}</span>` : ''; }
 function startPractice(listMode, qid){
-  practice = {sections:[], idx:0, checked:false, selected:[], listMode:listMode||'section', pfilters:[], qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourses:[], quizFilter:'ALL'};
+  practice = {sections:[], idx:0, checked:false, selected:[], listMode:listMode||'section', pfilters:[], qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourses:[], quizFilters:[]};
   if(qid){ const list = practiceList(); const i = list.findIndex(q=>q.id===qid); if(i>=0) practice.idx=i; }
   view='practice'; render();
 }
@@ -560,13 +560,11 @@ function renderPractice(){
 }
 function quizSets(){ return (DATA[mode()] && DATA[mode()].quizzes) || []; }
 function quizFilteredIds(z){
-  const f = practice.quizFilter||'ALL'; if(f==='ALL') return z.questionIds.slice();
+  const fs = practice.quizFilters||[]; if(!fs.length) return z.questionIds.slice();
   const rec = state.answers[mode()]; const at = state.attempts[mode()];
-  if(f==='BM') return z.questionIds.filter(id=>bmList().includes(id));
-  if(f==='TODO') return z.questionIds.filter(id=>!rec[id]);
-  if(f==='WEAK') return z.questionIds.filter(id=>{ const a=at[id]; return a && a.ok<a.n; });
-  return z.questionIds.slice();
+  return z.questionIds.filter(id=>fs.some(f=> f==='BM'? bmList().includes(id) : f==='TODO'? !rec[id] : f==='WEAK'? !!(at[id] && at[id].ok<at[id].n) : false));
 }
+function quizFilterSuffix(){ const fs = practice.quizFilters||[]; if(!fs.length) return ''; return '（' + Object.keys(QUIZ_FILTER_LABEL).filter(k=>k!=='ALL' && fs.includes(k)).map(k=>QUIZ_FILTER_LABEL[k]).join('・') + '）'; }
 const QUIZ_FILTER_LABEL = {ALL:'すべて', WEAK:'間違えた問題', BM:'★ブックマーク', TODO:'未回答'};
 function quizScopedSets(){
   const sets = quizSets();
@@ -580,31 +578,29 @@ function quizCardHTML(){
   const sel = (practice.quizCourses||[]).filter(c=>seen.has(c));
   practice.quizCourses = sel;
   const inCourse = sel.length? sets.filter(z=>sel.includes(z.course)) : sets;
-  const qf = practice.quizFilter||'ALL';
+  const qfs = practice.quizFilters||[];
   return `<section class="card"><h2>コースクイズ</h2>
   <p class="mut">Skills学習パスのコースごとに、モジュール末のクイズに取り組めます。レッスンの順序に沿った確認用で、上の演習・模試の出題範囲とは別枠です。コースは複数選択できます。</p>
   <div class="chips" role="group" aria-label="コース選択（複数選択可）"><button type="button" data-qcourse="ALL" aria-pressed="${!sel.length}">すべて</button>${courses.map(z=>`<button type="button" data-qcourse="${esc(z.course)}" aria-pressed="${sel.includes(z.course)}">${esc(z.courseTitle)}</button>`).join('')}</div>
-  <div class="chips" role="group" aria-label="コースクイズの対象"><span class="mut" style="align-self:center">対象</span>${Object.keys(QUIZ_FILTER_LABEL).map(k=>`<button type="button" data-qfilter="${k}" aria-pressed="${qf===k}">${QUIZ_FILTER_LABEL[k]}</button>`).join('')}</div>
-  ${(()=>{ const allIds = inCourse.flatMap(z=>quizFilteredIds(z)); const allTotal = inCourse.reduce((a,z)=>a+z.questionIds.length,0); const label = sel.length? '選択したコースをまとめて開始' : '全コースまとめて開始'; return `<div class="btnrow"><button type="button" class="btn sec" data-quizall="1" ${allIds.length?'':'disabled'}>${label}（${qf==='ALL'? `${allTotal}問` : `対象 ${allIds.length}問／全${allTotal}問`}）</button></div>`; })()}
-  ${inCourse.map(z=>{ const ids = quizFilteredIds(z); return `<div class="listrow"><span><b>クイズ：${esc(z.moduleTitle||'')}</b><br><span class="mut">${qf==='ALL'? `${z.questionIds.length}問` : `対象 ${ids.length}問／全${z.questionIds.length}問`}</span></span><button type="button" class="btn sec" data-quiz="${esc(z.id)}" ${ids.length?'':'disabled'}>開始する</button></div>`; }).join('')}
+  <div class="chips" role="group" aria-label="コースクイズの対象（複数選択可）"><span class="mut" style="align-self:center">対象</span><button type="button" data-qfilter="ALL" aria-pressed="${!qfs.length}">すべて</button>${Object.keys(QUIZ_FILTER_LABEL).filter(k=>k!=='ALL').map(k=>`<button type="button" data-qfilter="${k}" aria-pressed="${qfs.includes(k)}">${QUIZ_FILTER_LABEL[k]}</button>`).join('')}</div>
+  ${(()=>{ const allIds = inCourse.flatMap(z=>quizFilteredIds(z)); const allTotal = inCourse.reduce((a,z)=>a+z.questionIds.length,0); const label = sel.length? '選択したコースをまとめて開始' : '全コースまとめて開始'; return `<div class="btnrow"><button type="button" class="btn sec" data-quizall="1" ${allIds.length?'':'disabled'}>${label}（${!qfs.length? `${allTotal}問` : `対象 ${allIds.length}問／全${allTotal}問`}）</button></div>`; })()}
+  ${inCourse.map(z=>{ const ids = quizFilteredIds(z); return `<div class="listrow"><span><b>クイズ：${esc(z.moduleTitle||'')}</b><br><span class="mut">${!qfs.length? `${z.questionIds.length}問` : `対象 ${ids.length}問／全${z.questionIds.length}問`}</span></span><button type="button" class="btn sec" data-quiz="${esc(z.id)}" ${ids.length?'':'disabled'}>開始する</button></div>`; }).join('')}
   </section>`;
 }
 function bindQuizCard(){
   viewEl.querySelectorAll('[data-qcourse]').forEach(b=>b.addEventListener('click',()=>{ const v=b.dataset.qcourse; practice.quizCourses = practice.quizCourses||[]; if(v==='ALL') practice.quizCourses=[]; else { const i=practice.quizCourses.indexOf(v); if(i>=0) practice.quizCourses.splice(i,1); else practice.quizCourses.push(v); } render(); }));
-  viewEl.querySelectorAll('[data-qfilter]').forEach(b=>b.addEventListener('click',()=>{ practice.quizFilter=b.dataset.qfilter; render(); }));
+  viewEl.querySelectorAll('[data-qfilter]').forEach(b=>b.addEventListener('click',()=>{ const v=b.dataset.qfilter; practice.quizFilters = practice.quizFilters||[]; if(v==='ALL') practice.quizFilters=[]; else { const i=practice.quizFilters.indexOf(v); if(i>=0) practice.quizFilters.splice(i,1); else practice.quizFilters.push(v); } render(); }));
   viewEl.querySelectorAll('[data-quizall]').forEach(b=>b.addEventListener('click',()=>{
     const scoped = quizScopedSets();
     const ids = scoped.flatMap(z=>quizFilteredIds(z)); if(!ids.length) return;
-    const qf2 = practice.quizFilter||'ALL';
     const selN = (practice.quizCourses||[]).length;
-    practice.session = {ids, idx:0, res:{}, levelFilter:'ALL', orderMode:'shuffle', quizId:'ALL', quizTitle: (selN? 'コースクイズ（選択コース）' : 'コースクイズ全コース') + (qf2==='ALL'? '' : '（' + QUIZ_FILTER_LABEL[qf2] + '）')};
+    practice.session = {ids, idx:0, res:{}, levelFilter:'ALL', orderMode:'shuffle', quizId:'ALL', quizTitle: (selN? 'コースクイズ（選択コース）' : 'コースクイズ全コース') + quizFilterSuffix()};
     practice.phase='run'; syncSessionQ(); saveSessionStore(); render();
   }));
   viewEl.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
     const z = quizSets().find(x=>x.id===b.dataset.quiz); if(!z) return;
     const ids = quizFilteredIds(z); if(!ids.length) return;
-    const qf = practice.quizFilter||'ALL';
-    practice.session = {ids, idx:0, res:{}, levelFilter:'ALL', orderMode:'shuffle', quizId: z.id, quizTitle: (z.courseTitle||'') + '：' + (z.moduleTitle||'クイズ') + (qf==='ALL'? '' : '（' + QUIZ_FILTER_LABEL[qf] + '）')};
+    practice.session = {ids, idx:0, res:{}, levelFilter:'ALL', orderMode:'shuffle', quizId: z.id, quizTitle: (z.courseTitle||'') + '：' + (z.moduleTitle||'クイズ') + quizFilterSuffix()};
     practice.phase='run'; syncSessionQ(); saveSessionStore(); render();
   }));
 }
