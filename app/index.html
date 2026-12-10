@@ -473,6 +473,7 @@ function practiceList(){
     if(practice.pfilter==='DONE') list = list.filter(q=>!!rec[q.id]);
     else if(practice.pfilter==='TODO') list = list.filter(q=>!rec[q.id]);
     else if(practice.pfilter==='WEAK') list = list.filter(q=>{ const a=at[q.id]; return a && a.ok<a.n; });
+    else if(practice.pfilter==='BM') list = list.filter(q=>bmList().includes(q.id));
   }
   if(practice.q){ const needle = practice.q.toLowerCase(); list = list.filter(q=>q.question.toLowerCase().includes(needle)); }
   if(practice.listMode==='section' && practice.levelFilter!=='ALL') list = list.filter(q=>q.level===practice.levelFilter);
@@ -504,7 +505,7 @@ function levelCounts(){
 }
 function levelTag(q){ return (q && [1,2,3].includes(q.level))? `<span class="tag lvtag">Lv${q.level}</span>` : ''; }
 function startPractice(listMode, qid){
-  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourse:null};
+  practice = {section:'ALL', idx:0, checked:false, selected:[], listMode:listMode||'section', pfilter:'ALL', qid:qid||null, q:'', limit:0, order:null, orderFor:null, shuffle:true, shuffledIds:null, shuffleSig:null, levelFilter:'ALL', orderMode:'shuffle', phase:'setup', session:null, reviewIdx:0, quizCourse:null, quizFilter:'ALL'};
   if(qid){ const list = practiceList(); const i = list.findIndex(q=>q.id===qid); if(i>=0) practice.idx=i; }
   view='practice'; render();
 }
@@ -512,7 +513,7 @@ function practiceHead(){
   if(practice.listMode==='bookmarks') return `<div class="qmeta"><span class="tag">保存した問題だけ</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
   if(practice.listMode==='review') return `<div class="qmeta"><span class="tag">復習モード（期限到来後の正解で間隔が進みます）</span><button type="button" class="bmbtn" id="pmode-off">通常の演習に戻る</button></div>`;
   const lc = levelCounts();
-  return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">弱点のみ</button></div>
+  return `${sectionChips(practice.section)}<div class="chips" role="group" aria-label="回答状態の絞り込み"><button type="button" data-pf="ALL" aria-pressed="${practice.pfilter==='ALL'}">すべて</button><button type="button" data-pf="TODO" aria-pressed="${practice.pfilter==='TODO'}">未回答</button><button type="button" data-pf="DONE" aria-pressed="${practice.pfilter==='DONE'}">回答済み</button><button type="button" data-pf="WEAK" aria-pressed="${practice.pfilter==='WEAK'}">間違えた問題のみ</button><button type="button" data-pf="BM" aria-pressed="${practice.pfilter==='BM'}">★ブックマークのみ</button></div>
   <div class="chips" role="group" aria-label="出題数"><span class="mut" style="align-self:center">出題数</span>${[0,10,20,50].map(n=>`<button type="button" data-lim="${n}" aria-pressed="${practice.limit===n}">${n===0?'全て':n+'問'}</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="難易度"><span class="mut" style="align-self:center">難易度</span>${[['ALL','すべて'],[1,'易しい（Lv1）'],[2,'普通（Lv2）'],[3,'難しい（Lv3）']].map(([v,label])=>`<button type="button" data-lv="${v}" aria-pressed="${String(practice.levelFilter)===String(v)}">${label}（${lc[v]}）</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="出題順"><span class="mut" style="align-self:center">出題順</span>${[['shuffle','シャッフル'],['asc','易しい順'],['desc','難しい順']].map(([v,label])=>`<button type="button" data-order="${v}" aria-pressed="${practice.orderMode===v}">${label}</button>`).join('')}${practice.orderMode==='shuffle'?'<button type="button" data-reshuffle="1">再シャッフル</button>':''}</div>
@@ -555,6 +556,15 @@ function renderPractice(){
   return renderPracticeSetup();
 }
 function quizSets(){ return (DATA[mode()] && DATA[mode()].quizzes) || []; }
+function quizFilteredIds(z){
+  const f = practice.quizFilter||'ALL'; if(f==='ALL') return z.questionIds.slice();
+  const rec = state.answers[mode()]; const at = state.attempts[mode()];
+  if(f==='BM') return z.questionIds.filter(id=>bmList().includes(id));
+  if(f==='TODO') return z.questionIds.filter(id=>!rec[id]);
+  if(f==='WEAK') return z.questionIds.filter(id=>{ const a=at[id]; return a && a.ok<a.n; });
+  return z.questionIds.slice();
+}
+const QUIZ_FILTER_LABEL = {ALL:'すべて', WEAK:'間違えた問題', BM:'★ブックマーク', TODO:'未回答'};
 function quizCardHTML(){
   const sets = quizSets(); if(!sets.length) return '';
   const courses = []; const seen = new Set();
@@ -562,17 +572,22 @@ function quizCardHTML(){
   const sel = practice.quizCourse && seen.has(practice.quizCourse)? practice.quizCourse : courses[0].course;
   practice.quizCourse = sel;
   const inCourse = sets.filter(z=>z.course===sel);
+  const qf = practice.quizFilter||'ALL';
   return `<section class="card"><h2>コースクイズ</h2>
   <p class="mut">Skills学習パスのコースごとに、モジュール末のクイズに取り組めます。レッスンの順序に沿った確認用で、上の演習・模試の出題範囲とは別枠です。</p>
   <div class="chips" role="group" aria-label="コース選択">${courses.map(z=>`<button type="button" data-qcourse="${esc(z.course)}" aria-pressed="${sel===z.course}">${esc(z.courseTitle)}</button>`).join('')}</div>
-  ${inCourse.map(z=>`<div class="listrow"><span><b>クイズ：${esc(z.moduleTitle||'')}</b><br><span class="mut">${z.questionIds.length}問</span></span><button type="button" class="btn sec" data-quiz="${esc(z.id)}">開始する</button></div>`).join('')}
+  <div class="chips" role="group" aria-label="コースクイズの対象"><span class="mut" style="align-self:center">対象</span>${Object.keys(QUIZ_FILTER_LABEL).map(k=>`<button type="button" data-qfilter="${k}" aria-pressed="${qf===k}">${QUIZ_FILTER_LABEL[k]}</button>`).join('')}</div>
+  ${inCourse.map(z=>{ const ids = quizFilteredIds(z); return `<div class="listrow"><span><b>クイズ：${esc(z.moduleTitle||'')}</b><br><span class="mut">${qf==='ALL'? `${z.questionIds.length}問` : `対象 ${ids.length}問／全${z.questionIds.length}問`}</span></span><button type="button" class="btn sec" data-quiz="${esc(z.id)}" ${ids.length?'':'disabled'}>開始する</button></div>`; }).join('')}
   </section>`;
 }
 function bindQuizCard(){
   viewEl.querySelectorAll('[data-qcourse]').forEach(b=>b.addEventListener('click',()=>{ practice.quizCourse=b.dataset.qcourse; render(); }));
+  viewEl.querySelectorAll('[data-qfilter]').forEach(b=>b.addEventListener('click',()=>{ practice.quizFilter=b.dataset.qfilter; render(); }));
   viewEl.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
     const z = quizSets().find(x=>x.id===b.dataset.quiz); if(!z) return;
-    practice.session = {ids: z.questionIds.slice(), idx:0, res:{}, levelFilter:'ALL', orderMode:'shuffle', quizId: z.id, quizTitle: (z.courseTitle||'') + '：' + (z.moduleTitle||'クイズ')};
+    const ids = quizFilteredIds(z); if(!ids.length) return;
+    const qf = practice.quizFilter||'ALL';
+    practice.session = {ids, idx:0, res:{}, levelFilter:'ALL', orderMode:'shuffle', quizId: z.id, quizTitle: (z.courseTitle||'') + '：' + (z.moduleTitle||'クイズ') + (qf==='ALL'? '' : '（' + QUIZ_FILTER_LABEL[qf] + '）')};
     practice.phase='run'; syncSessionQ(); saveSessionStore(); render();
   }));
 }
